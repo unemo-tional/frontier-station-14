@@ -1,6 +1,8 @@
 uneon-tts-voice = Голос
 uneon-tts-preview = Прослушать
 uneon-tts-off = Выкл.
+uneon-tts-voices-female = Женские голоса
+uneon-tts-voices-male = Мужские голоса
 uneon-tts-grigori = Отец Григорий
 uneon-tts-papich = Папич
 uneon-tts-bebey = Бэбэй

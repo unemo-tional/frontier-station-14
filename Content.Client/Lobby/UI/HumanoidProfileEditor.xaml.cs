@@ -126,12 +126,10 @@ namespace Content.Client.Lobby.UI
         {
             RobustXamlLoader.Load(this);
             _uneonVoices = prototypeManager.EnumeratePrototypes<UneonTtsVoicePrototype>()
-                .OrderBy(voice => Loc.GetString(voice.Name))
+                .OrderBy(voice => voice.Gender)
+                .ThenBy(voice => Loc.GetString(voice.Name))
                 .ThenBy(voice => voice.ID)
                 .ToArray();
-            UneonVoiceButton.AddItem(Loc.GetString("uneon-tts-off"), 0);
-            for (var i = 0; i < _uneonVoices.Length; i++)
-                UneonVoiceButton.AddItem(Loc.GetString(_uneonVoices[i].Name), i + 1);
             UneonVoiceButton.OnItemSelected += args =>
             {
                 if (Profile == null)
@@ -141,7 +139,8 @@ namespace Content.Client.Lobby.UI
                 {
                     TtsVoice = args.Id == 0 ? null : _uneonVoices[args.Id - 1].ID
                 };
-                UpdateUneonVoice();
+                UneonVoiceButton.SelectId(args.Id);
+                UneonVoicePreview.Disabled = args.Id == 0;
                 SetDirty();
             };
             UneonVoicePreview.OnPressed += _ =>
@@ -793,8 +792,8 @@ namespace Content.Client.Lobby.UI
 
             UpdateNameEdit();
             UpdateFlavorTextEdit();
-            UpdateUneonVoice();
             UpdateSexControls();
+            UpdateUneonVoice();
             UpdateGenderControls();
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
@@ -1235,6 +1234,11 @@ namespace Content.Client.Lobby.UI
         private void SetSex(Sex newSex)
         {
             Profile = Profile?.WithSex(newSex);
+            if (Profile is { TtsVoice: { } voiceId } profile &&
+                Array.Exists(_uneonVoices, voice => voice.ID == voiceId && !voice.SupportsSex(newSex)))
+            {
+                Profile = new HumanoidCharacterProfile(profile) { TtsVoice = null };
+            }
             // for convenience, default to most common gender when new sex is selected
             switch (newSex)
             {
@@ -1250,6 +1254,7 @@ namespace Content.Client.Lobby.UI
             }
 
             UpdateGenderControls();
+            UpdateUneonVoice();
             Markings.SetSex(newSex);
             ReloadPreview();
         }
@@ -1272,6 +1277,7 @@ namespace Content.Client.Lobby.UI
             // Frontier: In case there's species restrictions for traits
             RefreshTraits(); // Frontier
             UpdateSexControls(); // update sex for new species
+            UpdateUneonVoice();
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
         }
@@ -1339,9 +1345,35 @@ namespace Content.Client.Lobby.UI
         private void UpdateUneonVoice()
         {
             UneonVoiceRow.Visible = _cfgManager.GetCVar(UneonTts.Enabled);
-            var index = Array.FindIndex(_uneonVoices, voice => voice.ID == Profile?.TtsVoice);
-            UneonVoiceButton.SelectId(index + 1);
-            UneonVoicePreview.Disabled = index < 0;
+            UneonVoiceButton.Clear();
+            UneonVoiceButton.AddItem(Loc.GetString("uneon-tts-off"), 0);
+
+            var selectedId = 0;
+            UneonTtsVoiceGender? currentGroup = null;
+            for (var i = 0; i < _uneonVoices.Length; i++)
+            {
+                var voice = _uneonVoices[i];
+                if (Profile != null && !voice.SupportsSex((Sex) SexButton.SelectedId))
+                    continue;
+
+                var itemId = i + 1;
+                if (currentGroup != voice.Gender)
+                {
+                    currentGroup = voice.Gender;
+                    var heading = voice.Gender == UneonTtsVoiceGender.Female
+                        ? "uneon-tts-voices-female"
+                        : "uneon-tts-voices-male";
+                    UneonVoiceButton.AddItem(Loc.GetString(heading), -itemId);
+                    UneonVoiceButton.SetItemDisabled(UneonVoiceButton.ItemCount - 1, true);
+                }
+
+                UneonVoiceButton.AddItem(Loc.GetString(voice.Name), itemId);
+                if (voice.ID == Profile?.TtsVoice)
+                    selectedId = itemId;
+            }
+
+            UneonVoiceButton.SelectId(selectedId);
+            UneonVoicePreview.Disabled = selectedId == 0;
         }
 
         private void UpdateSexControls()

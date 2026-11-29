@@ -1,3 +1,4 @@
+using Content.Shared.Humanoid;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._UNEON.Tts;
@@ -11,4 +12,20 @@ public sealed partial class UneonTtsVoicePrototype : IPrototype
 
     [DataField(required: true)]
     public LocId Name { get; private set; }
+
+    [DataField]
+    public UneonTtsVoiceGender Gender { get; private set; } = UneonTtsVoiceGender.Male;
+
+    public bool SupportsSex(Sex sex) => sex switch
+    {
+        Sex.Female => Gender == UneonTtsVoiceGender.Female,
+        Sex.Male => Gender == UneonTtsVoiceGender.Male,
+        _ => true,
+    };
+}
+
+public enum UneonTtsVoiceGender
+{
+    Female,
+    Male,
 }
