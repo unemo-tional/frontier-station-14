@@ -13,18 +13,22 @@
 
 - type: uneonTtsVoice
   id: charlotte
+  gender: Female
   name: uneon-tts-charlotte
 
 - type: uneonTtsVoice
   id: planya
+  gender: Female
   name: uneon-tts-planya
 
 - type: uneonTtsVoice
   id: mana
+  gender: Female
   name: uneon-tts-mana
 
 - type: uneonTtsVoice
   id: amina
+  gender: Female
   name: uneon-tts-amina
 
 - type: uneonTtsVoice
@@ -41,6 +45,7 @@
 
 - type: uneonTtsVoice
   id: mossman
+  gender: Female
   name: uneon-tts-mossman
 
 - type: uneonTtsVoice
@@ -49,6 +54,7 @@
 
 - type: uneonTtsVoice
   id: alyx
+  gender: Female
   name: uneon-tts-alyx
 
 - type: uneonTtsVoice
@@ -57,6 +63,7 @@
 
 - type: uneonTtsVoice
   id: glados
+  gender: Female
   name: uneon-tts-glados
 
 - type: uneonTtsVoice
@@ -69,10 +76,12 @@
 
 - type: uneonTtsVoice
   id: cirilla
+  gender: Female
   name: uneon-tts-cirilla
 
 - type: uneonTtsVoice
   id: triss
+  gender: Female
   name: uneon-tts-triss
 
 - type: uneonTtsVoice
@@ -85,10 +94,12 @@
 
 - type: uneonTtsVoice
   id: panam
+  gender: Female
   name: uneon-tts-panam
 
 - type: uneonTtsVoice
   id: judy
+  gender: Female
   name: uneon-tts-judy
 
 - type: uneonTtsVoice
@@ -129,14 +140,17 @@
 
 - type: uneonTtsVoice
   id: neco
+  gender: Female
   name: uneon-tts-neco
 
 - type: uneonTtsVoice
   id: neco_arc_2
+  gender: Female
   name: uneon-tts-neco-arc-2
 
 - type: uneonTtsVoice
   id: angry_neco_arc
+  gender: Female
   name: uneon-tts-angry-neco-arc
 
 - type: uneonTtsVoice
@@ -153,6 +167,7 @@
 
 - type: uneonTtsVoice
   id: polina
+  gender: Female
   name: uneon-tts-polina
 
 - type: uneonTtsVoice
@@ -173,6 +188,7 @@
 
 - type: uneonTtsVoice
   id: elenwen
+  gender: Female
   name: uneon-tts-elenwen
 
 - type: uneonTtsVoice
@@ -201,10 +217,12 @@
 
 - type: uneonTtsVoice
   id: astrid
+  gender: Female
   name: uneon-tts-astrid
 
 - type: uneonTtsVoice
   id: maven
+  gender: Female
   name: uneon-tts-maven
 
 - type: uneonTtsVoice
@@ -217,6 +235,7 @@
 
 - type: uneonTtsVoice
   id: turret_floor
+  gender: Female
   name: uneon-tts-turret-floor
 
 - type: uneonTtsVoice
@@ -225,6 +244,7 @@
 
 - type: uneonTtsVoice
   id: cerys
+  gender: Female
   name: uneon-tts-cerys
 
 - type: uneonTtsVoice
@@ -249,6 +269,7 @@
 
 - type: uneonTtsVoice
   id: caitlyn
+  gender: Female
   name: uneon-tts-caitlyn
 
 - type: uneonTtsVoice
@@ -285,6 +306,7 @@
 
 - type: uneonTtsVoice
   id: tracer
+  gender: Female
   name: uneon-tts-tracer
 
 - type: uneonTtsVoice
@@ -317,6 +339,7 @@
 
 - type: uneonTtsVoice
   id: v_female
+  gender: Female
   name: uneon-tts-v-female
 
 - type: uneonTtsVoice
@@ -353,10 +376,12 @@
 
 - type: uneonTtsVoice
   id: good_thalya
+  gender: Female
   name: uneon-tts-good-thalya
 
 - type: uneonTtsVoice
   id: evil_thalya
+  gender: Female
   name: uneon-tts-evil-thalya
 
 - type: uneonTtsVoice
@@ -377,14 +402,17 @@
 
 - type: uneonTtsVoice
   id: jaina
+  gender: Female
   name: uneon-tts-jaina
 
 - type: uneonTtsVoice
   id: adjutant
+  gender: Female
   name: uneon-tts-adjutant
 
 - type: uneonTtsVoice
   id: hanson
+  gender: Female
   name: uneon-tts-hanson
 
 - type: uneonTtsVoice
@@ -449,6 +477,7 @@
 
 - type: uneonTtsVoice
   id: broodmother_dota_2
+  gender: Female
   name: uneon-tts-catalog-broodmother-dota-2
 
 - type: uneonTtsVoice
@@ -485,6 +514,7 @@
 
 - type: uneonTtsVoice
   id: crystal_maiden_dota_2
+  gender: Female
   name: uneon-tts-catalog-crystal-maiden-dota-2
 
 - type: uneonTtsVoice
@@ -505,6 +535,7 @@
 
 - type: uneonTtsVoice
   id: dark_eldar_wych_dow
+  gender: Female
   name: uneon-tts-catalog-dark-eldar-wych-dow
 
 - type: uneonTtsVoice
@@ -517,6 +548,7 @@
 
 - type: uneonTtsVoice
   id: dinah_hecat
+  gender: Female
   name: uneon-tts-catalog-dinah-hecat
 
 - type: uneonTtsVoice
@@ -537,6 +569,7 @@
 
 - type: uneonTtsVoice
   id: drow_ranger_dota_2
+  gender: Female
   name: uneon-tts-catalog-drow-ranger-dota-2
 
 - type: uneonTtsVoice
@@ -545,18 +578,22 @@
 
 - type: uneonTtsVoice
   id: eldar_dow
+  gender: Female
   name: uneon-tts-catalog-eldar-dow
 
 - type: uneonTtsVoice
   id: eldar_farseer_dow
+  gender: Female
   name: uneon-tts-catalog-eldar-farseer-dow
 
 - type: uneonTtsVoice
   id: eldar_fire_dragon_dow
+  gender: Female
   name: uneon-tts-catalog-eldar-fire-dragon-dow
 
 - type: uneonTtsVoice
   id: eldar_warlock_dow
+  gender: Female
   name: uneon-tts-catalog-eldar-warlock-dow
 
 - type: uneonTtsVoice
@@ -589,6 +626,7 @@
 
 - type: uneonTtsVoice
   id: female_commander
+  gender: Female
   name: uneon-tts-catalog-female-commander
 
 - type: uneonTtsVoice
@@ -657,6 +695,7 @@
 
 - type: uneonTtsVoice
   id: ignatiaflootravel
+  gender: Female
   name: uneon-tts-catalog-ignatiaflootravel
 
 - type: uneonTtsVoice
@@ -677,10 +716,12 @@
 
 - type: uneonTtsVoice
   id: karina_petrova_tb
+  gender: Female
   name: uneon-tts-catalog-karina-petrova-tb
 
 - type: uneonTtsVoice
   id: kate_smirnova_tb
+  gender: Female
   name: uneon-tts-catalog-kate-smirnova-tb
 
 - type: uneonTtsVoice
@@ -701,10 +742,12 @@
 
 - type: uneonTtsVoice
   id: legion_commander_demon_dota_2
+  gender: Female
   name: uneon-tts-catalog-legion-commander-demon-dota-2
 
 - type: uneonTtsVoice
   id: legion_commander_dota_2
+  gender: Female
   name: uneon-tts-catalog-legion-commander-dota-2
 
 - type: uneonTtsVoice
@@ -713,6 +756,7 @@
 
 - type: uneonTtsVoice
   id: lina_dota_2
+  gender: Female
   name: uneon-tts-catalog-lina-dota-2
 
 - type: uneonTtsVoice
@@ -725,6 +769,7 @@
 
 - type: uneonTtsVoice
   id: luna_dota_2
+  gender: Female
   name: uneon-tts-catalog-luna-dota-2
 
 - type: uneonTtsVoice
@@ -737,10 +782,12 @@
 
 - type: uneonTtsVoice
   id: maiko
+  gender: Female
   name: uneon-tts-catalog-maiko
 
 - type: uneonTtsVoice
   id: matildaweasley
+  gender: Female
   name: uneon-tts-catalog-matildaweasley
 
 - type: uneonTtsVoice
@@ -749,6 +796,7 @@
 
 - type: uneonTtsVoice
   id: mirana_dota_2
+  gender: Female
   name: uneon-tts-catalog-mirana-dota-2
 
 - type: uneonTtsVoice
@@ -761,26 +809,32 @@
 
 - type: uneonTtsVoice
   id: mita
+  gender: Female
   name: uneon-tts-catalog-mita
 
 - type: uneonTtsVoice
   id: mitadream
+  gender: Female
   name: uneon-tts-catalog-mitadream
 
 - type: uneonTtsVoice
   id: mitaghost
+  gender: Female
   name: uneon-tts-catalog-mitaghost
 
 - type: uneonTtsVoice
   id: mitakind
+  gender: Female
   name: uneon-tts-catalog-mitakind
 
 - type: uneonTtsVoice
   id: mitashorthairs
+  gender: Female
   name: uneon-tts-catalog-mitashorthairs
 
 - type: uneonTtsVoice
   id: moira_brown
+  gender: Female
   name: uneon-tts-catalog-moira-brown
 
 - type: uneonTtsVoice
@@ -797,6 +851,7 @@
 
 - type: uneonTtsVoice
   id: nancy_hartley
+  gender: Female
   name: uneon-tts-catalog-nancy-hartley
 
 - type: uneonTtsVoice
@@ -805,6 +860,7 @@
 
 - type: uneonTtsVoice
   id: natsaionai
+  gender: Female
   name: uneon-tts-catalog-natsaionai
 
 - type: uneonTtsVoice
@@ -849,10 +905,12 @@
 
 - type: uneonTtsVoice
   id: phantom_assassin_arcana_dota_2
+  gender: Female
   name: uneon-tts-catalog-phantom-assassin-arcana-dota-2
 
 - type: uneonTtsVoice
   id: phantom_assassin_dota_2
+  gender: Female
   name: uneon-tts-catalog-phantom-assassin-dota-2
 
 - type: uneonTtsVoice
@@ -861,6 +919,7 @@
 
 - type: uneonTtsVoice
   id: philippa_eilhart
+  gender: Female
   name: uneon-tts-catalog-philippa-eilhart
 
 - type: uneonTtsVoice
@@ -873,6 +932,7 @@
 
 - type: uneonTtsVoice
   id: poppysweeting
+  gender: Female
   name: uneon-tts-catalog-poppysweeting
 
 - type: uneonTtsVoice
@@ -881,6 +941,7 @@
 
 - type: uneonTtsVoice
   id: queen_of_pain_dota_2
+  gender: Female
   name: uneon-tts-catalog-queen-of-pain-dota-2
 
 - type: uneonTtsVoice
@@ -909,6 +970,7 @@
 
 - type: uneonTtsVoice
   id: samantha_dale
+  gender: Female
   name: uneon-tts-catalog-samantha-dale
 
 - type: uneonTtsVoice
@@ -921,6 +983,7 @@
 
 - type: uneonTtsVoice
   id: sarah_lyons_fl3
+  gender: Female
   name: uneon-tts-catalog-sarah-lyons-fl3
 
 - type: uneonTtsVoice
@@ -929,6 +992,7 @@
 
 - type: uneonTtsVoice
   id: serana
+  gender: Female
   name: uneon-tts-catalog-serana
 
 - type: uneonTtsVoice
@@ -941,14 +1005,17 @@
 
 - type: uneonTtsVoice
   id: shani
+  gender: Female
   name: uneon-tts-catalog-shani
 
 - type: uneonTtsVoice
   id: sirona_ryan
+  gender: Female
   name: uneon-tts-catalog-sirona-ryan
 
 - type: uneonTtsVoice
   id: sisters_battle_sister_dow
+  gender: Female
   name: uneon-tts-catalog-sisters-battle-sister-dow
 
 - type: uneonTtsVoice
@@ -969,6 +1036,7 @@
 
 - type: uneonTtsVoice
   id: sophronia_franklin
+  gender: Female
   name: uneon-tts-catalog-sophronia-franklin
 
 - type: uneonTtsVoice
@@ -1021,6 +1089,7 @@
 
 - type: uneonTtsVoice
   id: templar_assassin_dota_2
+  gender: Female
   name: uneon-tts-catalog-templar-assassin-dota-2
 
 - type: uneonTtsVoice
@@ -1049,6 +1118,7 @@
 
 - type: uneonTtsVoice
   id: tutorial_f_dow
+  gender: Female
   name: uneon-tts-catalog-tutorial-f-dow
 
 - type: uneonTtsVoice
@@ -1081,10 +1151,12 @@
 
 - type: uneonTtsVoice
   id: windranger_dota_2
+  gender: Female
   name: uneon-tts-catalog-windranger-dota-2
 
 - type: uneonTtsVoice
   id: winter_wyvern_dota_2
+  gender: Female
   name: uneon-tts-catalog-winter-wyvern-dota-2
 
 - type: uneonTtsVoice
@@ -1097,6 +1169,7 @@
 
 - type: uneonTtsVoice
   id: zenobianoke
+  gender: Female
   name: uneon-tts-catalog-zenobianoke
 
 - type: uneonTtsVoice

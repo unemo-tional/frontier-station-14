@@ -641,7 +641,8 @@ namespace Content.Shared.Preferences
 
             Name = name;
             FlavorText = flavortext;
-            if (TtsVoice != null && !prototypeManager.HasIndex<UneonTtsVoicePrototype>(TtsVoice))
+            if (TtsVoice != null &&
+                (!prototypeManager.TryIndex<UneonTtsVoicePrototype>(TtsVoice, out var voice) || !voice.SupportsSex(sex)))
                 TtsVoice = null;
             Age = age;
             Sex = sex;

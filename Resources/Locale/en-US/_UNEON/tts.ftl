@@ -1,6 +1,8 @@
 uneon-tts-voice = Voice
 uneon-tts-preview = Preview
 uneon-tts-off = Off
+uneon-tts-voices-female = Female voices
+uneon-tts-voices-male = Male voices
 uneon-tts-grigori = Father Grigori
 uneon-tts-papich = Papich
 uneon-tts-bebey = Bebey
