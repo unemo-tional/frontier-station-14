@@ -1,0 +1,45 @@
+- type: construction
+  id: AtmosDeviceFanTiny
+  graph: UneonAtmosFans
+  startNode: start
+  targetNode: tinyFan
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  canRotate: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  id: AtmosDeviceFanDirectional
+  graph: UneonAtmosFans
+  startNode: start
+  targetNode: directionalFan
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: constructionGraph
+  id: UneonAtmosFans
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: tinyFan
+      steps:
+      - material: Gold
+        amount: 15
+      - material: Steel
+        amount: 15
+        doAfter: 3
+    - to: directionalFan
+      steps:
+      - material: Gold
+        amount: 5
+      - material: Steel
+        amount: 5
+        doAfter: 3
+  - node: tinyFan
+    entity: AtmosDeviceFanTiny
+  - node: directionalFan
+    entity: AtmosDeviceFanDirectional

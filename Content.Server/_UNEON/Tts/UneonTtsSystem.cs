@@ -122,7 +122,7 @@ public sealed class UneonTtsSystem : EntitySystem
 
         var connected = Filter.Empty().AddPlayers(recipients.Where(p => p.Status == SessionStatus.InGame));
         if (connected.Count > 0)
-            RaiseNetworkEvent(new UneonTtsAudioEvent(audio, null), connected, recordReplay: false);
+            RaiseNetworkEvent(new UneonTtsAudioEvent(audio, null, announcement: true), connected, recordReplay: false);
     }
 
     private byte[]? FilterRadioAudio(byte[] audio)

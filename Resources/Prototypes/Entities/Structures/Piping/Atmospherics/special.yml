@@ -6,6 +6,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: Construction
+    graph: UneonAtmosFans
+    node: tinyFan
   - type: Transform
     anchored: true
   - type: Physics
@@ -33,6 +36,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: Construction
+    graph: UneonAtmosFans
+    node: directionalFan
   - type: Transform
     anchored: true
   - type: Physics

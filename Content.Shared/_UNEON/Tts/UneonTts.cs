@@ -20,9 +20,10 @@ public sealed class UneonTtsPreviewEvent(string voice) : EntityEventArgs
 }
 
 [Serializable, NetSerializable]
-public sealed class UneonTtsAudioEvent(byte[] audio, NetEntity? source, bool radio = false) : EntityEventArgs
+public sealed class UneonTtsAudioEvent(byte[] audio, NetEntity? source, bool radio = false, bool announcement = false) : EntityEventArgs
 {
     public byte[] Audio { get; } = audio;
     public NetEntity? Source { get; } = source;
     public bool Radio { get; } = radio;
+    public bool Announcement { get; } = announcement;
 }
