@@ -30,4 +30,8 @@ public sealed partial class UneonAudioVolumeComponent : Component
 {
     [AutoNetworkedField]
     public UneonAudioCategory Category;
+
+    // Listener-side bookkeeping. These fields are never replicated.
+    public float UnscaledVolume;
+    public float? LastAppliedVolume;
 }

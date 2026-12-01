@@ -1,6 +1,7 @@
 using Content.Shared._UNEON.Audio;
 using Robust.Client.Audio;
 using Robust.Shared.Audio.Components;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 
 namespace Content.Client._UNEON.Audio;
@@ -37,6 +38,14 @@ public sealed class UneonAudioVolumeSystem : EntitySystem
             _ => 1f,
         };
 
-        _audio.SetLocalGain(audio, Math.Clamp(gain, 0f, 1f));
+        var currentVolume = audio.Params.Volume;
+        if (entity.Comp.LastAppliedVolume != currentVolume)
+            entity.Comp.UnscaledVolume = currentVolume;
+
+        var multiplier = float.IsFinite(gain) ? Math.Clamp(gain, 0f, 1f) : 1f;
+        var volume = entity.Comp.UnscaledVolume + SharedAudioSystem.GainToVolume(multiplier);
+        entity.Comp.LastAppliedVolume = volume;
+        if (currentVolume != volume)
+            _audio.SetVolume(entity.Owner, volume, audio);
     }
 }
