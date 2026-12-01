@@ -31,6 +31,7 @@ using Content.Server.StationRecords.Systems;
 using Content.Shared.Database;
 using Content.Shared.Preferences;
 using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Systems;
 using Content.Server._NF.Station.Components;
 using System.Text.RegularExpressions;
 using Content.Shared.UserInterface;
@@ -232,6 +233,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         var deedShuttle = EnsureComp<ShuttleDeedComponent>(shuttleUid);
         AssignShuttleDeedProperties((shuttleUid, deedShuttle), shuttleUid, name, shuttleOwner, voucherUsed);
+        EntityManager.System<ShuttleConsoleSystem>().LockPurchasedShuttle(shuttleUid);
 
         if (!voucherUsed && component.NewJobTitle != null && !HasComp<PreventShipyardTitleOverwriteComponent>(args.Actor))
         {
