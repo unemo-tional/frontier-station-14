@@ -98,9 +98,6 @@ public sealed partial class SalvageSystem : SharedSalvageSystem
 
     private float ConvertSliderValueToVolume(float value)
     {
-        if (value <= 0f)
-            return float.NegativeInfinity;
-
         var ret = AudioSystem.GainToVolume(value);
         if (!float.IsFinite(ret)) // Explicitly handle any odd cases (chiefly NaN)
             ret = SalvageExpeditionMinMusicVolume;
