@@ -37,7 +37,7 @@ public sealed class UneonTtsPlaybackSystem : EntitySystem
         {
             using var input = new MemoryStream(message.Audio, writable: false);
             stream = message.Radio ? LoadRadioAudio(message.Audio) : _audioManager.LoadAudioOggVorbis(input);
-            var parameters = AudioParams.Default.WithVolume(-10f).WithMaxDistance(SharedChatSystem.VoiceRange);
+            var parameters = AudioParams.Default.WithVolume(-6f).WithMaxDistance(SharedChatSystem.VoiceRange);
             var playing = source is { } uid
                 ? _audio.PlayEntity(stream, uid, null, parameters)
                 : _audio.PlayGlobal(stream, null, parameters);
