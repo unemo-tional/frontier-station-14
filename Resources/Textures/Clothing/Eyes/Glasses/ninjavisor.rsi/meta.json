@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from paradise station https://github.com/ParadiseSS13/Paradise/commit/ede55cc8f5b50abcd4f51d37779b56853a440a9a, equipped-EYES-arachnid modified from equipped-EYES by HTMLSystem",
+  "copyright": "Imported states (icon, equipped-EYES, inhand-left, inhand-right): CC-BY-SA-3.0; Sprited by discord:@mishutka09, equipped-EYES-arachnid modified from equipped-EYES by HTMLSystem; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Eyes/Glasses/ninjavisor.rsi | Original states: CC-BY-SA-3.0; Taken from paradise station https://github.com/ParadiseSS13/Paradise/commit/ede55cc8f5b50abcd4f51d37779b56853a440a9a, equipped-EYES-arachnid modified from equipped-EYES by HTMLSystem",
   "size": {
     "x": 32,
     "y": 32

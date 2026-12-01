@@ -1,28 +1,26 @@
 {
-    "version": 1,
-    "size":
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Imported states (icon, icon_empty, fill-1, fill-2, fill-3): CC-BY-SA-4.0; by ko4erga (discord); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Consumable/Drinks/moscowmule.rsi",
+  "states": [
     {
-        "x": 32,
-        "y": 32
+      "name": "icon"
     },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Made by RedBookcase on Github.",
-    "states":
-    [
-        {
-            "name": "icon"
-        },
-        {
-            "name": "icon_empty"
-        },
-        {
-            "name": "fill-1"
-        },
-        {
-            "name": "fill-2"
-        },
-        {
-            "name": "fill-3"
-        }
-    ]
+    {
+      "name": "icon_empty"
+    },
+    {
+      "name": "fill-1"
+    },
+    {
+      "name": "fill-2"
+    },
+    {
+      "name": "fill-3"
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Originally drawn by @Trosling (Discord)",
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Imported states (icon, inhand-left, inhand-right): CC-BY-SA-4.0; Sprites created by Davyei (Discord) for Spacestation 14.; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Specific/Chapel/codexnanotrasimus.rsi",
   "size": {
     "x": 32,
     "y": 32
@@ -20,4 +20,3 @@
     }
   ]
 }
-

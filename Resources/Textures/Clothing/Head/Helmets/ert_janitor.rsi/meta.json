@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprite taken from https://github.com/ParadiseSS13/Paradise/commit/813f0a3ae556d86dddd7c4ef93a52880de8d2e37, inhands created by Flareguy for Space Station 14",
+  "copyright": "Imported states (icon, equipped-HELMET, inhand-left, inhand-right): CC-BY-SA-3.0; Sprite made by discord:kuro_0001 (388673708753027083); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Head/Helmets/ert_janitor.rsi",
   "size": {
     "x": 32,
     "y": 32

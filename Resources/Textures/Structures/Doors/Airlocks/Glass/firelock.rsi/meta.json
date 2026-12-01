@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/tgstation/tgstation at 04e43d8c1d5097fdb697addd4395fb849dd341bd",
+  "copyright": "Original Frontier states (panel_closing, panel_open, panel_opening, welded, welded_open, base_pressure_unlit, pressure_unlit_flat, base_temperature_unlit, temperature_unlit_flat): CC-BY-SA-3.0; Taken from https://github.com/tgstation/tgstation at 04e43d8c1d5097fdb697addd4395fb849dd341bd | assembly, closed, closing, open, opening: CC-BY-SA-3.0; Sprited by _Svist_. (Discord); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Doors/Airlocks/Glass/firelock-base.rsi | bolted_unlit, closed_unlit, closing_unlit, deny_unlit, opening_unlit, emergency_unlit, pressure_unlit, temperature_unlit: CC-BY-SA-3.0; Taken from skyrat-tg at commit https://github.com/Skyrat-SS13/Skyrat-tg/commit/f9e3b58ecd64fa061f83420689bd90bfa3a4c185. frame3.png, frame4.png by github:Morb0, modified for unlits by @mishutka09 (discord:1152277579206774854); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Doors/Airlocks/Effects/airlock-effects-firelock.rsi",
   "size": {
     "x": 32,
     "y": 32
@@ -23,12 +23,21 @@
       "name": "closing",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.1,
+          0.1,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
         ]
       ]
     },
@@ -62,12 +71,21 @@
       "name": "opening",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.1,
+          0.1,
+          0.1
         ]
       ]
     },
@@ -169,19 +187,19 @@
     {
       "name": "base_temperature_unlit",
       "delays": [
-          [
-              0.8,
-              0.4
-          ]
+        [
+          0.8,
+          0.4
+        ]
       ]
     },
     {
       "name": "temperature_unlit_flat",
       "delays": [
-          [
-              0.8,
-              0.4
-          ]
+        [
+          0.8,
+          0.4
+        ]
       ]
     }
   ]

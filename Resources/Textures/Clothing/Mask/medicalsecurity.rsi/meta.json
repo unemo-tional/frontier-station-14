@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprited by LinkUyx#6557. Reptilian edit by Nairod(Github)",
+  "copyright": "Imported states (equipped-MASK-vulpkanin, equipped-MASK-reptilian): CC-BY-SA-3.0; Sprited by LinkUyx#6557. Reptilian edit by kuro(388673708753027083); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Mask/medicalsecurity.rsi | Original states: CC-BY-SA-3.0; Sprited by LinkUyx#6557. Reptilian edit by Nairod(Github)",
   "size": {
     "x": 32,
     "y": 32
@@ -15,8 +15,8 @@
       "directions": 4
     },
     {
-        "name": "equipped-MASK-vulpkanin",
-        "directions": 4
+      "name": "equipped-MASK-vulpkanin",
+      "directions": 4
     },
     {
       "name": "equipped-MASK-dog",
@@ -34,7 +34,7 @@
       "name": "equipped-MASK-cat",
       "directions": 4
     },
-	{
+    {
       "name": "equipped-MASK-chicken",
       "directions": 4
     },

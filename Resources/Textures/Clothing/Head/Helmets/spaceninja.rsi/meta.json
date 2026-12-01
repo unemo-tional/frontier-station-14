@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from paradise https://github.com/ParadiseSS13/Paradise/tree/master/icons (unknown commit). Vox state by Flareguy for SS14. Reptilian state by TiniestShark (Github).",
+  "copyright": "Imported states (icon, equipped-HELMET, equipped-HELMET-vulpkanin, inhand-left, inhand-right): CC-BY-SA-3.0; Taken from tgstation https://github.com/tgstation/tgstation (unknown commit). Vox state by Flareguy for SS14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Head/Helmets/spaceninja.rsi | Original states: CC-BY-SA-3.0; Taken from paradise https://github.com/ParadiseSS13/Paradise/tree/master/icons (unknown commit). Vox state by Flareguy for SS14. Reptilian state by TiniestShark (Github).",
   "size": {
     "x": 32,
     "y": 32

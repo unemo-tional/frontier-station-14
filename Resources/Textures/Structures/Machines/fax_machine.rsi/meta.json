@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from TauCetiClassic at commit https://github.com/TauCetiStation/TauCetiClassic/tree/23b5c47245804dd24507b75f250de5e87d34e294",
+  "copyright": "Imported states (icon): CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/pull/69397/commits/c3a05813f113a5365dad08e2ac738b7ced957162, inserting alive things and size compression by _Svist_. (Discord); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Machines/fax_machine.rsi | Original states: CC-BY-SA-3.0; Taken from TauCetiClassic at commit https://github.com/TauCetiStation/TauCetiClassic/tree/23b5c47245804dd24507b75f250de5e87d34e294",
   "extra_copyright": [
     "inserting_rosy_mothroach edited by Whatstone for Frontier Station"
   ],

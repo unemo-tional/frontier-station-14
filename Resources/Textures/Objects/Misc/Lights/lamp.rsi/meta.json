@@ -1,15 +1,15 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432, christmaslamp by Alekshhh (Github)",
+  "copyright": "Imported states (lamp, lamp-on): CC-BY-SA-3.0; Taken from tgstation at https://github.com/tgstation/tgstation/commit/fb020482a6737372d5b8f2b603d58737b22b0270, directional and christmas sprites by SonicHDC; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Misc/Lights/lamp.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432, christmaslamp by Alekshhh (Github)",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
     {
-        "name": "lamp",
-        "directions": 4
+      "name": "lamp",
+      "directions": 4
     },
     {
       "name": "christmaslamp"
@@ -18,8 +18,8 @@
       "name": "christmaslamp-on"
     },
     {
-        "name": "lamp-on",
-        "directions": 4
+      "name": "lamp-on",
+      "directions": 4
     },
     {
       "name": "off-inhand-left",

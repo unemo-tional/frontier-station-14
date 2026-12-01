@@ -1,13 +1,13 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation at https://github.com/vgstation-coders/vgstation13/commit/b440af09b52ba6bc5248e7934d148e991c928b07",
+  "copyright": "Imported states (shield_1, shield_10, shield_11, shield_12, shield_13, shield_14, shield_15, shield_2, shield_3, shield_4, shield_5, shield_6, shield_9): CC-BY-SA-3.0; Taken from vgstation at https://github.com/vgstation-coders/vgstation13/commit/b440af09b52ba6bc5248e7934d148e991c928b07; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Power/Generation/ame.rsi | Original states: CC-BY-SA-3.0; Taken from vgstation at https://github.com/vgstation-coders/vgstation13/commit/b440af09b52ba6bc5248e7934d148e991c928b07",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
-	{
+    {
       "name": "shield_0"
     },
     {
@@ -87,10 +87,10 @@
     {
       "name": "control"
     },
-	{
+    {
       "name": "static"
     },
-	{
+    {
       "name": "control_warning",
       "delays": [
         [

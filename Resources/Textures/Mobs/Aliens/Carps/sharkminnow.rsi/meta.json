@@ -5,7 +5,7 @@
     "y": 48
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprited by Nimfar11 (Github) for Space Station 14",
+  "copyright": "Imported states (icon, dead, alive): CC-BY-SA-3.0; Sprited by Nimfar11 (Github) for Space Station 14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Aliens/Carps/sharkminnow.rsi | Original states: CC-BY-SA-3.0; Sprited by Nimfar11 (Github) for Space Station 14",
   "states": [
     {
       "name": "icon"

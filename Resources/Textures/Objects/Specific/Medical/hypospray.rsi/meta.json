@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation at commit https://github.com/vgstation-coders/vgstation13/commit/1cdfb0230cc96d0ba751fa002d04f8aa2f25ad7d, modified with fill sprites by SlamBamActionman (github)",
+  "copyright": "Imported states (borghypo_s, combat_hypo, hypo): CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/23601a50d2c733122dc76e188984ed3e57aaa470; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Specific/Medical/hypospray.rsi | Original states: CC-BY-SA-3.0; Taken from vgstation at commit https://github.com/vgstation-coders/vgstation13/commit/1cdfb0230cc96d0ba751fa002d04f8aa2f25ad7d, modified with fill sprites by SlamBamActionman (github)",
   "size": {
     "x": 32,
     "y": 32

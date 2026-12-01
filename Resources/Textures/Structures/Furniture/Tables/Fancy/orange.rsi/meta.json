@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/tgstation/tgstation/blob/HEAD/icons/obj/structures.dmi",
+  "copyright": "Imported states (state_1, state_3, state_4, state_6): CC-BY-SA-3.0; Taken from https://github.com/tgstation/tgstation/blob/HEAD/icons/obj/structures.dmi; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Furniture/Tables/Fancy/orange.rsi | Original states: CC-BY-SA-3.0; Taken from https://github.com/tgstation/tgstation/blob/HEAD/icons/obj/structures.dmi",
   "states": [
     {
       "name": "full",

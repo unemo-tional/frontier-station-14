@@ -1,46 +1,46 @@
 {
-	"version": 1,
-	"size": {
-		"x": 32,
-		"y": 32
-	},
-	"license": "CC-BY-SA-3.0",
-	"copyright": "",
-	"states": [
-		{
-			"name": "wall0",
-			"directions": 4
-		},
-		{
-			"name": "wall1",
-			"directions": 4
-		},
-		{
-			"name": "wall2",
-			"directions": 4
-		},
-		{
-			"name": "wall3",
-			"directions": 4
-		},
-		{
-			"name": "wall4",
-			"directions": 4
-		},
-		{
-			"name": "wall5",
-			"directions": 4
-		},
-		{
-			"name": "wall6",
-			"directions": 4
-		},
-		{
-			"name": "wall7",
-			"directions": 4
-		},
-		{
-			"name": "full"
-		}
-	]
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "wall0, wall1, wall2, wall3, wall4, wall5, wall6, wall7, full: CC-BY-SA-3.0; By AftrLite (GitHub). Based on the anywall format by 20nypercent and rye-rice (GitHub).; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Walls/web.rsi",
+  "states": [
+    {
+      "name": "wall0",
+      "directions": 4
+    },
+    {
+      "name": "wall1",
+      "directions": 4
+    },
+    {
+      "name": "wall2",
+      "directions": 4
+    },
+    {
+      "name": "wall3",
+      "directions": 4
+    },
+    {
+      "name": "wall4",
+      "directions": 4
+    },
+    {
+      "name": "wall5",
+      "directions": 4
+    },
+    {
+      "name": "wall6",
+      "directions": 4
+    },
+    {
+      "name": "wall7",
+      "directions": 4
+    },
+    {
+      "name": "full"
+    }
+  ]
 }

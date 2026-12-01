@@ -1,25 +1,25 @@
 {
-    "version": 1,
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (icon, icon_open, inhand-right, inhand-left): CC-BY-SA-3.0; Sprite made by discord:kuro_0001 (388673708753027083); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Consumable/Drinks/robustnukie.rsi",
+  "states": [
+    {
+      "name": "icon"
     },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Made by Potato1234x (github) for SS14. Inhands by Tiniest Shark (Github)",
-    "states": [
-        {
-            "name": "icon"
-        },
-        {
-            "name": "icon_open"
-        },
-        {
-            "name": "inhand-right",
-            "directions": 4
-        },
-        {
-            "name": "inhand-left",
-            "directions": 4
-        }
-    ]
+    {
+      "name": "icon_open"
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    }
+  ]
 }

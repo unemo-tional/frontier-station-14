@@ -5,7 +5,7 @@
     "y": 64
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from /tg/station at https://github.com/Toastgoats/tgstation/commit/024a840eed2a1be3f72435c2bb39faac8025f822",
+  "copyright": "Imported states (dead, dead-unshaded): CC-BY-SA-3.0; Taken from /tg/station at https://github.com/Toastgoats/tgstation/commit/024a840eed2a1be3f72435c2bb39faac8025f822, crit-unshaded created by sir-lutz (Github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Aliens/Carps/dragon.rsi | Original states: CC-BY-SA-3.0; Taken from /tg/station at https://github.com/Toastgoats/tgstation/commit/024a840eed2a1be3f72435c2bb39faac8025f822",
   "states": [
     {
       "name": "alive",
@@ -73,7 +73,7 @@
     {
       "name": "dead"
     },
-	  {
+    {
       "name": "dead-unshaded"
     }
   ]

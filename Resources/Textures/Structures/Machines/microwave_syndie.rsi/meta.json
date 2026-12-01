@@ -1,43 +1,43 @@
 {
-    "version": 1,
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (mw, mw_unlit, mw0, mwb, inhand-right, inhand-left): CC-BY-SA-3.0; Taken from /tg/station at commit 9065b811726ae52be5d1889f436c01a24efbf47a, edited by github user @Flareguy for Space Station 14, modified by Vermidia, resprited by @mishutka09, inhand by @mishutka09; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Machines/microwave_syndie.rsi | Original states: CC-BY-SA-3.0; Taken from /tg/station at commit 9065b811726ae52be5d1889f436c01a24efbf47a, edited by github user @Flareguy for Space Station 14, modified by Vermidia, inhands by BoskiYourk (GitHub)",
+  "states": [
+    {
+      "name": "mw"
     },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from /tg/station at commit 9065b811726ae52be5d1889f436c01a24efbf47a, edited by github user @Flareguy for Space Station 14, modified by Vermidia, inhands by BoskiYourk (GitHub)",
-    "states": [
-        {
-            "name": "mw"
-        },
-        {
-            "name": "mw_unlit"
-        },
-        {
-            "name": "mw0"
-        },
-        {
-            "name": "mw_running_unlit"
-        },
-        {
-            "name": "mwb"
-        },
-        {
-            "name": "mwbloody0"
-        },
-        {
-            "name": "mwbloody1"
-        },
-        {
-            "name": "mwo"
-        },
-        {
-            "name": "inhand-right",
-            "directions": 4
-        },
-        {
-            "name": "inhand-left",
-            "directions": 4
-        }
-      ]
+    {
+      "name": "mw_unlit"
+    },
+    {
+      "name": "mw0"
+    },
+    {
+      "name": "mw_running_unlit"
+    },
+    {
+      "name": "mwb"
+    },
+    {
+      "name": "mwbloody0"
+    },
+    {
+      "name": "mwbloody1"
+    },
+    {
+      "name": "mwo"
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
     }
+  ]
+}

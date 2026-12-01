@@ -1,25 +1,25 @@
 {
-    "version": 1,
-    "license": "CC-BY-NC-SA-3.0",
-    "copyright": "Created by github user @moonheart08",
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Imported states (icon): CC-BY-NC-SA-3.0; sign and icon resprited by lzk228; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Misc/killsign.rsi | Original states: CC-BY-NC-SA-3.0; Created by github user @moonheart08",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "sign",
+      "directions": 1,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
     },
-    "states": [
-        {
-            "name": "sign",
-            "directions": 1,
-            "delays": [
-                [
-                    0.1,
-                    0.1
-                ]
-            ]
-        },
-        {
-            "name": "icon",
-            "directions": 1
-        }
-    ]
+    {
+      "name": "icon",
+      "directions": 1
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c6e3401f2e7e1e55c57060cdf956a98ef1fefc24",
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Original Frontier states (assembly-fill, assembly-glass, closed-fill, closed-glass, closing-fill, closing-glass, closing-panel, opening-fill, opening-glass, opening-panel): CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c6e3401f2e7e1e55c57060cdf956a98ef1fefc24 | assembly, closed, closing, open, opening: CC-BY-SA-4.0; By AftrLite; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Doors/Airlocks/Glass/airlock-base.rsi | bolted_unlit, closed_unlit, panel_closed, closing_unlit, deny_unlit, panel_open, opening_unlit, sparks, sparks_broken, sparks_damaged, sparks_open, welded, emergency_unlit: CC-BY-SA-4.0; By AftrLite (GitHub). Spark effects by marianolarre (GitHub).; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Doors/Airlocks/Effects/airlock-effects.rsi",
   "size": {
     "x": 32,
     "y": 32
@@ -39,11 +39,14 @@
       "delays": [
         [
           0.1,
-          0.1,
-          0.07,
-          0.07,
-          0.07,
-          0.2
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
         ]
       ]
     },
@@ -52,11 +55,14 @@
       "delays": [
         [
           0.1,
-          0.1,
-          0.07,
-          0.07,
-          0.07,
-          0.2
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
         ]
       ]
     },
@@ -105,6 +111,7 @@
         [
           0.1,
           0.1,
+          0.1,
           0.1
         ]
       ]
@@ -120,11 +127,14 @@
       "delays": [
         [
           0.1,
-          0.1,
-          0.07,
-          0.07,
-          0.07,
-          0.2
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
         ]
       ]
     },
@@ -133,11 +143,14 @@
       "delays": [
         [
           0.1,
-          0.1,
-          0.07,
-          0.07,
-          0.07,
-          0.2
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
         ]
       ]
     },
@@ -189,6 +202,7 @@
           0.1,
           0.1,
           0.1,
+          0.1,
           0.1
         ]
       ]
@@ -197,6 +211,7 @@
       "name": "sparks_broken",
       "delays": [
         [
+          0.1,
           0.1,
           0.1,
           0.1,
@@ -216,7 +231,7 @@
           0.1,
           0.1,
           0.1,
-          1.7
+          0.1
         ]
       ]
     },
@@ -224,6 +239,7 @@
       "name": "sparks_open",
       "delays": [
         [
+          0.1,
           0.1,
           0.1,
           0.1,
@@ -240,8 +256,10 @@
       "name": "emergency_unlit",
       "delays": [
         [
-          0.4,
-          0.4
+          0.1,
+          0.1,
+          0.1,
+          0.1
         ]
       ]
     }

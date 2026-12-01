@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/da354ba4e28fcaf73002d25cab0da4815808be60",
+  "copyright": "Imported states (icon): CC-BY-SA-3.0; Taken from TauCetiStation at https://github.com/TauCetiStation/TauCetiClassic/commit/ed880fc5f1c41623906f39bf8b74e3db9911cc56; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Power/Generation/Singularity/containment.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at https://github.com/tgstation/tgstation/commit/da354ba4e28fcaf73002d25cab0da4815808be60",
   "size": {
     "x": 32,
     "y": 32

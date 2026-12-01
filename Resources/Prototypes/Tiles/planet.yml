@@ -1,7 +1,7 @@
 - type: tile
   id: FloorPlanetDirt
   name: tiles-dirt-floor-undiggable # Frontier: add undiggable
-  sprite: /Textures/Tiles/Planet/dirt.rsi/dirt.png
+  sprite: /Textures/_UNEON/Tiles/SpaceSyndicate/Planet/Dirt/dirt.png
   variants: 4
   placementVariants:
   - 1.0
@@ -88,7 +88,7 @@
 - type: tile
   id: FloorBasalt
   name: tiles-basalt-floor
-  sprite: /Textures/Tiles/Planet/basalt.png
+  sprite: /Textures/_UNEON/Tiles/SpaceSyndicate/Planet/basalt.png
   isSubfloor: true
   footstepSounds:
     collection: FootstepAsteroid
@@ -136,7 +136,7 @@
 - type: tile
   id: FloorIce
   name: tiles-ice
-  sprite: /Textures/Tiles/Planet/Snow/ice.png
+  sprite: /Textures/_UNEON/Tiles/SpaceSyndicate/Planet/Snow/ice.png
   isSubfloor: true
   friction: 0.05
   heatCapacity: 10000

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by 20kdc (github) for ss14",
+  "copyright": "Imported states (mode-list, mode-link, inhand-left, inhand-right, equipped-BELT): CC-BY-SA-3.0; Made by 20kdc (github) for ss14, Resprite by github: Mureixlol; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Tools/network_configurator.rsi | Original states: CC-BY-SA-3.0; Made by 20kdc (github) for ss14",
   "size": {
     "x": 32,
     "y": 32

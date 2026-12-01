@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "supplybot drawn by netwy",
+  "copyright": "Imported states (supplybot, supplybot-moving): CC-BY-SA-3.0; supplybot drawn by netwy; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Silicon/Bots/supplybot.rsi",
   "states": [
     {
       "name": "supplybot",

@@ -1,9 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/6b3f58d7de4d4e374282819a7001eaa9bde1676d. Vox state made by Flareguy for SS14, Harpy modifications by Ghost-Prince (github) and Duran, Tail sprites by Tiniest Shark (github).",
-
+  "copyright": "Imported states (equipped-OUTERCLOTHING-vox): CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/6b3f58d7de4d4e374282819a7001eaa9bde1676d. Vox state made by Flareguy for SS14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/OuterClothing/Hardsuits/maxim.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/6b3f58d7de4d4e374282819a7001eaa9bde1676d. Vox state made by Flareguy for SS14, Harpy modifications by Ghost-Prince (github) and Duran, Tail sprites by Tiniest Shark (github).",
   "size": {
     "x": 32,
     "y": 32
