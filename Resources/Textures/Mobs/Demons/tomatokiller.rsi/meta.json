@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": " taken from TG on commit https://github.com/tgstation/tgstation/commit/7e5f13f558253e76865e81c9641b7ec68e57754b, inhands by mubururu_ (github)",
+  "copyright": "Imported states (alive, dead): CC-BY-SA-3.0;  taken from TG on commit https://github.com/tgstation/tgstation/commit/7e5f13f558253e76865e81c9641b7ec68e57754b, inhands by mubururu_ (github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Demons/tomatokiller.rsi | Original states: CC-BY-SA-3.0;  taken from TG on commit https://github.com/tgstation/tgstation/commit/7e5f13f558253e76865e81c9641b7ec68e57754b, inhands by mubururu_ (github)",
   "states": [
     {
       "name": "alive",

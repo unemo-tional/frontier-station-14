@@ -5,10 +5,19 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/tgstation/tgstation at commit e06b82a7f4b2b09216fb28fd384c95a2e1dc50e5",
+  "copyright": "Taken from https://github.com/tgstation/tgstation at commit e06b82a7f4b2b09216fb28fd384c95a2e1dc50e5; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Windows/cracks-diagonal.rsi",
   "states": [
-    {"name": "DamageOverlay_5", "directions": 1},
-    {"name": "DamageOverlay_10", "directions": 1},
-    {"name": "DamageOverlay_20", "directions": 1}
+    {
+      "name": "DamageOverlay_5",
+      "directions": 1
+    },
+    {
+      "name": "DamageOverlay_10",
+      "directions": 1
+    },
+    {
+      "name": "DamageOverlay_20",
+      "directions": 1
+    }
   ]
 }

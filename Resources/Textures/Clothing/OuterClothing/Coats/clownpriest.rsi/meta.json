@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from Yogstation at https://github.com/yogstation13/Yogstation/commit/18ab2203bc47b7590f2c72b5f7969eafa723f033",
+  "copyright": "Imported states (inhand-left): CC-BY-SA-3.0; Taken from /tg/station 13 at commit https://github.com/tgstation/tgstation/commit/3dbc8c3c121e3ade9158303c2819b47206b0f93d. inhand-left modified by K-Dynamic (github).; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/OuterClothing/Coats/clownpriest.rsi | Original states: CC-BY-SA-3.0; Taken from Yogstation at https://github.com/yogstation13/Yogstation/commit/18ab2203bc47b7590f2c72b5f7969eafa723f033",
   "size": {
     "x": 32,
     "y": 32

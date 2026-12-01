@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from baystation at https://github.com/Baystation12/Baystation12/commit/ded74aff42136a7953c551a2a94cebc81f62f9fb, Inhand sprites by onesch",
+  "copyright": "Imported states (inhand-left, inhand-right): CC-BY-SA-3.0; Taken from baystation at https://github.com/Baystation12/Baystation12/commit/ded74aff42136a7953c551a2a94cebc81f62f9fb, Inhand sprites by TiniestShark (github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Specific/Atmos/gasanalyzer.rsi | Original states: CC-BY-SA-3.0; Taken from baystation at https://github.com/Baystation12/Baystation12/commit/ded74aff42136a7953c551a2a94cebc81f62f9fb, Inhand sprites by onesch",
   "size": {
     "x": 32,
     "y": 32

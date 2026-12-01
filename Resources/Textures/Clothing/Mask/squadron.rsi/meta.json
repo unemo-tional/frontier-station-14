@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by Nimfar11 (GitHub) for Space Station 14. Reptilian edit by Nairod(Github), vox edit by Flareguy",
+  "copyright": "Imported states (icon, equipped-MASK, equipped-MASK-reptilian, equipped-MASK-vulpkanin, inhand-left, inhand-right): CC-BY-SA-3.0; Made by Nimfar11 (GitHub) for Space Station 14, resprite by @linkblyat. Reptilian edit by kuro(388673708753027083), vox edit by Flareguy; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Mask/squadron.rsi | Original states: CC-BY-SA-3.0; Made by Nimfar11 (GitHub) for Space Station 14. Reptilian edit by Nairod(Github), vox edit by Flareguy",
   "size": {
     "x": 32,
     "y": 32

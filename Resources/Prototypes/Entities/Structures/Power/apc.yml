@@ -36,20 +36,26 @@
     - state: lock0-unlocked
       shader: unshaded
       map: ["enum.ApcVisualLayers.InterfaceLock"]
+      visible: false
     - state: lock1-unlocked
       shader: unshaded
       map: ["enum.ApcVisualLayers.PanelLock"]
+      visible: false
     - state: channel0-auto_on
       shader: unshaded
       map: ["enum.ApcVisualLayers.Equipment"]
     - state: channel1-auto_on
       shader: unshaded
       map: ["enum.ApcVisualLayers.Lighting"]
+      visible: false
     - state: channel2-auto_on
       shader: unshaded
       map: ["enum.ApcVisualLayers.Environment"]
+      visible: false
   - type: Appearance
   - type: ApcVisuals
+    numLockIndicators: 0
+    numChannelIndicators: 1
   - type: Battery
     maxCharge: 50000
     startingCharge: 0

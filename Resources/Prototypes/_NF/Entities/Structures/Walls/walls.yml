@@ -32,9 +32,10 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: Sprite
-    sprite: _NF/Structures/Walls/shuttleinterior.rsi
+    sprite: Structures/Walls/shuttle.rsi
   - type: Icon
-    sprite: _NF/Structures/Walls/shuttleinterior.rsi
+    sprite: Structures/Walls/shuttle.rsi
+    state: full
   - type: Construction
     graph: Girder
     node: shuttleInteriorWall

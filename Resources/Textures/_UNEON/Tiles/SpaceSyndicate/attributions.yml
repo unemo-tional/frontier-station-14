@@ -1,0 +1,293 @@
+- files: ["bar.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Checker/checker-bar.png
+
+- files: ["blue_circuit.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Circuit/circuit-blue.png
+
+- files: ["cave.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by Imaginos16 (GitHub), modified by AftrLite (GitHub)"
+  source: "https://github.com/shiptest-ss13/Shiptest/blob/0074e283f49378cf125131d873069e2366a7e459/icons/turf/floors/asteroid.dmi"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Cave/cave.png
+
+- files: ["checker_dark.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Checker/checker-dark.png
+
+- files: ["chromite.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "taken at commit 0587dd16e28108bdf0b0a28e2caae4319845e861, and recolored by TheShuEd"
+  source: "https://github.com/Mojave-Sun/mojave-sun-13"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Chromite/chromite.png
+
+- files: ["clown.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Checker/checker-clown.png
+
+- files: ["dark.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "TauCetiStation commit 4cd533cf0a4243050364023af9a4fcaca209dce7"
+  source: "https://github.com/TauCetiStation/TauCetiClassic/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Dark/dark.png
+
+- files: ["dark_herringbone.png"]
+  license: "CC0-1.0"
+  copyright: "Morb0 commit https://github.com/space-syndicate/space-station-14/pull/528"
+  source: "https://github.com/space-syndicate/space-station-14/pull/528"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Dark/dark-herringbone.png
+
+- files: ["dark_marble.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Marble/dark-marble.png
+
+- files: ["dark_mini.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Dark/dark-mini.png
+
+- files: ["dark_pavement.png"]
+  license: "CC0-1.0"
+  copyright: "Created by github user @morb0"
+  source: "https://github.com/space-syndicate/space-station-14/pull/489"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Dark/dark-pavement.png
+
+- files: ["dark_plastic.png"]
+  license: "CC0-1.0"
+  copyright: "Created by github user @morb0"
+  source: "https://github.com/space-syndicate/space-station-14/pull/489"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Dark/dark-plastic.png
+
+- files: ["dirt.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Created by .vladimirs"
+  source: "https://github.com/crystallpunk-14/crystall-punk-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Dirt/dirt.png
+
+- files: ["freezer.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/freezer.png
+
+- files: ["gold.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/gold.png
+
+- files: ["grating_maint.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/grating-maint.png
+
+- files: ["green_circuit.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Circuit/circuit-green.png
+
+- files: ["kitchen.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "TauCetiStation commit 4cd533cf0a4243050364023af9a4fcaca209dce7"
+  source: "https://github.com/TauCetiStation/TauCetiClassic/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Checker/checker-kitchen.png
+
+- files: ["lattice.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/lattice.png
+
+- files: ["lime.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/lime.png
+
+- files: ["meat.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/meat.png
+
+- files: ["mime.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Checker/checker-mime.png
+
+- files: ["plastic.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Gray/gray-plastic.png
+
+- files: ["plating_damaged.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Damage overlays by WJohn (GitHub). Plating tile by AftrLite (GitHub)."
+  source: "https://github.com/wall-nerds/wallening/blob/9428d97a4fadf8a486b0c6fbe2ee345a2780e687/icons/turf/damaged.dmi"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/plating-damaged.png
+
+- files: ["red_circuit.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Circuit/circuit-red.png
+
+- files: ["reinforced.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "tgstation commit 8abb19545828230d92ba18827feeb42a67a55d49, cropped_parallax modified from parallax, [reinforced, snow] modified by Ko4erga (discord), wood resprited by Meowstushka and modified by Ko4erga (discord)"
+  source: "https://github.com/tgstation/tgstation/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/reinforced.png
+
+- files: ["shuttleblack.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-black.png
+
+- files: ["shuttleblue.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-blue.png
+
+- files: ["shuttlegrey.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-gray.png
+
+- files: ["shuttleorange.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-orange.png
+
+- files: ["shuttlepurple.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-purple.png
+
+- files: ["shuttlered.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-red.png
+
+- files: ["shuttlewhite.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modified by Flareguy for Space Station 14, resprited by @mishutka09 (discord:1152277579206774854)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Shuttle/shuttle-white.png
+
+- files: ["silver.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/silver.png
+
+- files: ["steel.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "TauCetiStation commit 4cd533cf0a4243050364023af9a4fcaca209dce7"
+  source: "https://github.com/TauCetiStation/TauCetiClassic/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Gray/gray.png
+
+- files: ["steel_damaged.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Damage overlays by WJohn (GitHub). Gray tile by AftrLite (GitHub)."
+  source: "https://github.com/wall-nerds/wallening/blob/9428d97a4fadf8a486b0c6fbe2ee345a2780e687/icons/turf/damaged.dmi"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Gray/gray-damaged.png
+
+- files: ["steel_mini.png"]
+  license: "CC0-1.0"
+  copyright: "Created by github user @morb0"
+  source: "https://github.com/space-syndicate/space-station-14/pull/489"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Gray/gray-mini.png
+
+- files: ["steel_mono.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "vgstation13 at roughly commit e4d3ea7f69d21c3667be12b114fa935c4640cb05, asteroid_red and asteroid_tile taken from commit /vg/station at commit 02b9f6894af4419c9f7e699a22c402b086d8067, mono resprited by @mishutka09 (discord:1152277579206774854), freezer resprited by Ko4erga (discord), showroom by sentryprimies (discord)"
+  source: "https://github.com/vgstation-coders/vgstation13"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Gray/gray-mono.png
+
+- files: ["steel_pavement.png"]
+  license: "CC0-1.0"
+  copyright: "Created by github user @morb0"
+  source: "https://github.com/space-syndicate/space-station-14/pull/489"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Gray/gray-pavement.png
+
+- files: ["super_reinforced.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/super_reinforced.png
+
+- files: ["tech_maint_dark.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)"
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/Dark/dark-maint.png
+
+- files: ["white.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/White/white.png
+
+- files: ["white_marble.png"]
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Marble/white-marble.png
+
+- files: ["white_mini.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/White/white-mini.png
+
+- files: ["white_pavement.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by github user @Flareguy, original, unedited base tiles modified from /tg/station at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae and github user @moonheart08"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Basic/White/white-pavement.png
+
+- files: ["wood.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "tgstation commit 8abb19545828230d92ba18827feeb42a67a55d49, cropped_parallax modified from parallax, [reinforced, snow] modified by Ko4erga (discord), wood resprited by Meowstushka and modified by Ko4erga (discord)"
+  source: "https://github.com/tgstation/tgstation/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Wood/wood.png
+
+- files: ["wood_broken.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "taken at https://github.com/ParadiseSS13/Paradise/blob/8b7f4c8b69c74c6de5a755272eb8d3520f3d87c7/icons/turf/floors.dmi; resprited by Meowstushka and modified by Ko4erga (discord)"
+  source: "https://github.com/ParadiseSS13/Paradise"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Wood/wood-broken.png
+
+- files: ["wood_large.png"]
+  license: "CC0-1.0"
+  copyright: "Created by ps3moira (github) for space-station-14; resprited by Meowstushka and modified by Ko4erga (discord)"
+  source: "https://github.com/space-wizards/space-station-14/"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Wood/wood-large.png
+
+- files: ["wood_tile.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "by brainfood for space-station-14; wood tile resprited by Dezzzix and modified by Ko4erga (discord)"
+  source: "https://github.com/space-wizards/space-station-14/pull/12193"
+  # Imported from https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Tiles/Wood/wood-tile.png

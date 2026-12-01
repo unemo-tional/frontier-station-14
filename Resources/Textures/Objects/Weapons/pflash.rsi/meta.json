@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/f349b842c84f500399bd5673e5e34a6bc45b001a",
+  "copyright": "Imported states (off, on, on-unlit, flashing): CC-BY-SA-3.0; Taken from TauCetiStation at commit https://github.com/TauCetiStation/TauCetiClassic/commit/b9a629d13b54be97631e4aa83a06c6a6225136d9; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Weapons/pflash.rsi",
   "size": {
     "x": 32,
     "y": 32

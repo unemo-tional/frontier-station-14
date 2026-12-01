@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from Paradise at commit bad1ec7aa2c86df5794dc6ba28be05ebd0228012",
+  "copyright": "Imported states (icon, equipped-OUTERCLOTHING, inhand-left, inhand-right): CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/2fea0a59470c476cf3f927833d3918d89cbe6af8. Vox state made by Flareguy for SS14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/OuterClothing/Coats/hos_trenchcoat.rsi | Original states: CC-BY-SA-3.0; Taken from Paradise at commit bad1ec7aa2c86df5794dc6ba28be05ebd0228012",
   "size": {
     "x": 32,
     "y": 32

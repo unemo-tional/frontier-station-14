@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by PixelTheKermit (github) for SS14",
+  "copyright": "Imported states (state_1, state_3, state_4, state_6): CC-BY-SA-3.0; Made by PixelTheKermit (github) for SS14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Furniture/Tables/web.rsi | Original states: CC-BY-SA-3.0; Made by PixelTheKermit (github) for SS14",
   "states": [
     {
       "name": "full",

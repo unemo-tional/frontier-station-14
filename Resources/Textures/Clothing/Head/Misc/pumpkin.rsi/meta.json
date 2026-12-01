@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e. vox states by Flareguy",
+  "copyright": "Imported states (icon, icon-on, icon-flash): CC-BY-SA-3.0; Resprited by https://github.com/GamaYouNow. vox states by Flareguy; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Head/Misc/pumpkin.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e. vox states by Flareguy",
   "size": {
     "x": 32,
     "y": 32

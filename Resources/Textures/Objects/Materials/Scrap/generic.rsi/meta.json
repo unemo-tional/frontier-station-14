@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by Flareguy & EmoGarbage404 using assets taken from https://github.com/tgstation/tgstation at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae",
+  "copyright": "Imported states (firelock-1-inhand-left, firelock-1-inhand-right, firelock-2-inhand-left, firelock-2-inhand-right, junk-airlock-1, junk-airlock-2, junk-camera, junk-canister-1, junk-firelock-1, junk-firelock-2): CC-BY-SA-3.0; Made by Flareguy & EmoGarbage404 using assets taken from https://github.com/tgstation/tgstation at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae, airlocks, camera resprited by @mishutka09 & canister1 resprited by @dreamlyjack, airlock-inhand and firelock-inhand resprited MureixloI(discord @mishutka09); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Materials/Scrap/generic.rsi | Original states: CC-BY-SA-3.0; Made by Flareguy & EmoGarbage404 using assets taken from https://github.com/tgstation/tgstation at commit 6665eec76c98a4f3f89bebcd10b34b47dcc0b8ae",
   "size": {
     "x": 32,
     "y": 32

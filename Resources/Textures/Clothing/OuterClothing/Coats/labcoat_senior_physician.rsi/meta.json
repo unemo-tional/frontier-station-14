@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Edit by Nairodian (github) of labcoat.rsi from Space-Station-14 at pull request https://github.com/space-wizards/space-station-14/pull/10758,",
+  "copyright": "Imported states (icon, icon-open, equipped-OUTERCLOTHING, open-equipped-OUTERCLOTHING, inhand-left, inhand-right, open-inhand-left, open-inhand-right): CC-BY-SA-3.0; Edit by Nairodian (github) of labcoat.rsi from Space-Station-14 at pull request https://github.com/space-wizards/space-station-14/pull/10758, resprite by muriexlol; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/OuterClothing/Coats/labcoat_senior_physician.rsi",
   "size": {
     "x": 32,
     "y": 32

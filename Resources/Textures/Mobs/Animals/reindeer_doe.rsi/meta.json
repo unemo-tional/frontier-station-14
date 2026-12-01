@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Deer by Calciumtrice, usable under Creative Commons Attribution 3.0 license, from https://opengameart.org/content/deer, edited by IProduceWidgets (github)",
+  "copyright": "Imported states (reindeer_doe_dead): CC-BY-SA-3.0; Deer by Calciumtrice, usable under Creative Commons Attribution 3.0 license, from https://opengameart.org/content/deer, edited by IProduceWidgets (github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Animals/reindeer_doe.rsi | Original states: CC-BY-SA-3.0; Deer by Calciumtrice, usable under Creative Commons Attribution 3.0 license, from https://opengameart.org/content/deer, edited by IProduceWidgets (github)",
   "states": [
     {
       "name": "reindeer_doe",
@@ -16,21 +16,21 @@
           0.2,
           0.2,
           0.2,
-		  0.2
+          0.2
         ],
         [
           1,
           0.2,
           0.2,
           0.2,
-		  0.2
+          0.2
         ],
         [
           0.2,
           0.2,
           0.2,
           0.2,
-		  1
+          1
         ],
         [
           0.2,
@@ -41,10 +41,10 @@
         ]
       ]
     },
-	{
-	  "name": "reindeer_doe_still",
-	  "directions": 4
-	},
+    {
+      "name": "reindeer_doe_still",
+      "directions": 4
+    },
     {
       "name": "reindeer_doe_dead"
     }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/3793e6187a25aa3edd925f2c8984fd3bc5fa3581/icons/obj/smooth_structures/brass_table.dmi",
+  "copyright": "Imported states (state_1, state_3, state_4, state_6): CC-BY-SA-3.0; Taken from tgstation at https://github.com/tgstation/tgstation/blob/3793e6187a25aa3edd925f2c8984fd3bc5fa3581/icons/obj/smooth_structures/brass_table.dmi; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Furniture/Tables/brass.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at https://github.com/tgstation/tgstation/blob/3793e6187a25aa3edd925f2c8984fd3bc5fa3581/icons/obj/smooth_structures/brass_table.dmi",
   "size": {
     "x": 32,
     "y": 32
@@ -9,155 +9,155 @@
   "states": [
     {
       "name": "full",
-	  "delays": [
-	    [
-		  1
-		]
-	  ]
+      "delays": [
+        [
+          1
+        ]
+      ]
     },
     {
       "name": "state_0",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_1",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_2",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_3",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_4",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_5",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_6",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     },
     {
       "name": "state_7",
-	  "directions": 4,
-	  "delays": [
-	    [
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		],
-		[
-		  1.0
-		]
-	  ]
+      "directions": 4,
+      "delays": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from cev-eris at commit https://github.com/discordia-space/CEV-Eris/commit/760f0be7af33a31f5a08a3291864e91539d0ebb7. Vox state made by Flareguy for Space Station 14. Tail sprites by Tiniest Shark (github), harpy edit by VMSolidus",
+  "copyright": "Imported states (equipped-OUTERCLOTHING-vox, equipped-OUTERCLOTHING-reptilian): CC-BY-SA-3.0; Taken from cev-eris at commit https://github.com/discordia-space/CEV-Eris/commit/760f0be7af33a31f5a08a3291864e91539d0ebb7, reptilian made by murouxlul(705433554602950793). Vox state made by Flareguy for Space Station 14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/OuterClothing/Suits/bombsuit.rsi | Original states: CC-BY-SA-3.0; Taken from cev-eris at commit https://github.com/discordia-space/CEV-Eris/commit/760f0be7af33a31f5a08a3291864e91539d0ebb7. Vox state made by Flareguy for Space Station 14. Tail sprites by Tiniest Shark (github), harpy edit by VMSolidus",
   "size": {
     "x": 32,
     "y": 32
@@ -17,8 +17,8 @@
     {
       "name": "equipped-OUTERCLOTHING-vox",
       "directions": 4
-	},
-	{
+    },
+    {
       "name": "equipped-OUTERCLOTHING-harpy",
       "directions": 4
     },

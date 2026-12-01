@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Frezon canister modified from tgstation, the rest are taken from tgstation at commit https://github.com/tgstation/tgstation/commit/f8581a636acfc1517611a680b7711a74fc7ef335",
+  "copyright": "Imported states (black, black-1, blue, blue-1, can-connector, locked, unlocked, can-o0, can-o1, can-o2, can-o3, can-open, grey, grey-1, orange, orange-1, red, red-1, redws, redws-1, yellow, yellow-1, green, green-1, greenys, greenys-1, darkblue, darkblue-1, frezon, frezon-1, water_vapor, water_vapor-1): CC-BY-SA-3.0; Taken from TauCetiClassic at commit https://github.com/TauCetiStation/TauCetiClassic/tree/13b5c47145804dd24507b75f250de5e87d34e194, integrity & masks fixed by @mishutka09(discord:1152277579206774854); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Storage/canister.rsi | Original states: CC-BY-SA-3.0; Frezon canister modified from tgstation, the rest are taken from tgstation at commit https://github.com/tgstation/tgstation/commit/f8581a636acfc1517611a680b7711a74fc7ef335",
   "size": {
     "x": 32,
     "y": 32

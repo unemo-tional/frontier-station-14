@@ -1,6 +1,6 @@
 {
-  "copyright" : "Taken from https://github.com/tgstation/tgstation at at https://github.com/tgstation/tgstation/commit/40d89d11ea4a5cb81d61dc1018b46f4e7d32c62a",
-  "license" : "CC-BY-SA-3.0",
+  "copyright": "Imported states (ripley_chassis, ripley_harness, ripley_harness+o, ripley_r_arm, ripley_r_arm+o, ripley_l_arm, ripley_l_arm+o, ripley_r_leg, ripley_r_leg+o, ripley_l_leg, ripley_l_leg+o, ripley0, ripley1, ripley2, ripley3, ripley4, ripley5, ripley6, ripley7, ripley8, ripley9, ripley10, ripley11, ripley12, ripley13, ripley14, ripley15, ripley16, ripley17, ripley18): CC-BY-SA-3.0; Taken from https://github.com/tgstation/tgstation at at https://github.com/tgstation/tgstation/commit/40d89d11ea4a5cb81d61dc1018b46f4e7d32c62a, edited by TiniestShark (Github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Specific/Mech/ripley_construction.rsi",
+  "license": "CC-BY-SA-3.0",
   "version": 1,
   "size": {
     "x": 32,

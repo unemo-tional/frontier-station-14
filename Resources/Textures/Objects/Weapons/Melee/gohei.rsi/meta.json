@@ -1,10 +1,10 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/799647e170c9b7dbdbb28bdf46234e012b6bd6c8",
+  "copyright": "Imported states (inhand-left, inhand-right, gohei): CC-BY-SA-3.0; Created by discord:𝘽𝙚𝙡𝙖𝙮#7441; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Weapons/Melee/gohei.rsi",
   "size": {
-      "x": 32,
-      "y": 32
+    "x": 32,
+    "y": 32
   },
   "states": [
     {

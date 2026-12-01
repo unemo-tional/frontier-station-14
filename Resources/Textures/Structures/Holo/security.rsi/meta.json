@@ -4,29 +4,29 @@
     "x": 32,
     "y": 32
   },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Made by Kit0vras#5869 (discord) / Kit0vras (github) for SS14",
-    "states": [
-        {
-            "name": "icon",
-            "delays": [
-                [
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2
-                ]
-            ]
-        }
-    ]
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (icon): CC-BY-SA-3.0; Made by Kit0vras#5869 (discord) / Kit0vras (github) for SS14, localized by discord:kuro_0001 (388673708753027083); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Holo/security.rsi",
+  "states": [
+    {
+      "name": "icon",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
 }

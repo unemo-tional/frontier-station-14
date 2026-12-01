@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/5a73e8f825ff279e82949b9329783a9e3070e2da. Equipped-EYES-arachnid and equipped-EYES-moth modified from equipped-EYES by HTMLSystem",
+  "copyright": "Imported states (icon, equipped-EYES, equipped-EYES-hamster, inhand-left, inhand-right): CC-BY-SA-3.0; Sprited by discord:@mishutka09. Equipped-EYES-arachnid and equipped-EYES-moth modified from equipped-EYES by HTMLSystem; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Eyes/Glasses/glasses.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/5a73e8f825ff279e82949b9329783a9e3070e2da. Equipped-EYES-arachnid and equipped-EYES-moth modified from equipped-EYES by HTMLSystem",
   "size": {
     "x": 32,
     "y": 32

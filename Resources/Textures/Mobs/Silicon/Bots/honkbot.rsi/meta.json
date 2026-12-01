@@ -1,19 +1,19 @@
 {
-   "copyright" : "Taken from https://github.com/tgstation/tgstation at https://github.com/tgstation/tgstation/commit/40d89d11ea4a5cb81d61dc1018b46f4e7d32c62a, jonkbot made by Alekshhh (github) for ss14",
-   "license" : "CC-BY-SA-3.0",
-   "size" : {
-      "x" : 32,
-      "y" : 32
-   },
-   "states" : [
-      {
-         "directions" : 1,
-         "name" : "honkbot"
-      },
-      {
-         "directions" : 1,
-         "name" : "jonkbot"
-      }
-   ],
-   "version" : 1
+  "copyright": "Imported states (honkbot, jonkbot): CC-BY-SA-3.0; Taken from https://github.com/tgstation/tgstation at https://github.com/tgstation/tgstation/commit/40d89d11ea4a5cb81d61dc1018b46f4e7d32c62a, jonkbot made by Alekshhh (github) for ss14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Silicon/Bots/honkbot.rsi",
+  "license": "CC-BY-SA-3.0",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "directions": 1,
+      "name": "honkbot"
+    },
+    {
+      "directions": 1,
+      "name": "jonkbot"
+    }
+  ],
+  "version": 1
 }

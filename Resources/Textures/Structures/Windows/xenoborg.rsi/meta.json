@@ -1,46 +1,46 @@
 {
-    "version": 1,
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Created by Samuka-C (github).",
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "By AftrLite (GitHub). Based on the anywall format by 20nypercent and rye-rice (GitHub).; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Windows/exo-resin-borg.rsi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "full"
     },
-    "states": [
-        {
-            "name": "full"
-        },
-        {
-            "name": "xenoborg0",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg1",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg2",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg3",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg4",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg5",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg6",
-            "directions": 4
-        },
-        {
-            "name": "xenoborg7",
-            "directions": 4
-        }
-    ]
+    {
+      "name": "xenoborg0",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg1",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg2",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg3",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg4",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg5",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg6",
+      "directions": 4
+    },
+    {
+      "name": "xenoborg7",
+      "directions": 4
+    }
+  ]
 }

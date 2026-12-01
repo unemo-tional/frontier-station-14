@@ -1,13 +1,13 @@
 {
   "version": 1,
   "license": "CC-BY-NC-SA-3.0",
-  "copyright": "mirrorcult, texturized by aexxie",
+  "copyright": "Imported states (fulltile_overlay, brick_box, brick_corner_ne, brick_corner_nw, brick_corner_se, brick_corner_sw, brick_end_e, brick_end_n, brick_end_s, brick_end_w, brick_line_e, brick_line_n, brick_line_s, brick_line_w, halftile_overlay, halftile_overlay_90, halftile_overlay_180, halftile_overlay_270, quartertile_overlay, quartertile_overlay_90, quartertile_overlay_180, quartertile_overlay_270, threequartertile_overlay, threequartertile_overlay_90, threequartertile_overlay_180, threequartertile_overlay_270, checkerNESW, checkerNWSE, diagonal, diagonal_checker_a, diagonal_checker_b, herringbone, minitile, minitile_checker_a, minitile_checker_b, minitile_diagonal, minitile_diagonal_a, minitile_diagonal_b, minitile_box, minitile_corner_ne, minitile_corner_nw, minitile_corner_se, minitile_corner_sw, minitile_end_e, minitile_end_n, minitile_end_s, minitile_end_w, minitile_inner_ne, minitile_inner_nw, minitile_inner_se, minitile_inner_sw, minitile_line_e, minitile_line_n, minitile_line_s, minitile_line_w, mono, offset, offset_checker_a, offset_checker_b, pavement, pavement_checker_a, pavement_checker_b, pavement_vertical, pavement_vertical_checker_a, pavement_vertical_checker_b): CC-BY-NC-SA-3.0; WalterJe; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Decals/Overlays/greyscale.rsi",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
-	{
+    {
       "name": "fulltile_overlay"
     },
     {

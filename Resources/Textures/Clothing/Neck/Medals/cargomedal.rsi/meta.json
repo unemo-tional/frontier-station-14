@@ -1,18 +1,18 @@
 {
-    "version": 1,
-    "license": "CC-BY-SA-3.0",
-    "copyright": "made by AsikKEsel",
-    "size": {
-      "x": 32,
-      "y": 32
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (equipped-NECK): CC-BY-SA-3.0; made by AsikKEsel, inhands by TiniestShark (Github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Neck/Medals/cargomedal.rsi | Original states: CC-BY-SA-3.0; made by AsikKEsel",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
     },
-    "states": [
-      {
-        "name": "icon"
-      },
-      {
-        "name": "equipped-NECK",
-        "directions": 4
-      }
-    ]
-  }
+    {
+      "name": "equipped-NECK",
+      "directions": 4
+    }
+  ]
+}

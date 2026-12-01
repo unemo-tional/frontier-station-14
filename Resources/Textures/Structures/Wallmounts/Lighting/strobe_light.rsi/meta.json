@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "by Ko4erga (discord)",
+  "copyright": "Imported states (base, empty, glow, broken): CC-BY-SA-3.0; By AftrLite (GitHub); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Wallmounts/Lighting/strobe_light.rsi",
   "size": {
     "x": 32,
     "y": 32
@@ -15,7 +15,7 @@
       "name": "empty",
       "directions": 4
     },
-	  {
+    {
       "name": "glow",
       "directions": 4
     },

@@ -1,30 +1,30 @@
 {
-    "version": 1,
-    "license": "CC-BY-NC-SA-3.0",
-    "copyright": "Taken/modified from tgstation at commit https://github.com/tgstation/tgstation/commit/115340490365e480b80adc06da54ee52aa99f653",
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (icon, inhand-left, inhand-right, wielded-inhand-left, wielded-inhand-right): CC-BY-SA-3.0; Created by discord:𝘽𝙚𝙡𝙖𝙮#7441; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Weapons/Melee/cult_halberd.rsi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
     },
-    "states": [
-        {
-            "name": "icon"
-        },
-        {
-            "name": "inhand-left",
-            "directions": 4
-        },
-        {
-            "name": "inhand-right",
-            "directions": 4
-        },
-        {
-            "name": "wielded-inhand-left",
-            "directions": 4
-        },
-        {
-            "name": "wielded-inhand-right",
-            "directions": 4
-        }
-    ]
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "wielded-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "wielded-inhand-right",
+      "directions": 4
+    }
+  ]
 }

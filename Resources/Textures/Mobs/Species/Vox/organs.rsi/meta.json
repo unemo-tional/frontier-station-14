@@ -1,25 +1,25 @@
 {
-    "version": 1,
-    "license": "CC-BY-SA-3.0",
-    "copyright": "made by mubururu_ (github)",
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (lung-l, lung-r): CC-BY-SA-3.0; Originally from Paradise station, updated and edited for SS14 by MissKay1994 (github), brain by JackTheDragon (github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Species/Vox/organs.rsi | Original states: CC-BY-SA-3.0; made by mubururu_ (github)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "lungs-inhand-left",
+      "directions": 4
     },
-    "states": [
-        {
-            "name": "lungs-inhand-left",
-            "directions": 4
-        },
-        {
-            "name": "lungs-inhand-right",
-            "directions": 4
-        },
-        {
-            "name": "lung-l"
-        },
-        {
-            "name": "lung-r"
-        }
-    ]
+    {
+      "name": "lungs-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "lung-l"
+    },
+    {
+      "name": "lung-r"
+    }
+  ]
 }

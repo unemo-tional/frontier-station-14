@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from CEV-Eris at commit https://github.com/discordia-space/CEV-Eris/commit/14517938186858388656a6aee14bf47af9e9649f - then modified by brainfood1183 (github)",
+  "license": "CC-BY-SA-4.0",
+  "copyright": "assembly, closed, closing, open, opening: CC-BY-SA-4.0; By AftrLite; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Doors/Airlocks/Standard/shuttle-syndicate.rsi | bolted_unlit, closed_unlit, closing_unlit, deny_unlit, opening_unlit, panel_closing, panel_open, panel_opening, welded, emergency_unlit: CC-BY-SA-4.0; By AftrLite; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Doors/Airlocks/Effects/airlock-effects-shuttle.rsi",
   "size": {
     "x": 32,
     "y": 32
@@ -23,46 +23,44 @@
       "name": "closing",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "closing_unlit",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "deny_unlit",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "open"
@@ -71,46 +69,49 @@
       "name": "opening",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "opening_unlit",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "panel_closing",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "panel_open"
@@ -119,16 +120,17 @@
       "name": "panel_opening",
       "delays": [
         [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
+          0.1,
+          0.05,
+          0.05,
+          0.03,
+          0.03,
+          0.03,
+          0.05,
+          0.05,
+          0.1
+        ]
       ]
-    ]
     },
     {
       "name": "welded"
@@ -137,8 +139,10 @@
       "name": "emergency_unlit",
       "delays": [
         [
-          0.4,
-          0.4
+          0.1,
+          0.1,
+          0.1,
+          0.1
         ]
       ]
     }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprite by https://github.com/noudoit",
+  "copyright": "Imported states (equipped-BACKPACK, off-inhand-left, off-inhand-right, on-inhand-left, on-inhand-right): CC-BY-SA-3.0; Sprite by https://github.com/noudoit, inhands by TiniestShark (Github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Weapons/Melee/stunprod.rsi | Original states: CC-BY-SA-3.0; Sprite by https://github.com/noudoit",
   "size": {
     "x": 32,
     "y": 32

@@ -1,144 +1,144 @@
 {
-    "version": 1,
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Imported states (cart, cart_garbage, cart_mop, cart_replacer, cart_sign1, cart_sign2, cart_sign3, cart_sign4, cart_spray, cart_goldenplunger, cart_water-1, cart_water-2, cart_water-3): CC-BY-SA-3.0; Taken from TauCetiStation at commit https://github.com/TauCetiStation/TauCetiClassic/pull/970/commits/6f0a020e35a78b997420ca8ffff2c1de4bad3428, cart_goldenplunger modified from cart_plunger by TiniestShark (github); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Objects/Specific/Janitorial/janitorial_cart.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/f8f4aeda930fcd0805ca4cc76d9bc9412a5b3428, cart_goldenplunger modified from cart_plunger by TiniestShark (github)",
+  "states": [
+    {
+      "name": "cart",
+      "directions": 4
     },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/f8f4aeda930fcd0805ca4cc76d9bc9412a5b3428, cart_goldenplunger modified from cart_plunger by TiniestShark (github)",
-    "states": [
-        {
-            "name": "cart",
-            "directions": 4
-        },
-        {
-            "name": "cart_garbage",
-            "directions": 4
-        },
-        {
-            "name": "cart_mop",
-            "directions": 4
-        },
-        {
-            "name": "cart_advmop",
-            "directions": 4
-        },
-        {
-            "name": "cart_bucket",
-            "directions": 4
-        },
-        {
-            "name": "cart_replacer",
-            "directions": 4
-        },
-        {
-            "name": "cart_sign1",
-            "directions": 4
-        },
-        {
-            "name": "cart_sign2",
-            "directions": 4
-        },
-        {
-            "name": "cart_sign3",
-            "directions": 4
-        },
-        {
-            "name": "cart_sign4",
-            "directions": 4
-        },
-        {
-            "name": "cart_spray",
-            "directions": 4
-        },
-		{
-            "name": "cart_plunger",
-            "directions": 4
-        },
-        {
-            "name": "cart_goldenplunger",
-            "directions": 4
-        },
-        {
-            "name": "icon-cart"
-        },
-        {
-            "name": "cart_water-1",
-            "directions": 4,
-            "delays": [
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ]
-            ]
-        },
-        {
-            "name": "cart_water-2",
-            "directions": 4,
-            "delays": [
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ]
-            ]
-        },
-        {
-            "name": "cart_water-3",
-            "directions": 4,
-            "delays": [
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ],
-                [
-                    0.2,
-                    0.2,
-                    0.2
-                ]
-            ]
-        }
-    ]
+    {
+      "name": "cart_garbage",
+      "directions": 4
+    },
+    {
+      "name": "cart_mop",
+      "directions": 4
+    },
+    {
+      "name": "cart_advmop",
+      "directions": 4
+    },
+    {
+      "name": "cart_bucket",
+      "directions": 4
+    },
+    {
+      "name": "cart_replacer",
+      "directions": 4
+    },
+    {
+      "name": "cart_sign1",
+      "directions": 4
+    },
+    {
+      "name": "cart_sign2",
+      "directions": 4
+    },
+    {
+      "name": "cart_sign3",
+      "directions": 4
+    },
+    {
+      "name": "cart_sign4",
+      "directions": 4
+    },
+    {
+      "name": "cart_spray",
+      "directions": 4
+    },
+    {
+      "name": "cart_plunger",
+      "directions": 4
+    },
+    {
+      "name": "cart_goldenplunger",
+      "directions": 4
+    },
+    {
+      "name": "icon-cart"
+    },
+    {
+      "name": "cart_water-1",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "cart_water-2",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "cart_water-3",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
 }

@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprite by Cohnway",
+  "copyright": "Imported states (dead): CC-BY-SA-3.0; Sprite by Cohnway; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Mobs/Animals/bat.rsi | Original states: CC-BY-SA-3.0; Sprite by Cohnway",
   "states": [
     {
       "name": "bat",
