@@ -1,6 +1,5 @@
 using System.IO;
 using System.Linq;
-using Content.Shared._UNEON.Audio;
 using Content.Shared._UNEON.Tts;
 using Content.Shared.Chat;
 using Robust.Client.Audio;
@@ -45,10 +44,6 @@ public sealed class UneonTtsPlaybackSystem : EntitySystem
             if (playing == null)
                 return;
 
-            EntityManager.AddComponent(playing.Value.Entity, new UneonAudioVolumeComponent
-            {
-                Category = message.Announcement ? UneonAudioCategory.Announcements : UneonAudioCategory.Speech,
-            });
             _playing.Add(playing.Value.Entity, stream);
             stream = null;
         }
