@@ -356,8 +356,6 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (playSound)
             _audio.PlayGlobal(announcementSound ?? DefaultAnnouncementSound, filter, true, AudioParams.Default.WithVolume(-2f));
 
-        // Station events play their own cues and disable the generic announcement chime.
-        _uneonTts.SpeakAnnouncement(filter, message);
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Station Announcement from {sender}: {message}");
     }
 
