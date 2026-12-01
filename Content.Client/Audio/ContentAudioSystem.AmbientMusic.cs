@@ -4,11 +4,11 @@ using Content.Shared.Audio;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Random.Rules;
-using Robust.Client.Audio;
 using Robust.Client.Player;
 using Robust.Client.State;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -28,13 +28,13 @@ public sealed partial class ContentAudioSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IStateManager _state = default!;
     [Dependency] private RulesSystem _rules = default!;
-    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     private readonly TimeSpan _minAmbienceTime = TimeSpan.FromSeconds(30);
     private readonly TimeSpan _maxAmbienceTime = TimeSpan.FromSeconds(60);
 
     private const float AmbientMusicFadeTime = 10f;
-    private float _ambientMusicGain;
+    private static float _volumeSlider;
 
     // Don't need to worry about this being serializable or pauseable as it doesn't affect the sim.
     private TimeSpan _nextAudio;
@@ -73,10 +73,12 @@ public sealed partial class ContentAudioSystem
 
     private void AmbienceCVarChanged(float obj)
     {
-        _ambientMusicGain = obj;
+        _volumeSlider = SharedAudioSystem.GainToVolume(obj);
 
-        if (TryComp<AudioComponent>(_ambientMusicStream, out var stream))
-            _audio.SetLocalGain(stream, _ambientMusicGain);
+        if (_ambientMusicStream != null && _musicProto != null)
+        {
+            _audio.SetVolume(_ambientMusicStream, _musicProto.Sound.Params.Volume + _volumeSlider);
+        }
     }
 
     private void ShutdownAmbientMusic()
@@ -207,15 +209,13 @@ public sealed partial class ContentAudioSystem
             track.ToString(),
             Filter.Local(),
             false,
-            AudioParams.Default.WithVolume(_musicProto.Sound.Params.Volume));
+            AudioParams.Default.WithVolume(_musicProto.Sound.Params.Volume + _volumeSlider));
 
         _ambientMusicStream = strim?.Entity;
 
-        if (strim is { } playback)
+        if (_musicProto.FadeIn && strim != null)
         {
-            _audio.SetLocalGain(playback.Component, _ambientMusicGain);
-            if (_musicProto.FadeIn)
-                FadeIn(playback.Entity, playback.Component, AmbientMusicFadeTime);
+            FadeIn(_ambientMusicStream, strim.Value.Component, AmbientMusicFadeTime);
         }
 
         // Refresh the list

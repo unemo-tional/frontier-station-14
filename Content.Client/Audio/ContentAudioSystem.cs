@@ -96,26 +96,20 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
         // Just in case
         // TODO: Maybe handle the removals by making it seamless?
         _fadingIn.Remove(stream.Value);
-        if (component.Params.Volume <= MinVolume)
-        {
-            _audio.Stop(stream);
-            return;
-        }
-
-        var diff = component.Params.Volume - MinVolume;
+        var diff = component.Volume - MinVolume;
         _fadingOut.Add(stream.Value, diff / duration);
     }
 
     public void FadeIn(EntityUid? stream, AudioComponent? component = null, float duration = DefaultDuration)
     {
-        if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component) || component.Params.Volume < MinVolume)
+        if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component) || component.Volume < MinVolume)
             return;
 
         _fadingOut.Remove(stream.Value);
-        var curVolume = component.Params.Volume;
+        var curVolume = component.Volume;
         var change = (MinVolume - curVolume) / duration;
-        _fadingIn.Add(stream.Value, (change, component.Params.Volume));
-        _audio.SetVolume(stream, MinVolume, component);
+        _fadingIn.Add(stream.Value, (change, component.Volume));
+        component.Volume = MinVolume;
     }
 
     private void UpdateFades(float frameTime)
@@ -130,11 +124,11 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
                 continue;
             }
 
-            var volume = component.Params.Volume - change * frameTime;
+            var volume = component.Volume - change * frameTime;
             volume = MathF.Max(MinVolume, volume);
             _audio.SetVolume(stream, volume, component);
 
-            if (component.Params.Volume == MinVolume)
+            if (component.Volume.Equals(MinVolume))
             {
                 _audio.Stop(stream);
                 _fadeToRemove.Add(stream);
@@ -157,11 +151,11 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
                 continue;
             }
 
-            var volume = component.Params.Volume - change * frameTime;
+            var volume = component.Volume - change * frameTime;
             volume = MathF.Min(target, volume);
             _audio.SetVolume(stream, volume, component);
 
-            if (component.Params.Volume == target)
+            if (component.Volume.Equals(target))
             {
                 _fadeToRemove.Add(stream);
             }
