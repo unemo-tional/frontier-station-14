@@ -85,6 +85,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         SubscribeLocalEvent<FTLDestinationComponent, ComponentShutdown>(OnFtlDestShutdown);
 
         InitializeFTL();
+        InitializeOwnerLock();
 
         InitializeNFDrone(); // Frontier: add our drone subscriptions
     }
@@ -188,6 +189,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         if (!_access.IsAllowed(user, uid)) // Frontier: check access
             return false; // Frontier
+
+        if (IsOwnerLocked(uid))
+            return false;
 
         var pilotComponent = EnsureComp<PilotComponent>(user);
         var console = pilotComponent.Console;
