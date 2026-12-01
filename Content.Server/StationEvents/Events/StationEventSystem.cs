@@ -60,7 +60,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
             RadioSystem.SendRadioMessage(uid, message, stationEvent.StartRadioAnnouncementChannel, mapUid, escapeMarkup: false);
         }
 
-        Audio.PlayGlobal(stationEvent.StartAudio, allPlayersInGame, true);
+        ChatSystem.PlayAnnouncementSound(stationEvent.StartAudio, allPlayersInGame);
     }
 
     /// <inheritdoc/>
@@ -108,7 +108,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
         }
         // End Frontier
 
-        Audio.PlayGlobal(stationEvent.EndAudio, allPlayersInGame, true);
+        ChatSystem.PlayAnnouncementSound(stationEvent.EndAudio, allPlayersInGame);
     }
 
     /// <summary>
@@ -146,7 +146,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
                     var mapUid = MapSystem.GetMap(GameTicker.DefaultMap); // Hack: need a reference to a valid entity on the default map - the map itself works.
                     RadioSystem.SendRadioMessage(uid, message, stationEvent.WarningRadioAnnouncementChannel, mapUid, escapeMarkup: false);
                 }
-                Audio.PlayGlobal(stationEvent.WarningAudio, allPlayersInGame, true);
+                ChatSystem.PlayAnnouncementSound(stationEvent.WarningAudio, allPlayersInGame);
                 stationEvent.WarningAnnounced = true;
             }
             // End Frontier

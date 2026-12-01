@@ -1,5 +1,6 @@
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._UNEON.Audio;
 using Content.Shared.Audio.Jukebox;
 using Content.Shared.Power;
 using Robust.Server.GameObjects;
@@ -86,7 +87,8 @@ public sealed partial class JukeboxSystem : SharedJukeboxSystem
                 return;
             }
 
-            ent.Comp.AudioStream = Audio.PlayPvs(jukeboxProto.Path, ent.Owner, AudioParams.Default.WithMaxDistance(10f))?.Entity;
+            var parameters = AudioParams.Default.WithMaxDistance(10f);
+            ent.Comp.AudioStream = Audio.PlayPvs(jukeboxProto.Path, ent.Owner, parameters)?.Entity;
 
             // Frontier: wallmount jukebox
             if (TryComp<TransformComponent>(ent.Comp.AudioStream, out var xform))
@@ -96,6 +98,10 @@ public sealed partial class JukeboxSystem : SharedJukeboxSystem
             if (ent.Comp.AudioStream != null)
             {
                 AddComp<JukeboxMusicComponent>(ent.Comp.AudioStream.Value);
+                EntityManager.AddComponent(ent.Comp.AudioStream.Value, new UneonAudioVolumeComponent
+                {
+                    Category = UneonAudioCategory.Jukebox,
+                });
             }
 
             Dirty(ent);

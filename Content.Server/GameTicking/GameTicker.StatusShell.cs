@@ -81,11 +81,13 @@ namespace Content.Server.GameTicking
                 jObject["name"] = _baseServer.ServerName;
                 jObject["map"] = _gameMapManager.GetSelectedMap()?.MapName;
                 jObject["round_id"] = _gameTicker.RoundId;
-                jObject["players"] = _cfg.GetCVar(CCVars.AdminsCountInReportedPlayerCount)
-                    ? _playerManager.PlayerCount
-                    : _playerManager.PlayerCount - _adminManager.ActiveAdmins.Count()
-                    // Only adjust the play count if the Harmony Queue is enabled, this is to minimize the changes to the shell status code
-                    - (_cfg.GetCVar(HCCVars.EnableQueue) ? _joinQueue.PlayerInQueueCount : 0); // Harmony Queue
+                var players = _playerManager.PlayerCount;
+                if (!_cfg.GetCVar(CCVars.AdminsCountInReportedPlayerCount))
+                    players -= _adminManager.ActiveAdmins.Count();
+                if (_cfg.GetCVar(HCCVars.EnableQueue))
+                    players -= _joinQueue.PlayerInQueueCount;
+
+                jObject["players"] = players;
                 jObject["soft_max_players"] = _cfg.GetCVar(CCVars.SoftMaxPlayers);
                 jObject["panic_bunker"] = _cfg.GetCVar(CCVars.PanicBunkerEnabled);
                 jObject["run_level"] = (int) _runLevel;
