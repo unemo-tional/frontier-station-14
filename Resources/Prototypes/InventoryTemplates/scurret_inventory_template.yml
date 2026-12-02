@@ -1,4 +1,4 @@
-﻿- type: inventoryTemplate
+- type: inventoryTemplate
   id: scurret
   slots:
   - name: ears
@@ -55,9 +55,6 @@
     stripTime: 3
     uiWindowPos: 2,0
     strippingWindowPos: 2,5
-    dependsOn: outerClothing # Frontier - jumpsuit<outerClothing
-    dependsOnComponents:
-    - type: AllowSuitStorage
     displayName: Suit Storage
   - name: back
     slotTexture: back
