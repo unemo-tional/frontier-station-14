@@ -775,25 +775,21 @@ entities:
   - uid: 188
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -0.5,-4.5
       parent: 1
   - uid: 189
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 0.5,-4.5
       parent: 1
   - uid: 194
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -0.5,3.5
       parent: 1
   - uid: 195
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 0.5,3.5
       parent: 1
   - uid: 196

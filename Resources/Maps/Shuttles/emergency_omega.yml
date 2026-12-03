@@ -605,6 +605,7 @@ entities:
   - uid: 474
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 1.5,1.5
       parent: 603
 - proto: AirlockGlass
@@ -612,25 +613,25 @@ entities:
   - uid: 434
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -6.5,5.5
       parent: 603
   - uid: 435
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -6.5,6.5
       parent: 603
   - uid: 569
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 1.5,5.5
       parent: 603
   - uid: 570
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 1.5,6.5
       parent: 603
 - proto: AirlockGlassShuttle
@@ -688,6 +689,7 @@ entities:
   - uid: 476
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -6.5,1.5
       parent: 603
 - proto: AirlockSecurityLocked
@@ -695,6 +697,7 @@ entities:
   - uid: 466
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -6.5,9.5
       parent: 603
 - proto: AirlockVirologyGlassLocked
@@ -702,6 +705,7 @@ entities:
   - uid: 477
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -6.5,-1.5
       parent: 603
 - proto: APCBasic

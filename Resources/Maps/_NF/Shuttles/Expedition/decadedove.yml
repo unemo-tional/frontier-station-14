@@ -939,11 +939,13 @@ entities:
   - uid: 375
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,-3.5
       parent: 1
   - uid: 377
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,5.5
       parent: 1
 - proto: AirlockCommand
@@ -951,6 +953,7 @@ entities:
   - uid: 790
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 9.5,4.5
       parent: 1
 - proto: AirlockEngineering
@@ -958,6 +961,7 @@ entities:
   - uid: 379
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 4.5,-3.5
       parent: 1
 - proto: AirlockExternalGlass
@@ -980,16 +984,19 @@ entities:
   - uid: 384
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,1.5
       parent: 1
   - uid: 385
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,0.5
       parent: 1
   - uid: 386
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,-0.5
       parent: 1
 - proto: AirlockGlassShuttle

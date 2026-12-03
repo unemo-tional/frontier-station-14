@@ -500,7 +500,6 @@ entities:
   - uid: 183
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 2.5,-2.5
       parent: 8756
 - proto: AirlockFreezer
@@ -508,7 +507,6 @@ entities:
   - uid: 104
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -2.5,5.5
       parent: 8756
 - proto: AirlockGlassShuttle

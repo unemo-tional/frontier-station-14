@@ -542,7 +542,6 @@ entities:
   - uid: 140
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 0.5,-3.5
       parent: 1
 - proto: AirlockEngineering
@@ -550,7 +549,6 @@ entities:
   - uid: 139
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 0.5,-7.5
       parent: 1
 - proto: AirlockExternalGlass

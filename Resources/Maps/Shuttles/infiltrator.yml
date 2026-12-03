@@ -638,6 +638,7 @@ entities:
   - uid: 3
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -5.5,-16.5
       parent: 1
     - type: DeviceLinkSink
@@ -680,6 +681,7 @@ entities:
   - uid: 13
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 4.5,-16.5
       parent: 1
     - type: DeviceLinkSink
@@ -729,6 +731,7 @@ entities:
   - uid: 17
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -2.5,-20.5
       parent: 1
 - proto: AirlockSyndicateLocked
@@ -741,6 +744,7 @@ entities:
   - uid: 16
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-5.5
       parent: 1
 - proto: APCBasic

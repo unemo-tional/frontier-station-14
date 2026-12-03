@@ -485,6 +485,7 @@ entities:
   - uid: 157
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,-17.5
       parent: 2
 - proto: AirlockGlassShuttle
@@ -537,7 +538,7 @@ entities:
   - uid: 33
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 8.5,-12.5
       parent: 2
 - proto: APCBasic

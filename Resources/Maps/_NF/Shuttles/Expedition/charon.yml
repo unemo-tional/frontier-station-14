@@ -785,7 +785,6 @@ entities:
   - uid: 326
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -1.5,1.5
       parent: 1
 - proto: AirlockCaptainLocked
@@ -825,11 +824,13 @@ entities:
   - uid: 466
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -12.5,-9.5
       parent: 1
   - uid: 471
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 4.5,-9.5
       parent: 1
 - proto: AirlockEngineeringGlass
@@ -844,11 +845,13 @@ entities:
   - uid: 35
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -12.5,3.5
       parent: 1
   - uid: 38
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 4.5,3.5
       parent: 1
   - uid: 40

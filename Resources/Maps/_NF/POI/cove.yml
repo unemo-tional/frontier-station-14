@@ -1089,6 +1089,7 @@ entities:
   - uid: 119
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 9.5,22.5
       parent: 1
 - proto: AirlockFreezer
@@ -1096,6 +1097,7 @@ entities:
   - uid: 345
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 1.5,12.5
       parent: 1
   - uid: 993
@@ -1108,31 +1110,37 @@ entities:
   - uid: 36
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -10.5,-0.5
       parent: 1
   - uid: 41
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -10.5,-1.5
       parent: 1
   - uid: 58
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -10.5,-2.5
       parent: 1
   - uid: 60
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 11.5,-0.5
       parent: 1
   - uid: 89
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 11.5,-1.5
       parent: 1
   - uid: 92
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 11.5,-2.5
       parent: 1
   - uid: 95
@@ -1168,6 +1176,7 @@ entities:
   - uid: 2055
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 11.5,22.5
       parent: 1
 - proto: AirlockPirateGlassLocked
@@ -1175,11 +1184,13 @@ entities:
   - uid: 17
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,8.5
       parent: 1
   - uid: 112
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,5.5
       parent: 1
 - proto: AirlockShuttleSyndicatePirateLocked

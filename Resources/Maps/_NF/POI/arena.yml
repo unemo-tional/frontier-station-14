@@ -2168,16 +2168,19 @@ entities:
   - uid: 1570
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -19.5,-12.5
       parent: 2
   - uid: 1571
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -19.5,-11.5
       parent: 2
   - uid: 1572
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -19.5,-10.5
       parent: 2
   - uid: 1573
@@ -2188,21 +2191,25 @@ entities:
   - uid: 1574
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,-15.5
       parent: 2
   - uid: 1575
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -19.5,10.5
       parent: 2
   - uid: 1576
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -19.5,11.5
       parent: 2
   - uid: 1577
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -19.5,12.5
       parent: 2
   - uid: 1578
@@ -2213,6 +2220,7 @@ entities:
   - uid: 1579
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,15.5
       parent: 2
   - uid: 1580
@@ -2223,36 +2231,43 @@ entities:
   - uid: 1581
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 9.5,-15.5
       parent: 2
   - uid: 1582
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 21.5,-12.5
       parent: 2
   - uid: 1583
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 21.5,-11.5
       parent: 2
   - uid: 1584
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 21.5,-10.5
       parent: 2
   - uid: 1585
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 21.5,10.5
       parent: 2
   - uid: 1586
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 21.5,11.5
       parent: 2
   - uid: 1587
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 21.5,12.5
       parent: 2
   - uid: 1588
@@ -2263,6 +2278,7 @@ entities:
   - uid: 1589
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 9.5,15.5
       parent: 2
 - proto: AirlockExternalGlassShuttleTransitMinorPOI
@@ -2614,21 +2630,25 @@ entities:
   - uid: 1766
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 3.5,12.5
       parent: 2
   - uid: 1767
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,12.5
       parent: 2
   - uid: 1768
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,-12.5
       parent: 2
   - uid: 1769
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 3.5,-12.5
       parent: 2
 - proto: AirlockMedicalGlass
@@ -2636,25 +2656,25 @@ entities:
   - uid: 1590
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -12.5,-0.5
       parent: 2
   - uid: 1591
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -12.5,0.5
       parent: 2
   - uid: 1592
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -7.5,-0.5
       parent: 2
   - uid: 1593
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -7.5,0.5
       parent: 2
 - proto: AirlockShuttle

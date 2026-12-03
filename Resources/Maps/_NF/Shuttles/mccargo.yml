@@ -799,7 +799,6 @@ entities:
   - uid: 193
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -3.5,2.5
       parent: 1
   - uid: 300
@@ -855,37 +854,31 @@ entities:
   - uid: 941
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 8.5,-6.5
       parent: 1
   - uid: 942
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 7.5,-6.5
       parent: 1
   - uid: 943
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 6.5,-6.5
       parent: 1
   - uid: 944
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -5.5,-6.5
       parent: 1
   - uid: 945
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -6.5,-6.5
       parent: 1
   - uid: 946
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -7.5,-6.5
       parent: 1
 - proto: AirlockExternalGlassShuttleMcCargo
@@ -914,6 +907,7 @@ entities:
   - uid: 637
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,5.5
       parent: 1
 - proto: AirlockGlassShuttle
@@ -995,6 +989,7 @@ entities:
   - uid: 210
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,3.5
       parent: 1
 - proto: APCBasic

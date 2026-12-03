@@ -581,6 +581,7 @@ entities:
   - uid: 294
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 1.5,12.5
       parent: 1
 - proto: AirlockAssemblyGlass
@@ -588,6 +589,7 @@ entities:
   - uid: 23
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,5.5
       parent: 1
 - proto: AirlockCargo
@@ -595,6 +597,7 @@ entities:
   - uid: 27
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 1.5,14.5
       parent: 1
   - uid: 843
@@ -631,7 +634,6 @@ entities:
   - uid: 945
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -6.5,-6.5
       parent: 1
 - proto: AirlockExternalGlassShuttleTransitMinorPOI
@@ -707,6 +709,7 @@ entities:
   - uid: 358
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,8.5
       parent: 1
 - proto: APCBasic

@@ -2020,7 +2020,6 @@ entities:
   - uid: 16
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -1.5,25.5
       parent: 1
 - proto: AirlockChemistry
@@ -2028,6 +2027,7 @@ entities:
   - uid: 17
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -20.5,10.5
       parent: 1
 - proto: AirlockCommand
@@ -2040,6 +2040,7 @@ entities:
   - uid: 19
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 6.5,22.5
       parent: 1
   - uid: 20
@@ -2060,6 +2061,7 @@ entities:
   - uid: 23
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,22.5
       parent: 1
   - uid: 24
@@ -2102,6 +2104,7 @@ entities:
   - uid: 32
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -23.5,9.5
       parent: 1
   - uid: 33
@@ -2131,11 +2134,13 @@ entities:
   - uid: 37
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -26.5,15.5
       parent: 1
   - uid: 38
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -13.5,1.5
       parent: 1
   - uid: 39
@@ -2151,16 +2156,19 @@ entities:
   - uid: 41
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 27.5,15.5
       parent: 1
   - uid: 42
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 29.5,15.5
       parent: 1
   - uid: 43
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -28.5,15.5
       parent: 1
 - proto: AirlockGlass
@@ -2168,11 +2176,13 @@ entities:
   - uid: 44
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -14.5,8.5
       parent: 1
   - uid: 45
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -14.5,7.5
       parent: 1
   - uid: 47
@@ -2193,11 +2203,13 @@ entities:
   - uid: 50
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 16.5,16.5
       parent: 1
   - uid: 51
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 16.5,15.5
       parent: 1
   - uid: 52
@@ -2233,11 +2245,13 @@ entities:
   - uid: 58
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -15.5,16.5
       parent: 1
   - uid: 59
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -15.5,15.5
       parent: 1
   - uid: 60
@@ -2363,6 +2377,7 @@ entities:
   - uid: 83
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -23.5,12.5
       parent: 1
 - proto: AirlockMercenaryGlassLocked

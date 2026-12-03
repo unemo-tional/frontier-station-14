@@ -1148,28 +1148,31 @@ entities:
   - uid: 25
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 15.5,-2.5
       parent: 3
   - uid: 313
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -14.5,-2.5
       parent: 3
   - uid: 454
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -14.5,-0.5
       parent: 3
   - uid: 465
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 15.5,-0.5
       parent: 3
   - uid: 541
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -14.5,-1.5
       parent: 3
   - uid: 740
@@ -1233,11 +1236,13 @@ entities:
   - uid: 41
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 9.5,-1.5
       parent: 3
   - uid: 148
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -8.5,-1.5
       parent: 3
   - uid: 167
@@ -1270,13 +1275,13 @@ entities:
   - uid: 1010
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -8.5,-0.5
       parent: 3
   - uid: 1013
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 9.5,-0.5
       parent: 3
 - proto: AmeController
