@@ -825,7 +825,6 @@ entities:
   - uid: 198
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,8.5
       parent: 1
 - proto: AirlockEngineeringLocked
@@ -833,16 +832,19 @@ entities:
   - uid: 392
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-20.5
       parent: 1
   - uid: 406
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,-21.5
       parent: 1
   - uid: 407
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,-20.5
       parent: 1
 - proto: AirlockExternalGlass
@@ -850,7 +852,6 @@ entities:
   - uid: 388
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,-24.5
       parent: 1
 - proto: AirlockGlass
@@ -858,7 +859,6 @@ entities:
   - uid: 250
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -1.5,8.5
       parent: 1
 - proto: AirlockGlassShuttle
@@ -892,25 +892,21 @@ entities:
   - uid: 223
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,0.5
       parent: 1
   - uid: 224
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,5.5
       parent: 1
   - uid: 225
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,-9.5
       parent: 1
   - uid: 226
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,-15.5
       parent: 1
 - proto: AirlockMedicalGlassLocked
@@ -918,11 +914,13 @@ entities:
   - uid: 287
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-2.5
       parent: 1
   - uid: 288
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-1.5
       parent: 1
 - proto: AirlockSecurityGlassLocked
@@ -930,11 +928,13 @@ entities:
   - uid: 278
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-7.5
       parent: 1
   - uid: 285
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-6.5
       parent: 1
   - uid: 286

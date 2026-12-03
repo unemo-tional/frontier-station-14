@@ -809,6 +809,7 @@ entities:
   - uid: 4
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -4.5,4.5
       parent: 1
   - uid: 5
@@ -819,6 +820,7 @@ entities:
   - uid: 6
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,4.5
       parent: 1
 - proto: AirlockGlassShuttleNfsdLocked
@@ -838,6 +840,7 @@ entities:
   - uid: 9
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -4.5,-3.5
       parent: 1
 - proto: AirlockMedicalGlassLockedSecurity
@@ -845,6 +848,7 @@ entities:
   - uid: 698
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -4.5,0.5
       parent: 1
 - proto: AirlockNfsdGlassLocked

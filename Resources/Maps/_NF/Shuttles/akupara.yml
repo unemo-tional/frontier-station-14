@@ -673,6 +673,7 @@ entities:
   - uid: 6
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 1.5,0.5
       parent: 1
     - type: DeviceLinkSink
@@ -685,7 +686,7 @@ entities:
   - uid: 7
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -0.5,0.5
       parent: 1
     - type: DeviceLinkSink
@@ -700,6 +701,7 @@ entities:
   - uid: 8
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 3.5,5.5
       parent: 1
     - type: DeviceLinkSink
@@ -712,7 +714,7 @@ entities:
   - uid: 9
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 1.5,5.5
       parent: 1
     - type: DeviceLinkSink
@@ -727,7 +729,6 @@ entities:
   - uid: 10
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 4.5,11.5
       parent: 1
 - proto: AirlockExternalGlass
@@ -745,7 +746,6 @@ entities:
   - uid: 546
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 6.5,4.5
       parent: 1
 - proto: AirlockGlassShuttle
@@ -765,6 +765,7 @@ entities:
   - uid: 15
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 3.5,-4.5
       parent: 1
     - type: DeviceLinkSink
@@ -777,7 +778,7 @@ entities:
   - uid: 16
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 1.5,-4.5
       parent: 1
     - type: DeviceLinkSink

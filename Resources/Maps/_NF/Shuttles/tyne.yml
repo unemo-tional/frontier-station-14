@@ -407,11 +407,13 @@ entities:
   - uid: 5
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-0.5
       parent: 2
   - uid: 6
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,-0.5
       parent: 2
   - uid: 7

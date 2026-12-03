@@ -415,6 +415,7 @@ entities:
   - uid: 142
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -4.5,-1.5
       parent: 201
     - type: DeviceLinkSink
@@ -422,7 +423,7 @@ entities:
   - uid: 172
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -4.5,-0.5
       parent: 201
     - type: DeviceLinkSink

@@ -713,6 +713,7 @@ entities:
   - uid: 444
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,-13.5
       parent: 1
 - proto: AirlockMiningGlassPirateLocked
@@ -732,6 +733,7 @@ entities:
   - uid: 97
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,-11.5
       parent: 1
 - proto: APCBasic

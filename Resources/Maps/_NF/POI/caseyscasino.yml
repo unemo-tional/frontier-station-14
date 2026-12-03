@@ -733,11 +733,13 @@ entities:
   - uid: 314
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,10.5
       parent: 2
   - uid: 315
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,9.5
       parent: 2
   - uid: 1025
@@ -757,6 +759,7 @@ entities:
   - uid: 459
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -5.5,9.5
       parent: 2
 - proto: AirSensor

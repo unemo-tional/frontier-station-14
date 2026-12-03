@@ -595,31 +595,37 @@ entities:
   - uid: 737
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -8.5,2.5
       parent: 1
   - uid: 738
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -8.5,3.5
       parent: 1
   - uid: 739
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -8.5,4.5
       parent: 1
   - uid: 740
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 13.5,-1.5
       parent: 1
   - uid: 741
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 13.5,-2.5
       parent: 1
   - uid: 742
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 13.5,-3.5
       parent: 1
   - uid: 743

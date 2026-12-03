@@ -987,16 +987,19 @@ entities:
   - uid: 322
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -12.5,1.5
       parent: 1
   - uid: 323
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -12.5,0.5
       parent: 1
   - uid: 324
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -12.5,-0.5
       parent: 1
   - uid: 325
@@ -1033,7 +1036,6 @@ entities:
   - uid: 404
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -2.5,-9.5
       parent: 1
 - proto: AirlockGlass
@@ -1041,31 +1043,37 @@ entities:
   - uid: 956
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 6.5,1.5
       parent: 1
   - uid: 957
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 6.5,0.5
       parent: 1
   - uid: 958
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 6.5,-0.5
       parent: 1
   - uid: 959
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 0.5,1.5
       parent: 1
   - uid: 960
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 0.5,0.5
       parent: 1
   - uid: 961
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 0.5,-0.5
       parent: 1
 - proto: AirlockGlassShuttle

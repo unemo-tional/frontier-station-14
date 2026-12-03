@@ -567,11 +567,13 @@ entities:
   - uid: 344
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,-0.5
       parent: 768
   - uid: 345
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,-2.5
       parent: 768
 - proto: AirlockGlassShuttle

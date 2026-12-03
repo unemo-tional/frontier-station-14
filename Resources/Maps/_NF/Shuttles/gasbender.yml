@@ -1306,7 +1306,7 @@ entities:
   - uid: 411
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: -1.5,-2.5
       parent: 1
   - uid: 782
@@ -1350,13 +1350,11 @@ entities:
   - uid: 219
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-5.5
       parent: 1
   - uid: 220
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -3.5,-5.5
       parent: 1
   - uid: 328
@@ -1392,17 +1390,19 @@ entities:
   - uid: 40
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -5.5,-6.5
       parent: 1
   - uid: 106
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 6.5,0.5
       parent: 1
   - uid: 121
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 1.5,6.5
       parent: 1
   - uid: 155
@@ -1416,7 +1416,7 @@ entities:
   - uid: 198
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 7.5,-7.5
       parent: 1
     - type: DeviceLinkSink
@@ -1429,7 +1429,7 @@ entities:
   - uid: 389
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 7.5,-8.5
       parent: 1
     - type: DeviceLinkSink
@@ -1437,11 +1437,13 @@ entities:
   - uid: 390
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -5.5,-8.5
       parent: 1
   - uid: 397
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -5.5,-7.5
       parent: 1
   - uid: 872

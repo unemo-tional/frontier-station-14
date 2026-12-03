@@ -240,13 +240,11 @@ entities:
   - uid: 33
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -0.5,1.5
       parent: 1
   - uid: 55
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -0.5,-1.5
       parent: 1
   - uid: 100

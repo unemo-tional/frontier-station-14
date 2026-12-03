@@ -529,11 +529,13 @@ entities:
   - uid: 49
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: -0.5,2.5
       parent: 181
   - uid: 54
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: -0.5,1.5
       parent: 181
 - proto: AirlockShuttle
