@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2017-2025 Space Wizards Federation
+# Copyright (c) 2021-2025 Corvax
+# Adapted for UNEON from https://github.com/space-syndicate/space-station-14/commit/13292e3823ee3ad734abd8c80880dfbb5990a9ff
+- type: entity
+  save: false
+  name: Urist McTajar
+  parent: [BaseMobTajaran, BaseMob]
+  id: MobTajaran

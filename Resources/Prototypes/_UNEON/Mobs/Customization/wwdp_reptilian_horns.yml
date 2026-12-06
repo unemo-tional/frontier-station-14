@@ -1,0 +1,98 @@
+- type: marking
+  id: UneonWwdpLizardHornsCurled
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_curled_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_curled_r
+
+- type: marking
+  id: UneonWwdpLizardHornsRam
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_ram_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_ram_r
+
+- type: marking
+  id: UneonWwdpLizardHornsShort
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_short_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_short_r
+
+- type: marking
+  id: UneonWwdpLizardHornsSimple
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_simple_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_simple_r
+
+- type: marking
+  id: UneonWwdpLizardHornsDouble
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_double_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_double_r
+
+- type: marking
+  id: UneonWwdpLizardHornsArgali
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_argali_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_argali_r
+
+- type: marking
+  id: UneonWwdpLizardHornsAyrshire
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_ayrshire_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_ayrshire_r
+
+- type: marking
+  id: UneonWwdpLizardHornsMyrsore
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_myrsore_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_myrsore_r
+
+- type: marking
+  id: UneonWwdpLizardHornsBighorn
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_bighorn_l
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_parts.rsi
+    state: horns_bighorn_r

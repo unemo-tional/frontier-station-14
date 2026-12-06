@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Taken from: https://github.com/BlueMoon-Labs/MOLOT-BlueMoon-Station/blob/master/modular_splurt/icons/mob/64_mam_tails.dmi | Reshade by vetochka_igrit (Discord) | Edited and resprited by PuroSlavKing (Github) | Source: https://github.com/space-syndicate/space-station-14-next/tree/1826f6f2ed249dab5a370c7d25b0fc0bacf3e29d/Resources/Textures/_CorvaxNext/Mobs/Customization/reptilian_64x32.rsi | PNGs unmodified.",
+  "size": {
+    "x": 64,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "western_dragon",
+      "directions": 4
+    },
+    {
+      "name": "western_dragon_overlay",
+      "directions": 4
+    },
+    {
+      "name": "kangaroo",
+      "directions": 4
+    },
+    {
+      "name": "snake_large",
+      "directions": 4
+    },
+    {
+      "name": "snake_large_overlay",
+      "directions": 4
+    }
+  ]
+}

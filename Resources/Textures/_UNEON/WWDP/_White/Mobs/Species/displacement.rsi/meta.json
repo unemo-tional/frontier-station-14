@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "by Litogin | The shoes state is byte-identical to the Corvax original: https://github.com/space-syndicate/space-station-14/tree/870c288e7b363925009024f44124d4d1317ff067/Resources/Textures/Corvax/Mobs/Species/displacement.rsi | WWDP source: https://github.com/WWhiteDreamProject/wwdpublic/tree/b604491bbde03ea62f9b9103c396b9b4311ffb32/Resources/Textures/_White/Mobs/Species/displacement.rsi | WWDP original contributions are used under CC BY-NC-SA 4.0 where applicable under the repository license. PNGs unchanged.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "load": {
+    "srgb": false
+  },
+  "states": [
+    {
+      "name": "jumpsuit",
+      "directions": 4
+    },
+    {
+      "name": "jumpsuit-female",
+      "directions": 4
+    },
+    {
+      "name": "shoes",
+      "directions": 4
+    }
+  ]
+}

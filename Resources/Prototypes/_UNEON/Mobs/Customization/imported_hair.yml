@@ -1,0 +1,1538 @@
+- type: marking
+  id: UneonHairCorvaxafricanpigtails
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: africanpigtails
+
+- type: marking
+  id: UneonHairCorvaxafropuffdouble
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: afropuffdouble
+
+- type: marking
+  id: UneonHairCorvaxafropuffleft
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: afropuffleft
+
+- type: marking
+  id: UneonHairCorvaxafropuffright
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: afropuffright
+
+- type: marking
+  id: UneonHairCorvaxamazon
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: amazon
+
+- type: marking
+  id: UneonHairCorvaxastolfo
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: astolfo
+
+- type: marking
+  id: UneonHairCorvaxbaum
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: baum
+
+- type: marking
+  id: UneonHairCorvaxbeachwave
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: beachwave
+
+- type: marking
+  id: UneonHairCorvaxbluntbangs
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: bluntbangs
+
+- type: marking
+  id: UneonHairCorvaxbluntbangs_alt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: bluntbangs_alt
+
+- type: marking
+  id: UneonHairCorvaxbobcutalt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: bobcutalt
+
+- type: marking
+  id: UneonHairCorvaxbunhead4
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: bunhead4
+
+- type: marking
+  id: UneonHairCorvaxcombed
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: combed
+
+- type: marking
+  id: UneonHairCorvaxcombedbob
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: combedbob
+
+- type: marking
+  id: UneonHairCorvaxcotton
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: cotton
+
+- type: marking
+  id: UneonHairCorvaxcurly
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: curly
+
+- type: marking
+  id: UneonHairCorvaxdave
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: dave
+
+- type: marking
+  id: UneonHairCorvaxdiagonal_bangs
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: diagonal_bangs
+
+- type: marking
+  id: UneonHairCorvaxemoshort
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: emoshort
+
+- type: marking
+  id: UneonHairCorvaxfingerwave
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: fingerwave
+
+- type: marking
+  id: UneonHairCorvaxfluffy_short
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: fluffy_short
+
+- type: marking
+  id: UneonHairCorvaxfortuneteller
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: fortuneteller
+
+- type: marking
+  id: UneonHairCorvaxfortuneteller_alt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: fortuneteller_alt
+
+- type: marking
+  id: UneonHairCorvaxfroofylong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: froofylong
+
+- type: marking
+  id: UneonHairCorvaxgeisha
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: geisha
+
+- type: marking
+  id: UneonHairCorvaxgentle21
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: gentle21
+
+- type: marking
+  id: UneonHairCorvaxglammetal
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: glammetal
+
+- type: marking
+  id: UneonHairCorvaxgloomy_long
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: gloomy_long
+
+- type: marking
+  id: UneonHairCorvaxgloomy_medium
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: gloomy_medium
+
+- type: marking
+  id: UneonHairCorvaxgrande
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: grande
+
+- type: marking
+  id: UneonHairCorvaxhalfshave
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: halfshave
+
+- type: marking
+  id: UneonHairCorvaxhalfshave_glamorous
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: halfshave_glamorous
+
+- type: marking
+  id: UneonHairCorvaxhalfshave_long
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: halfshave_long
+
+- type: marking
+  id: UneonHairCorvaxhalfshave_messy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: halfshave_messy
+
+- type: marking
+  id: UneonHairCorvaxhalfshave_messylong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: halfshave_messylong
+
+- type: marking
+  id: UneonHairCorvaxhalfshave_snout
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: halfshave_snout
+
+- type: marking
+  id: UneonHairCorvaxhightight
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: hightight
+
+- type: marking
+  id: UneonHairCorvaxhyenamane
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: hyenamane
+
+- type: marking
+  id: UneonHairCorvaxjessica
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: jessica
+
+- type: marking
+  id: UneonHairCorvaxlong4
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: long4
+
+- type: marking
+  id: UneonHairCorvaxlongdtails
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: longdtails
+
+- type: marking
+  id: UneonHairCorvaxlongeralt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: longeralt
+
+- type: marking
+  id: UneonHairCorvaxlongovereye_alt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: longovereye_alt
+
+- type: marking
+  id: UneonHairCorvaxlongsidepartstraight
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: longsidepartstraight
+
+- type: marking
+  id: UneonHairCorvaxloose_slicked
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: loose_slicked
+
+- type: marking
+  id: UneonHairCorvaxmediumbraid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: mediumbraid
+
+- type: marking
+  id: UneonHairCorvaxnewyou
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: newyou
+
+- type: marking
+  id: UneonHairCorvaxponytailalt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: ponytailalt
+
+- type: marking
+  id: UneonHairCorvaxponytailf
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: ponytailf
+
+- type: marking
+  id: UneonHairCorvaxpoofy2
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: poofy2
+
+- type: marking
+  id: UneonHairCorvaxquadcurls
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: quadcurls
+
+- type: marking
+  id: UneonHairCorvaxsabitsuki
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: sabitsuki
+
+- type: marking
+  id: UneonHairCorvaxscully
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: scully
+
+- type: marking
+  id: UneonHairCorvaxshorthair4
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: shorthair4
+
+- type: marking
+  id: UneonHairCorvaxshy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: shy
+
+- type: marking
+  id: UneonHairCorvaxsimple_ponytail
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: simple_ponytail
+
+- type: marking
+  id: UneonHairCorvaxsleaze
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: sleaze
+
+- type: marking
+  id: UneonHairCorvaxslightlymessy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: slightlymessy
+
+- type: marking
+  id: UneonHairCorvaxslimedroplet
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: slimedroplet
+
+- type: marking
+  id: UneonHairCorvaxslimedroplet_alt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: slimedroplet_alt
+
+- type: marking
+  id: UneonHairCorvaxslimespikes
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: slimespikes
+
+- type: marking
+  id: UneonHairCorvaxslimetendrils
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: slimetendrils
+
+- type: marking
+  id: UneonHairCorvaxslimetendrils_alt
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: slimetendrils_alt
+
+- type: marking
+  id: UneonHairCorvaxspicy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: spicy
+
+- type: marking
+  id: UneonHairCorvaxtwintail_floor
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: twintail_floor
+
+- type: marking
+  id: UneonHairCorvaxveryshortovereye
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: veryshortovereye
+
+- type: marking
+  id: UneonHairCorvaxvictory
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: victory
+
+- type: marking
+  id: UneonHairCorvaxviper
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: viper
+
+- type: marking
+  id: UneonHairCorvaxwife
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: wife
+
+- type: marking
+  id: UneonHairCorvaxziegler
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Corvax.rsi
+      state: ziegler
+
+- type: marking
+  id: UneonHairImpstationflorallong1
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: florallong1
+
+- type: marking
+  id: UneonHairImpstationflorallong2
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: florallong2
+
+- type: marking
+  id: UneonHairImpstationfloralmid1
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: floralmid1
+
+- type: marking
+  id: UneonHairImpstationfloralmid2
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: floralmid2
+
+- type: marking
+  id: UneonHairImpstationhalfuplong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: halfuplong
+
+- type: marking
+  id: UneonHairImpstationhalfupshort
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: halfupshort
+
+- type: marking
+  id: UneonHairImpstationhalfupundercut
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: halfupundercut
+
+- type: marking
+  id: UneonHairImpstationmessyponytail
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: messyponytail
+
+- type: marking
+  id: UneonHairImpstationmidpartlong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: midpartlong
+
+- type: marking
+  id: UneonHairImpstationmidpartlonger
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: midpartlonger
+
+- type: marking
+  id: UneonHairImpstationmulletsideshave
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: mulletsideshave
+
+- type: marking
+  id: UneonHairImpstationsideshavecurly
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: sideshavecurly
+
+- type: marking
+  id: UneonHairImpstationspikyponytaillong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: spikyponytaillong
+
+- type: marking
+  id: UneonHairImpstationundercutcurly
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: undercutcurly
+
+- type: marking
+  id: UneonHairImpstationshaggy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: shaggy
+
+- type: marking
+  id: UneonHairImpstationshaggylonger
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: shaggylonger
+
+- type: marking
+  id: UneonHairImpstationshaggymessy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: shaggymessy
+
+- type: marking
+  id: UneonHairImpstationsusie
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: susie
+
+- type: marking
+  id: UneonHairImpstationsusienobangs
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Impstation.rsi
+      state: susienobangs
+
+- type: marking
+  id: UneonHairGoobstationbraidedExtensions
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: braidedExtensions
+
+- type: marking
+  id: UneonHairGoobstationcometTail
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: cometTail
+
+- type: marking
+  id: UneonHairGoobstationfantasyHair
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: fantasyHair
+
+- type: marking
+  id: UneonHairGoobstationnikooneshot
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: nikooneshot
+
+- type: marking
+  id: UneonHairGoobstationflatTwistsUpdo
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: flatTwistsUpdo
+
+- type: marking
+  id: UneonHairGoobstationfloorlengthBraid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: floorlengthBraid
+
+- type: marking
+  id: UneonHairGoobstationfloorlengthWavy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: floorlengthWavy
+
+- type: marking
+  id: UneonHairGoobstationfrizzyBraid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: frizzyBraid
+
+- type: marking
+  id: UneonHairGoobstationfrontBraidsLong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: frontBraidsLong
+
+- type: marking
+  id: UneonHairGoobstationfrontBraidsMedium
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: frontBraidsMedium
+
+- type: marking
+  id: UneonHairGoobstationclassic_bun
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: classic_bun
+
+- type: marking
+  id: UneonHairGoobstationlowponytail
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: lowponytail
+
+- type: marking
+  id: UneonHairGoobstationloosebun
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: loosebun
+
+- type: marking
+  id: UneonHairGoobstationfrontBraidsShort
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: frontBraidsShort
+
+- type: marking
+  id: UneonHairGoobstationjellyfish
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: jellyfish
+
+- type: marking
+  id: UneonHairGoobstationkazuyaMishima
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: kazuyaMishima
+
+- type: marking
+  id: UneonHairGoobstationlongBraids
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longBraids
+
+- type: marking
+  id: UneonHairGoobstationlongCurvy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longCurvy
+
+- type: marking
+  id: UneonHairGoobstationlongPompadour
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longPompadour
+
+- type: marking
+  id: UneonHairGoobstationmediumCurls
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: mediumCurls
+
+- type: marking
+  id: UneonHairGoobstationmullet
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: mullet
+
+- type: marking
+  id: UneonHairGoobstationpelvicLengthBraid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: pelvicLengthBraid
+
+- type: marking
+  id: UneonHairGoobstationplateau
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: plateau
+
+- type: marking
+  id: UneonHairGoobstationqueenBee
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: queenBee
+
+- type: marking
+  id: UneonHairGoobstationsaggedMohawk
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: saggedMohawk
+
+- type: marking
+  id: UneonHairGoobstationsharpMohawk
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: sharpMohawk
+
+- type: marking
+  id: UneonHairGoobstationshortAndPoofy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shortAndPoofy
+
+- type: marking
+  id: UneonHairGoobstationshortCurls
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shortCurls
+
+- type: marking
+  id: UneonHairGoobstationshoulderLengthBraid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shoulderLengthBraid
+
+- type: marking
+  id: UneonHairGoobstationsideSpike
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: sideSpike
+
+- type: marking
+  id: UneonHairGoobstationspaceLoops
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: spaceLoops
+
+- type: marking
+  id: UneonHairGoobstationlongtwintails
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longtwintails
+
+- type: marking
+  id: UneonHairGoobstationstar
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: star
+
+- type: marking
+  id: UneonHairGoobstationstarFro
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: starFro
+
+- type: marking
+  id: UneonHairGoobstationstyledCurls
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: styledCurls
+
+- type: marking
+  id: UneonHairGoobstationunkemptScientist
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: unkemptScientist
+
+- type: marking
+  id: UneonHairGoobstationwispy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: wispy
+
+- type: marking
+  id: UneonHairGoobstationspikehawk
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: spikehawk
+
+- type: marking
+  id: UneonHairGoobstationpoofed
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: poofed
+
+- type: marking
+  id: UneonHairGoobstationjinx
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: jinx
+
+- type: marking
+  id: UneonHairGoobstationcotton
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: cotton
+
+- type: marking
+  id: UneonHairGoobstationimpish
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: impish
+
+- type: marking
+  id: UneonHairGoobstationgloomyLonger
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: gloomyLonger
+
+- type: marking
+  id: UneonHairGoobstationlila
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: lila
+
+- type: marking
+  id: UneonHairGoobstationlongTails
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longTails
+
+- type: marking
+  id: UneonHairGoobstationstrictLong
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: strictLong
+
+- type: marking
+  id: UneonHairGoobstationmermaid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: mermaid
+
+- type: marking
+  id: UneonHairGoobstationshy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shy
+
+- type: marking
+  id: UneonHairGoobstationcubism
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: cubism
+
+- type: marking
+  id: UneonHairGoobstationdeathkid
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: deathkid
+
+- type: marking
+  id: UneonHairGoobstationlongroundextensions
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longroundextensions
+
+- type: marking
+  id: UneonHairGoobstationlongtufttipped
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: longtufttipped
+
+- type: marking
+  id: UneonHairGoobstationorb
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: orb
+
+- type: marking
+  id: UneonHairGoobstationpigtailextensions
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: pigtailextensions
+
+- type: marking
+  id: UneonHairGoobstationshortandcurvy
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shortandcurvy
+
+- type: marking
+  id: UneonHairGoobstationshortroundedextensions
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shortroundedextensions
+
+- type: marking
+  id: UneonHairGoobstationshorttufttipped
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: shorttufttipped
+
+- type: marking
+  id: UneonHairGoobstationtriangulum
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: triangulum
+
+- type: marking
+  id: UneonHairGoobstationwolfcutclean
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: wolfcutclean
+
+- type: marking
+  id: UneonHairGoobstationwolfcutmeow
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/Goobstation.rsi
+      state: wolfcutmeow
+
+- type: marking
+  id: UneonHairADThair_arabicgatheredhair
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-arabicgatheredhair
+
+- type: marking
+  id: UneonHairADThair_classichairmale
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-classichairmale
+
+- type: marking
+  id: UneonHairADThair_combedfromside
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-combedfromside
+
+- type: marking
+  id: UneonHairADThair_longhair
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-longhair
+
+- type: marking
+  id: UneonHairADThair_manbunold
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-manbunold
+
+- type: marking
+  id: UneonHairADThair_pigtailtajaran
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-pigtailtajaran
+
+- type: marking
+  id: UneonHairADThair_shavedside
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-shavedside
+
+- type: marking
+  id: UneonHairADThair_shorthaired
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-shorthaired
+
+- type: marking
+  id: UneonHairADThair_womenbun
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-womenbun
+
+- type: marking
+  id: UneonHairADThair_bubble_gum
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-bubble_gum
+
+- type: marking
+  id: UneonHairADThair_gorgona
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-gorgona
+
+- type: marking
+  id: UneonHairADThair_gorgona_2
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-gorgona_2
+
+- type: marking
+  id: UneonHairADThair_morning_hairstyle
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-morning_hairstyle
+
+- type: marking
+  id: UneonHairADThair_morning_hairstyle_2
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-morning_hairstyle_2
+
+- type: marking
+  id: UneonHairADThair_morning_hairstyle_3
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-morning_hairstyle_3
+
+- type: marking
+  id: UneonHairADThair_ponytail
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-ponytail
+
+- type: marking
+  id: UneonHairADThair_shaved_female
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-shaved_female
+
+- type: marking
+  id: UneonHairADThair_shaved_unisex
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-shaved_unisex
+
+- type: marking
+  id: UneonHairADThair_valkyrie_scythe
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-valkyrie_scythe
+
+- type: marking
+  id: UneonHairADThair_valkyrie_scythe_2
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-valkyrie_scythe_2
+
+- type: marking
+  id: UneonHairADThair_valkyrie_scythe_3
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: hair-valkyrie_scythe_3
+
+- type: marking
+  id: UneonHairADTzero_hairstyle
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Human, Dwarf, SlimePerson, Oni, Goblin, Felinid, Vulpkanin, Tajaran]
+  sprites:
+    - sprite: _UNEON/Mobs/Customization/Hair/ADT.rsi
+      state: zero_hairstyle

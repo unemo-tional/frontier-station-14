@@ -18,7 +18,7 @@
     needsHands: false
   - type: Thirst
   - type: Icon
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: full
   - type: Body
     prototype: Reptilian
@@ -73,11 +73,21 @@
   - type: Inventory
     speciesId: reptilian
     femaleDisplacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _UNEON/Mobs/Species/displacement.rsi
+            state: outerclothing
       jumpsuit:
         sizeMaps:
           32:
-            sprite: Mobs/Species/Reptilian/displacement.rsi # Frontier: Human<Reptilian
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
             state: jumpsuit-female
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
+            state: shoes
       head:
         sizeMaps:
           32:
@@ -89,6 +99,21 @@
             sprite: Mobs/Species/Reptilian/displacement.rsi
             state: mask
     displacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _UNEON/Mobs/Species/displacement.rsi
+            state: outerclothing
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
+            state: shoes
       head:
         sizeMaps:
           32:
@@ -124,11 +149,21 @@
   - type: Inventory
     speciesId: reptilian
     femaleDisplacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _UNEON/Mobs/Species/displacement.rsi
+            state: outerclothing
       jumpsuit:
         sizeMaps:
           32:
-            sprite: Mobs/Species/Reptilian/displacement.rsi
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
             state: jumpsuit-female
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
+            state: shoes
       head:
         sizeMaps:
           32:
@@ -140,6 +175,21 @@
             sprite: Mobs/Species/Reptilian/displacement.rsi
             state: mask
     displacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _UNEON/Mobs/Species/displacement.rsi
+            state: outerclothing
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _UNEON/WWDP/_White/Mobs/Species/displacement.rsi
+            state: shoes
       head:
         sizeMaps:
           32:

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2017-2025 Space Wizards Federation
+# Copyright (c) 2021-2025 Corvax
+# Adapted for UNEON from https://github.com/space-syndicate/space-station-14/commit/13292e3823ee3ad734abd8c80880dfbb5990a9ff
+- type: localizedDataset
+  id: NamesTajaranFirstMale
+  values:
+    prefix: names-tajar-first-male-dataset-
+    count: 345
+
+- type: localizedDataset
+  id: NamesTajaranFirstFemale
+  values:
+    prefix: names-tajar-first-female-dataset-
+    count: 345
+
+- type: localizedDataset
+  id: NamesTajaranLast
+  values:
+    prefix: names-tajar-last-dataset-
+    count: 345

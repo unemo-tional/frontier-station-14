@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2017-2025 Space Wizards Federation
+# Copyright (c) 2021-2025 Corvax
+# Adapted for UNEON from https://github.com/space-syndicate/space-station-14/commit/13292e3823ee3ad734abd8c80880dfbb5990a9ff
+- type: body
+  name: "tajaran"
+  id: Tajaran
+  root: torso
+  slots:
+    head:
+      part: HeadTajaran
+      connections:
+      - torso
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganHumanEyes
+    torso:
+      part: TorsoTajaran
+      organs:
+        heart: OrganAnimalHeart
+        lungs: OrganHumanLungs
+        stomach: OrganTajaranStomach
+        liver: OrganAnimalLiver
+        kidneys: OrganHumanKidneys
+      connections:
+      - right_arm
+      - left_arm
+      - right_leg
+      - left_leg
+    right_arm:
+      part: RightArmTajaran
+      connections:
+      - right_hand
+    left_arm:
+      part: LeftArmTajaran
+      connections:
+      - left_hand
+    right_hand:
+      part: RightHandTajaran
+    left_hand:
+      part: LeftHandTajaran
+    right_leg:
+      part: RightLegTajaran
+      connections:
+      - right_foot
+    left_leg:
+      part: LeftLegTajaran
+      connections:
+      - left_foot
+    right_foot:
+      part: RightFootTajaran
+    left_foot:
+      part: LeftFootTajaran

@@ -20,7 +20,7 @@
   parent: [PartReptilian, BaseTorso]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: "torso_m"
   - type: Extractable
     juiceSolution:
@@ -36,7 +36,7 @@
   parent: [PartReptilian, BaseHead]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: "head_m"
   - type: Extractable
     juiceSolution:
@@ -52,7 +52,7 @@
   parent: [PartReptilian, BaseLeftArm]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: "l_arm"
 
 - type: entity
@@ -61,7 +61,7 @@
   parent: [PartReptilian, BaseRightArm]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: "r_arm"
 
 - type: entity
@@ -70,7 +70,7 @@
   parent: [PartReptilian, BaseLeftHand]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: "l_hand"
 
 - type: entity
@@ -79,7 +79,7 @@
   parent: [PartReptilian, BaseRightHand]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _UNEON/WWDP/Mobs/Species/Reptilian/parts.rsi
     state: "r_hand"
 
 - type: entity
@@ -88,8 +88,8 @@
   parent: [PartReptilian, BaseLeftLeg]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
-    state: "l_leg"
+    sprite: _UNEON/WWDP/_White/Mobs/Species/Reptilian/parts.rsi
+    state: "l_leg_digi"
 
 - type: entity
   id: RightLegReptilian
@@ -97,8 +97,8 @@
   parent: [PartReptilian, BaseRightLeg]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
-    state: "r_leg"
+    sprite: _UNEON/WWDP/_White/Mobs/Species/Reptilian/parts.rsi
+    state: "r_leg_digi"
 
 - type: entity
   id: LeftFootReptilian
@@ -106,8 +106,8 @@
   parent: [PartReptilian, BaseLeftFoot]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
-    state: "l_foot"
+    sprite: _UNEON/WWDP/_White/Mobs/Species/Reptilian/parts.rsi
+    state: "l_foot_digi"
 
 - type: entity
   id: RightFootReptilian
@@ -115,5 +115,5 @@
   parent: [PartReptilian, BaseRightFoot]
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
-    state: "r_foot"
+    sprite: _UNEON/WWDP/_White/Mobs/Species/Reptilian/parts.rsi
+    state: "r_foot_digi"
