@@ -1,0 +1,5 @@
+- type: humanoidBaseSprite
+  id: UneonVulpkaninEyes
+  baseSprite:
+    sprite: _UNEON/Mobs/Species/Vulpkanin/parts.rsi
+    state: eyes

@@ -1,0 +1,109 @@
+- type: marking
+  id: UneonWwdpLizardHeadGuilmon
+  bodyPart: Eyes
+  markingCategory: Head
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/snouts.rsi
+    state: guilmon
+
+- type: marking
+  id: UneonReptilianSnakeLargeTailAnimated
+  bodyPart: Tail
+  markingCategory: Tail
+  speciesRestriction: []
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_64x32.rsi
+    state: snake_large_wagging
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian_64x32.rsi
+    state: snake_large_wagging_overlay
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesAquatic
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_aquatic
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesAquaticWithoutTail
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_aquatic_alt
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesLong
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_long
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesLongWithoutTail
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_long_alt
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesLongMembrane
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_longmembrane
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesLongMembraneWithoutTail
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_longmembrane_alt
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesShort
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_short
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesShortWithoutTail
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_short_alt
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesShortMembrane
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_shortmembrane
+
+- type: marking
+  id: UneonWwdpLizardChestSpinesShortMembraneWithoutTail
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Reptilian]
+  sprites:
+  - sprite: _UNEON/WWDP/_White/Mobs/Customization/reptilian.rsi
+    state: spines_shortmembrane_alt

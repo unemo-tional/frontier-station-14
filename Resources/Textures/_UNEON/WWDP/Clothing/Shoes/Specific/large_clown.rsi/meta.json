@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made by Purka based on sprite from TG | WWDP source: https://github.com/WWhiteDreamProject/wwdpublic/tree/b604491bbde03ea62f9b9103c396b9b4311ffb32/Resources/Textures/Clothing/Shoes/Specific/large_clown.rsi | WWDP original contributions are used under CC BY-NC-SA 4.0 where applicable under the repository license. PNG unchanged.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "equipped-FEET-reptilian",
+      "directions": 4
+    }
+  ]
+}

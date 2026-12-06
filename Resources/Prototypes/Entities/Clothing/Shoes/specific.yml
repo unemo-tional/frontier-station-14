@@ -278,6 +278,9 @@
       shoes:
       - state: equipped-FEET
         offset: "0, -0.02"
+      shoes-reptilian:
+      - sprite: _UNEON/WWDP/Clothing/Shoes/Specific/large_clown.rsi
+        state: equipped-FEET-reptilian
   - type: Item
     size: Small
     sprite: Clothing/Shoes/Specific/large_clown.rsi
@@ -299,6 +302,9 @@
       shoes:
       - state: equipped-FEET
         offset: "0, -0.04"
+      shoes-reptilian:
+      - sprite: _UNEON/WWDP/Clothing/Shoes/Specific/skates.rsi
+        state: equipped-FEET-reptilian
   - type: Item
     sprite: Clothing/Shoes/Specific/skates.rsi
   - type: ClothingSpeedModifier

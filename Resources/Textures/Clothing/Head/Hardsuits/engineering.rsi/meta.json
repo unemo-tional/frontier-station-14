@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Imported states (icon, equipped-head, equipped-head-light, equipped-head-unshaded, equipped-head-vox, equipped-head-light-vox, equipped-head-unshaded-vox): CC-BY-SA-3.0; Resprited by @kuro_0001 & light version made by github:Morb0. Vox states by Flareguy for Space Station 14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Head/Hardsuits/engineering.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e. Vox states by Flareguy for Space Station 14. Dog states modified from base states by Sparlight (GitHub). Reptilian states by TiniestShark (github)",
+  "copyright": "Imported states (icon, equipped-head, equipped-head-light, equipped-head-unshaded, equipped-head-vox, equipped-head-light-vox, equipped-head-unshaded-vox): CC-BY-SA-3.0; Resprited by @kuro_0001 & light version made by github:Morb0. Vox states by Flareguy for Space Station 14; https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Clothing/Head/Hardsuits/engineering.rsi | Original states: CC-BY-SA-3.0; Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e. Vox states by Flareguy for Space Station 14. Dog states modified from base states by Sparlight (GitHub). Reptilian states by TiniestShark (github) | Imported vulpkanin states: Corvax resprite by @kuro_0001, light version by github:Morb0, original vulpkanin states credited to TiniestShark (GitHub). CC-BY-SA-3.0. https://github.com/space-syndicate/space-station-14/tree/870c288e7b363925009024f44124d4d1317ff067/Resources/Textures/Clothing/Head/Hardsuits/engineering.rsi",
   "size": {
     "x": 32,
     "y": 32
@@ -73,6 +73,18 @@
     },
     {
       "name": "on-equipped-HELMET-vulpkanin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-vulpkanin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-light-vulpkanin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-unshaded-vulpkanin",
       "directions": 4
     }
   ]
