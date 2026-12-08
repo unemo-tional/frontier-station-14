@@ -7,6 +7,7 @@ using Content.Server.RoundEnd;
 using Content.Server.Screens.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
+using Content.Server._UNEON.StationShift;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -37,6 +38,7 @@ namespace Content.Server.Communications
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private IAdminLogManager _adminLogger = default!;
         [Dependency] private SectorServiceSystem _sectorService = default!; // Frontier: sector-wide alerts
+        [Dependency] private UneonStationShiftSystem _stationShift = default!;
 
         private const float UIUpdateInterval = 5.0f;
 
@@ -161,13 +163,14 @@ namespace Content.Server.Communications
                 }
             }
 
+            var isShiftConsole = _stationShift.IsOnShiftMap(uid);
             _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, new CommunicationsConsoleInterfaceState(
                 CanAnnounce(comp),
-                CanCallOrRecall(comp),
+                isShiftConsole ? comp.CanShuttle && !_stationShift.EvacuationActive : CanCallOrRecall(comp),
                 levels,
                 currentLevel,
                 currentDelay,
-                _roundEndSystem.ExpectedCountdownEnd
+                isShiftConsole ? null : _roundEndSystem.ExpectedCountdownEnd
             ));
         }
 
@@ -307,7 +310,8 @@ namespace Content.Server.Communications
 
         private void OnCallShuttleMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleCallEmergencyShuttleMessage message)
         {
-            if (!CanCallOrRecall(comp))
+            var isShiftConsole = _stationShift.IsOnShiftMap(uid);
+            if (isShiftConsole ? !comp.CanShuttle : !CanCallOrRecall(comp))
                 return;
 
             var mob = message.Actor;
@@ -326,13 +330,23 @@ namespace Content.Server.Communications
                 return;
             }
 
+            if (isShiftConsole)
+            {
+                var result = _stationShift.CallEvacuation();
+                _popupSystem.PopupEntity(Loc.GetString(result), uid, mob);
+                UpdateCommsConsoleInterface(uid, comp);
+                if (result.Equals(UneonStationShiftSystem.EvacuationCalled))
+                    _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(mob):player} has called the Silly Island evacuation shuttle.");
+                return;
+            }
+
             _roundEndSystem.RequestRoundEnd(uid);
             _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(mob):player} has called the shuttle.");
         }
 
         private void OnRecallShuttleMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleRecallEmergencyShuttleMessage message)
         {
-            if (!CanCallOrRecall(comp))
+            if (_stationShift.IsOnShiftMap(uid) || !CanCallOrRecall(comp))
                 return;
 
             if (!CanUse(message.Actor, uid))

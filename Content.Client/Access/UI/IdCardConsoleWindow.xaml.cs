@@ -31,6 +31,7 @@ namespace Content.Client.Access.UI
 
         private AccessLevelControl _accessButtons = new();
         private readonly List<string> _jobPrototypeIds = new();
+        private readonly Dictionary<ProtoId<JobPrototype>, List<ProtoId<AccessLevelPrototype>>>? _stationPresets;
 
         private string? _lastFullName;
         private string? _lastJobTitle;
@@ -42,13 +43,16 @@ namespace Content.Client.Access.UI
         private static ProtoId<JobPrototype> _defaultJob = "Contractor"; // Frontier: Passenger<Contractor
 
         public IdCardConsoleWindow(IdCardConsoleBoundUserInterface owner, IPrototypeManager prototypeManager,
-            List<ProtoId<AccessLevelPrototype>> accessLevels)
+            List<ProtoId<AccessLevelPrototype>> accessLevels,
+            Dictionary<ProtoId<JobPrototype>, List<ProtoId<AccessLevelPrototype>>>? stationPresets = null)
         {
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
             _logMill = _logManager.GetSawmill(SharedIdCardConsoleSystem.Sawmill);
 
             _owner = owner;
+            _stationPresets = stationPresets;
+            ShipNameLabel.Visible = ShipNameFields.Visible = ShipNameSaveButton.Visible = stationPresets == null;
 
             _maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
             _maxIdJobLength = _cfgManager.GetCVar(CCVars.MaxIdJobLength);
@@ -78,12 +82,9 @@ namespace Content.Client.Access.UI
 
             foreach (var job in jobs)
             {
-                if (job.HideConsoleVisibility) // Frontier
-                {
-                    continue;
-                }
-
-                if (!job.OverrideConsoleVisibility.GetValueOrDefault(job.SetPreference))
+                if (stationPresets != null
+                    ? !stationPresets.ContainsKey(job.ID)
+                    : job.HideConsoleVisibility || !job.OverrideConsoleVisibility.GetValueOrDefault(job.SetPreference))
                 {
                     continue;
                 }
@@ -122,6 +123,18 @@ namespace Content.Client.Access.UI
 
             JobTitleLineEdit.Text = Loc.GetString(job.Name);
             args.Button.SelectId(args.Id);
+
+            if (_stationPresets != null && _stationPresets.TryGetValue(job.ID, out var tags))
+            {
+                foreach (var (tag, button) in _accessButtons.ButtonsList)
+                {
+                    if (!button.Disabled)
+                        button.Pressed = tags.Contains(tag);
+                }
+
+                SubmitData();
+                return;
+            }
 
             ClearAllAccess();
 
@@ -227,7 +240,7 @@ namespace Content.Client.Access.UI
             // For example, a new ID from a box would have no job index.
             if (jobIndex < 0)
             {
-                jobIndex = _jobPrototypeIds.IndexOf(_defaultJob);
+                jobIndex = _jobPrototypeIds.IndexOf(_stationPresets == null ? _defaultJob.Id : "Passenger");
             }
 
             JobPresetOptionButton.SelectId(jobIndex);
@@ -275,7 +288,7 @@ namespace Content.Client.Access.UI
         private void SubmitData()
         {
             // Don't send this if it isn't dirty.
-            var jobProtoDirty = _lastJobProto != null &&
+            var jobProtoDirty = JobPresetOptionButton.SelectedId >= 0 && _lastJobProto != null &&
                                 _jobPrototypeIds[JobPresetOptionButton.SelectedId] != _lastJobProto;
 
             _owner.SubmitData(

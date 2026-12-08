@@ -41,6 +41,14 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private ShipyardSystem _shipyard = default!; // Frontier
 
+    public void SetStationPresets(EntityUid uid, IdCardConsoleComponent component,
+        Dictionary<ProtoId<JobPrototype>, List<ProtoId<AccessLevelPrototype>>> presets)
+    {
+        component.StationPresets = presets;
+        component.AccessLevels = presets.Values.SelectMany(tags => tags).Distinct().ToList();
+        Dirty(uid, component);
+    }
+
     public override void Initialize()
     {
         base.Initialize();
@@ -72,7 +80,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
     private void OnWriteToShuttleDeedMessage(EntityUid uid, IdCardConsoleComponent component,
         SharedIdCardSystem.WriteToShuttleDeedMessage args)
     {
-        if (args.Actor is not { Valid: true } player)
+        if (component.StationPresets != null || args.Actor is not { Valid: true } player)
             return;
 
         TryWriteToShuttleDeed(uid, args.ShuttleName, args.ShuttleSuffix, player, component);
@@ -168,6 +176,13 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         if (component.TargetIdSlot.Item is not { Valid: true } targetId || !PrivilegedIdIsAuthorized(uid, component))
             return;
 
+        if (component.StationPresets is { } presets &&
+            (newJobProto != string.Empty && !presets.ContainsKey(newJobProto) ||
+             !newAccessList.TrueForAll(component.AccessLevels.Contains)))
+        {
+            return;
+        }
+
         _idCard.TryChangeFullName(targetId, newFullName, player: player);
         _idCard.TryChangeJobTitle(targetId, newJobTitle, player: player);
 
@@ -195,6 +210,8 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
         var oldTags = _access.TryGetTags(targetId) ?? new List<ProtoId<AccessLevelPrototype>>();
         oldTags = oldTags.ToList();
+        if (component.StationPresets != null)
+            newAccessList = newAccessList.Union(oldTags.Where(tag => !component.AccessLevels.Contains(tag))).ToList();
 
         var privilegedId = component.PrivilegedIdSlot.Item;
 

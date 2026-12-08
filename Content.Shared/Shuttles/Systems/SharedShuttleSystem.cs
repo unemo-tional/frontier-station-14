@@ -3,6 +3,7 @@ using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
 using Content.Shared.Whitelist;
+using Content.Shared._UNEON.StationShift;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -62,6 +63,13 @@ public abstract partial class SharedShuttleSystem : EntitySystem
 
         if (shuttleMap == targetMap)
             return true;
+
+        if (TryComp<UneonShiftSalvageShuttleComponent>(shuttleUid, out var route) &&
+            !((shuttleMap == route.SillyMap && targetMap == route.FrontierMap) ||
+              (shuttleMap == route.FrontierMap && targetMap == route.SillyMap)))
+        {
+            return false;
+        }
 
         if (!TryComp<FTLDestinationComponent>(mapUid, out var destination) || !destination.Enabled)
             return false;

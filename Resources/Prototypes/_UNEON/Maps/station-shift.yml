@@ -1,0 +1,172 @@
+- type: gameMap
+  id: UneonStationShiftSilly
+  mapName: 'Silly Island'
+  mapPath: /Maps/_UNEON/StationShift/silly.yml
+  minPlayers: 0
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    Silly:
+      stationProto: UneonStationShiftStation
+      components:
+      - type: StationJobs
+        availableJobs:
+          Captain: [ 1, 1 ]
+          HeadOfPersonnel: [ 1, 1 ]
+          HeadOfSecurity: [ 1, 1 ]
+          ChiefMedicalOfficer: [ 1, 1 ]
+          ChiefEngineer: [ 1, 1 ]
+          ResearchDirector: [ 1, 1 ]
+          Quartermaster: [ 1, 1 ]
+          Bartender: [ 1, 1 ]
+          Botanist: [ 1, 1 ]
+          Chef: [ 1, 1 ]
+          Janitor: [ 1, 1 ]
+          Chaplain: [ 1, 1 ]
+          Librarian: [ 1, 1 ]
+          ServiceWorker: [ 2, 2 ]
+          AtmosphericTechnician: [ 1, 1 ]
+          StationEngineer: [ 2, 2 ]
+          TechnicalAssistant: [ 2, 2 ]
+          Chemist: [ 1, 1 ]
+          MedicalDoctor: [ 2, 2 ]
+          MedicalIntern: [ 2, 2 ]
+          Paramedic: [ 1, 1 ]
+          Psychologist: [ 1, 1 ]
+          Scientist: [ 2, 2 ]
+          ResearchAssistant: [ 2, 2 ]
+          Warden: [ 1, 1 ]
+          Detective: [ 1, 1 ]
+          SecurityOfficer: [ 2, 2 ]
+          SecurityCadet: [ 2, 2 ]
+          Lawyer: [ 1, 1 ]
+          SalvageSpecialist: [ 3, 3 ]
+          CargoTechnician: [ 3, 3 ]
+          Passenger: [ -1, -1 ]
+          Clown: [ 1, 1 ]
+          Mime: [ 1, 1 ]
+          Musician: [ 1, 1 ]
+          Reporter: [ 1, 1 ]
+          Borg: [ 1, 1 ]
+      - type: UneonStationShiftAccess
+        jobAccess:
+          Captain:
+          - Command
+          - HeadOfPersonnel
+          - ChiefEngineer
+          - ChiefMedicalOfficer
+          - HeadOfSecurity
+          - ResearchDirector
+          - Quartermaster
+          - Cryogenics
+          - Security
+          - Detective
+          - Armory
+          - Brig
+          - Lawyer
+          - Engineering
+          - Atmospherics
+          - Medical
+          - Chemistry
+          - Cargo
+          - Salvage
+          - Research
+          - Service
+          - Janitor
+          - Theatre
+          - Bar
+          - Kitchen
+          - Chapel
+          - Hydroponics
+          - GenpopEnter
+          - GenpopLeave
+          HeadOfPersonnel:
+          - Command
+          - HeadOfPersonnel
+          - Cryogenics
+          - Security
+          - Detective
+          - Brig
+          - Lawyer
+          - Engineering
+          - Atmospherics
+          - Medical
+          - Chemistry
+          - Cargo
+          - Salvage
+          - Research
+          - Service
+          - Janitor
+          - Theatre
+          - Bar
+          - Kitchen
+          - Chapel
+          - Hydroponics
+          HeadOfSecurity: [Command, HeadOfSecurity, Security, Brig, Armory, Detective, Service, Cryogenics, GenpopEnter, GenpopLeave]
+          ChiefMedicalOfficer: [Command, ChiefMedicalOfficer, Medical, Chemistry, Brig, Cryogenics]
+          ChiefEngineer: [Command, ChiefEngineer, Engineering, Atmospherics, Brig, Cryogenics]
+          ResearchDirector: [Command, ResearchDirector, Research, Brig, Cryogenics]
+          Quartermaster: [Command, Quartermaster, Cargo, Salvage, Brig, Cryogenics]
+          Bartender: [Service, Bar]
+          Botanist: [Service, Hydroponics]
+          Chef: [Service, Kitchen]
+          Janitor: [Service, Janitor]
+          Chaplain: [Service, Chapel]
+          Librarian: [Service]
+          ServiceWorker: [Service, Bar, Kitchen, Hydroponics]
+          AtmosphericTechnician: [Engineering, Atmospherics]
+          StationEngineer: [Engineering]
+          TechnicalAssistant: [Engineering]
+          Chemist: [Medical, Chemistry]
+          MedicalDoctor: [Medical]
+          MedicalIntern: [Medical]
+          Paramedic: [Medical]
+          Psychologist: [Medical]
+          Scientist: [Research]
+          ResearchAssistant: [Research]
+          Warden: [Security, Brig, Armory, Detective, Service, Cryogenics, GenpopEnter, GenpopLeave]
+          Detective: [Security, Brig, Detective, Service, Cryogenics]
+          SecurityOfficer: [Security, Brig, Service, Cryogenics, GenpopEnter, GenpopLeave]
+          SecurityCadet: [Security, Brig, Service, Cryogenics]
+          Lawyer: [Lawyer, Brig]
+          SalvageSpecialist: [Cargo, Salvage]
+          CargoTechnician: [Cargo]
+          Clown: [Service, Theatre]
+          Mime: [Service, Theatre]
+          Musician: [Service, Theatre]
+          Reporter: [Service]
+
+- type: entity
+  id: UneonStationShiftStation
+  parent:
+  - StandardStationArena
+  - BaseStationAlertLevels
+  - BaseStationCargo
+  - BaseStationSiliconLawCrewsimov
+  categories: [ HideSpawnMenu ]
+
+- type: parallax
+  id: UneonSillyWater
+  layers:
+  - texture: !type:ImageParallaxTextureSource
+      path: /Textures/Tiles/Planet/water.rsi/shoreline_water.png
+    slowness: 0
+    scale: "1, 1"
+    shader: ""
+
+- type: entity
+  id: UneonSillySalvageConsole
+  parent: ComputerShuttleCargo
+  name: salvage shuttle console
+  description: Controls the shuttle assigned to the station's salvage crew.
+  components:
+  - type: AccessReader
+    access: [["Salvage"]]
+  - type: DroneConsole
+    components:
+    - type: UneonShiftSalvageShuttle
+
+- type: entity
+  id: UneonSillyCaptainFax
+  parent: FaxMachineBase
+  suffix: Silly Island, Captain
