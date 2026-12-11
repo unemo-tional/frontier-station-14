@@ -1,3 +1,8 @@
+- files: ["uneon_silly_water.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "First frame of shoreline_water from Citadel Station 13 RP"
+  source: "https://github.com/Citadel-Station-13/Citadel-Station-13-RP/tree/2ac1c566b89a6862c46380de02700c7c0d21a10d/icons/turf"
+
 - files: ["planet.png"]
   license: "CC-BY-NC-SA-3.0"
   copyright: "by Adipemdragon for tgstation, taken at commit 3839e860a7f3102b1488285d3319f61bbfe1fa51 from parallax.dmi"

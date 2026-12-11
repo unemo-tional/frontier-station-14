@@ -149,7 +149,7 @@
   id: UneonSillyWater
   layers:
   - texture: !type:ImageParallaxTextureSource
-      path: /Textures/Tiles/Planet/water.rsi/shoreline_water.png
+      path: /Textures/Parallaxes/uneon_silly_water.png
     slowness: 0
     scale: "1, 1"
     shader: ""

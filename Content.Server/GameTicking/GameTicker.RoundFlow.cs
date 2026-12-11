@@ -428,10 +428,16 @@ namespace Content.Server.GameTicking
             // MapInitialize *before* spawning players, our codebase is too shit to do it afterwards...
             _map.InitializeMap(DefaultMap);
 
-            SpawnPlayers(readyPlayers, readyPlayerProfiles, force);
+            // UNEON: Frontier players choose a station and role in the late-join lobby.
+            var chooseStationAfterStart = LobbyEnabled && _gameMapManager.GetSelectedMap()?.ID == "Frontier";
+            if (!chooseStationAfterStart)
+                SpawnPlayers(readyPlayers, readyPlayerProfiles, force);
 
             _roundStartDateTime = DateTime.UtcNow;
             RunLevel = GameRunLevel.InRound;
+
+            if (chooseStationAfterStart)
+                RefreshLateJoinAllowed();
 
             RoundStartTimeSpan = _gameTiming.CurTime;
             SendStatusToAll();
