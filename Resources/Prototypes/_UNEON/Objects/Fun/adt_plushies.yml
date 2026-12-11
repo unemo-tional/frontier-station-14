@@ -1,0 +1,119 @@
+# Adapted from AdventureTimeSS14/space_station_ADT PR #3787 (Cethet, sharpteeth).
+# Source sprites: CC-BY-SA-3.0, Created ADT team; see RSI meta.json.
+- type: entity
+  abstract: true
+  parent: BasePlushie
+  id: UNEONBaseADTPlushie
+  components:
+  - type: StaticPrice
+    price: 5
+    vendPrice: 500
+
+- type: entity
+  parent: UNEONBaseADTPlushie
+  id: UNEONPlushieKramol
+  name: Kramol plushie
+  description: A soft toy resembling a service worker, with a scent of tobacco, cherry and vanilla.
+  components:
+  - type: Sprite
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    state: plushie_kramol
+
+- type: entity
+  parent: UNEONBaseADTPlushie
+  id: UNEONPlushieKrosh
+  name: Krosh plushie
+  description: A worn soft bunny with a little metal bell around its neck.
+  components:
+  - type: Sprite
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    state: plushie_krosh
+
+- type: entity
+  parent: UNEONBaseADTPlushie
+  id: UNEONPlushieTil
+  name: Til plushie
+  description: A toy resembling a suspicious passenger with a scowling gaze.
+  components:
+  - type: Sprite
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    state: plushie_til
+
+- type: entity
+  parent: UNEONBaseADTPlushie
+  id: UNEONPlushieLeia
+  name: Leia plushie
+  description: A stern little toy with a mocking stare.
+  components:
+  - type: Sprite
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    state: plushie_leia
+
+- type: entity
+  parent: UNEONBaseADTPlushie
+  id: UNEONPlushieKindSovietBunny
+  name: kind Soviet bunny
+  description: A joyful soft toy with bright eyes, as if reaching out for a hug.
+  components:
+  - type: Sprite
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    state: plushie_kindsovietbunny
+  - type: Item
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    inhandVisuals:
+      left:
+      - state: kindsovietbunny-inhand-left
+      right:
+      - state: kindsovietbunny-inhand-right
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    text: uneon-plushie-kindsovietbunny-phrase
+  - type: Clothing
+    quickEquip: false
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: kindsovietbunny-equipped-HELMET
+        offset: "0, 0.0625"
+
+- type: entity
+  parent: UNEONBaseADTPlushie
+  id: UNEONPlushieEvilSovietBunny
+  name: evil Soviet bunny
+  description: A worn plush toy covered in dust and soot, looking into your soul.
+  components:
+  - type: Sprite
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    state: plushie_evilsovietbunny
+  - type: Item
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    inhandVisuals:
+      left:
+      - state: evilsovietbunny-inhand-left
+      right:
+      - state: evilsovietbunny-inhand-right
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    text: uneon-plushie-evilsovietbunny-phrase
+  - type: Clothing
+    quickEquip: false
+    sprite: _UNEON/Objects/Fun/Plushies/adt.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: evilsovietbunny-equipped-HELMET
+        offset: "0, 0.0625"
+

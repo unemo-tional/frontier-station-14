@@ -2,6 +2,13 @@
   id: CuddlyCritterVendInventory
   startingInventory:
     PlushieBee: 3
+    # UNEON: ADT plushies
+    UNEONPlushieKramol: 3
+    UNEONPlushieKrosh: 3
+    UNEONPlushieTil: 3
+    UNEONPlushieLeia: 3
+    UNEONPlushieKindSovietBunny: 3
+    UNEONPlushieEvilSovietBunny: 3
     PlushieHampter: 3
     PlushieLizard: 3
     PlushieSpaceLizard: 3

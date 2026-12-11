@@ -15,6 +15,13 @@
       rareChance: 0.03
       prototypes:
         - PlushieBee
+        # UNEON: ADT plushies
+        - UNEONPlushieKramol
+        - UNEONPlushieKrosh
+        - UNEONPlushieTil
+        - UNEONPlushieLeia
+        - UNEONPlushieKindSovietBunny
+        - UNEONPlushieEvilSovietBunny
         - PlushieAtmosian
         - PlushieNuke
         - PlushieLizard
