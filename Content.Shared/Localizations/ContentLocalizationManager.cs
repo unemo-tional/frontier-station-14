@@ -56,7 +56,7 @@ namespace Content.Shared.Localizations
               _loc.LoadCulture(cultureEn);
             }
 
-            _loc.SetFallbackCluture(cultureEn);
+            _loc.SetFallbackCulture(cultureEn);
             _loc.AddFunction(cultureEn, "MAKEPLURAL", FormatMakePlural);
             _loc.AddFunction(cultureEn, "MANY", FormatMany);
             _loc.AddFunction(cultureEn, "PRESSURE", FormatPressure);

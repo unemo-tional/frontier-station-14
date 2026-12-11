@@ -1,3 +1,4 @@
+using Robust.Shared.Timing;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
 using Content.Server.Stunnable;
@@ -412,8 +413,10 @@ namespace Content.Server.Atmos.EntitySystems
             _stunSystem.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(2f));
 
             // TODO FLAMMABLE: Make this not use TimerComponent...
-            uid.SpawnTimer(2000, () =>
+            Timer.Spawn(2000, () =>
             {
+                if (Deleted(uid))
+                    return;
                 flammable.Resisting = false;
                 flammable.FireStacks -= 1f;
                 UpdateAppearance(uid, flammable);

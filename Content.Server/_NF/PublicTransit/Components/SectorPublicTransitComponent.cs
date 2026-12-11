@@ -23,14 +23,21 @@ public sealed partial class SectorPublicTransitComponent : Component
     public TimeSpan NextUpdate = TimeSpan.Zero;
 }
 
-[Serializable]
-public sealed class PublicTransitRoute(PublicTransitRoutePrototype prototype)
+[DataDefinition, Serializable]
+public sealed partial class PublicTransitRoute
 {
     /// <summary>
     /// The prototype this route is based off of.
     /// </summary>
     [DataField]
-    public PublicTransitRoutePrototype Prototype = prototype;
+    public PublicTransitRoutePrototype Prototype = default!;
+
+    private PublicTransitRoute() { }
+
+    public PublicTransitRoute(PublicTransitRoutePrototype prototype)
+    {
+        Prototype = prototype;
+    }
 
     /// <summary>
     /// The list of grids this route stops at sorted by relative order.

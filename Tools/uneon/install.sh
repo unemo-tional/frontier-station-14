@@ -9,7 +9,7 @@ apt-get update
 apt-get install -y ca-certificates curl python3 unzip software-properties-common
 add-apt-repository -y ppa:dotnet/backports
 apt-get update
-apt-get install -y aspnetcore-runtime-9.0
+apt-get install -y aspnetcore-runtime-10.0
 id uneon >/dev/null 2>&1 || adduser --system --group --home /opt/uneon uneon
 install -d -o root -g uneon -m 0750 /opt/uneon /opt/uneon/releases /opt/uneon/config
 install -d -o uneon -g uneon -m 0750 /opt/uneon/data
