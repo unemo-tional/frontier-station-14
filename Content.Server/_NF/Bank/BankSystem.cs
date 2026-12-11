@@ -3,6 +3,7 @@ using Content.Server.Preferences.Managers;
 using Content.Server.GameTicking;
 using Content.Shared._NF.Bank;
 using Content.Shared._NF.Bank.Components;
+using Content.Shared._UNEON.StationShift;
 using Content.Shared.Preferences;
 using Robust.Shared.Player;
 using System.Diagnostics.CodeAnalysis;
@@ -62,6 +63,9 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
+        if (TryComp<TransformComponent>(mobUid, out var transform) && HasComp<UneonSillyEconomyComponent>(transform.MapUid))
+            return false;
+
         if (!TryComp<BankAccountComponent>(mobUid, out var bank))
         {
             _log.Info($"TryBankWithdraw: {mobUid} has no bank account");
@@ -109,6 +113,9 @@ public sealed partial class BankSystem : SharedBankSystem
             _log.Info($"TryBankDeposit: {amount} is invalid");
             return false;
         }
+
+        if (TryComp<TransformComponent>(mobUid, out var transform) && HasComp<UneonSillyEconomyComponent>(transform.MapUid))
+            return false;
 
         if (!TryComp<BankAccountComponent>(mobUid, out var bank))
         {

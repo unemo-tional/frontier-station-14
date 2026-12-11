@@ -1,4 +1,5 @@
 using Content.Server.Cargo.Components;
+using Content.Server._UNEON.StationShift;
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Popups;
 using Content.Server.Shuttles.Systems;
@@ -106,6 +107,12 @@ public sealed partial class CargoSystem : SharedCargoSystem
     {
         if (!Resolve(ent, ref ent.Comp))
             return;
+
+        if (HasComp<UneonStationShiftAccessComponent>(ent.Owner))
+        {
+            // A Silly shift has one shared account, including bounty and departmental revenue.
+            accountDistribution = new() { { ent.Comp.PrimaryAccount, 1.0 } };
+        }
 
         foreach (var (account, percent) in accountDistribution)
         {

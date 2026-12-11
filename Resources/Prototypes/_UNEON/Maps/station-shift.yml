@@ -142,8 +142,18 @@
   - StandardStationArena
   - BaseStationAlertLevels
   - BaseStationCargo
+  - NFBaseStationCargo
   - BaseStationSiliconLawCrewsimov
   categories: [ HideSpawnMenu ]
+  components:
+  - type: StationBankAccount
+    accounts:
+      Cargo: 7000
+    revenueDistribution:
+      Cargo: 1.0
+    primaryCut: 1.0
+    lockboxCut: 1.0
+    increasePerSecond: 0
 
 - type: parallax
   id: UneonSillyWater
@@ -170,3 +180,34 @@
   id: UneonSillyCaptainFax
   parent: FaxMachineBase
   suffix: Silly Island, Captain
+
+- type: entity
+  id: UneonSillyBudgetConsole
+  parent: ComputerCargoOrders
+  name: station budget console
+  description: Orders supplies using the station's shared budget. Use a stack of credits on the console to deposit it.
+  components:
+  - type: AccessReader
+    access: [[Cargo], [Command]]
+
+- type: entity
+  id: UneonSillyCommandBudgetConsole
+  parent: UneonSillyBudgetConsole
+  components:
+  - type: AccessReader
+    access: [[Command]]
+
+- type: entity
+  id: UneonSillySaleConsole
+  parent: ComputerPalletConsole
+  name: station sale console
+  description: Sells goods placed on cargo sale pallets and credits the station's shared budget.
+  categories: []
+  components:
+  - type: AccessReader
+    access: [[Cargo], [Command]]
+
+- type: entity
+  id: UneonSillyCargoTelepad
+  parent: CargoTelepad
+  name: station cargo telepad

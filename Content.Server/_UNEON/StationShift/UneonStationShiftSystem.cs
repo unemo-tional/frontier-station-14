@@ -6,6 +6,7 @@ using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared.Shuttles.Components;
+using Content.Shared._UNEON.StationShift;
 using Content.Shared.Station.Components;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
@@ -100,6 +101,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
 
             _shiftStation = member.Station;
             _shiftMap = mapId;
+            EnsureComp<UneonSillyEconomyComponent>(_map.GetMap(mapId));
             if (!_map.IsInitialized(mapId))
                 _map.InitializeMap(mapId);
             if (!PrepareEvacuation())

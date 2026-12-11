@@ -118,6 +118,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         RoleLoadout? loadout = null;
 
         // Need to get the loadout up-front to handle names if we use an entity spawn override.
+        var shiftCrew = HasComp<UneonStationShiftAccessComponent>(station);
         var jobLoadout = LoadoutSystem.GetJobPrototype(prototype?.ID);
 
         if (_prototypeManager.TryIndex(jobLoadout, out RoleLoadoutPrototype? roleProto))
@@ -178,14 +179,14 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         {
             /// Frontier: overwriting EquipRoleLoadout
             //EquipRoleLoadout(entity.Value, loadout, roleProto!);
-            var initialBankBalance = profile!.BankBalance; //Frontier
-            var bankBalance = profile!.BankBalance; //Frontier
+            var initialBankBalance = shiftCrew ? 0 : profile!.BankBalance; //Frontier
+            var bankBalance = initialBankBalance; //Frontier
             bool hasBalance = false; // Frontier
 
             // Note: since this is stored per character, we don't have a cached
             //       reference for randomly generated characters.
             PlayerPreferences? prefs = null;
-            if (session != null &&
+            if (!shiftCrew && session != null && profile != null &&
                 _preferences.TryGetCachedPreferences(session.UserId, out prefs) &&
                 prefs.IndexOfCharacter(profile) != -1)
             {
@@ -242,6 +243,9 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                         }
 
                         // Validate effects against the current character.
+                        if (shiftCrew && loadoutProto.Price > 0)
+                            continue;
+
                         if (!loadout.IsValid(profile!, _actors.GetSession(entity!), fallback, _dependencyCollection, out var _))
                         {
                             continue;
@@ -268,7 +272,8 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             // Frontier: Attempt auto-equip for implants, encryption keys, and PDA cartridges
             TryAutoEquipMisc(entity.Value, loadoutLast);
 
-            var bankComp = EnsureComp<BankAccountComponent>(entity.Value);
+            if (!shiftCrew)
+                EnsureComp<BankAccountComponent>(entity.Value);
 
             if (hasBalance)
             {
@@ -286,6 +291,9 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         {
             SetPdaAndIdCardData(entity.Value, metaData.EntityName, prototype, station);
         }
+
+        if (shiftCrew)
+            RemComp<BankAccountComponent>(entity.Value);
 
         DoJobSpecials(job, entity.Value);
         _identity.QueueIdentityUpdate(entity.Value);

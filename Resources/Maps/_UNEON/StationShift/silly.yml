@@ -30,7 +30,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 04/18/2026 07:55:59
-  entityCount: 8595
+  entityCount: 8599
 maps:
 - 1
 grids:
@@ -8224,7 +8224,6 @@ entities:
   - uid: 6352
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 7.5,-8.5
       parent: 6350
   - uid: 6353
@@ -8279,11 +8278,13 @@ entities:
   - uid: 39
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -13.5,16.5
       parent: 2
   - uid: 40
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -11.5,16.5
       parent: 2
 - proto: AirlockCaptainLocked
@@ -8291,6 +8292,7 @@ entities:
   - uid: 41
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -1.5,0.5
       parent: 2
 - proto: AirlockCargoGlassLocked
@@ -8316,13 +8318,12 @@ entities:
   - uid: 45
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 19.5,15.5
       parent: 2
   - uid: 46
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 16.5,14.5
       parent: 2
 - proto: AirlockCargoLocked
@@ -8330,6 +8331,7 @@ entities:
   - uid: 47
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 12.5,11.5
       parent: 2
   - uid: 48
@@ -8342,7 +8344,6 @@ entities:
   - uid: 7785
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,11.5
       parent: 7784
 - proto: AirlockChapelLocked
@@ -8380,6 +8381,7 @@ entities:
   - uid: 53
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 4.5,-17.5
       parent: 2
 - proto: AirlockCommandGlassLocked
@@ -8402,27 +8404,30 @@ entities:
   - uid: 7786
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,0.5
       parent: 7784
   - uid: 7787
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 3.5,0.5
       parent: 7784
   - uid: 7788
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -2.5,0.5
       parent: 7784
   - uid: 7789
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -4.5,0.5
       parent: 7784
   - uid: 7790
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 0.5,8.5
       parent: 7784
 - proto: AirlockDetectiveGlassLocked
@@ -8444,7 +8449,6 @@ entities:
   - uid: 7791
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 0.5,-0.5
       parent: 7784
 - proto: AirlockEngineeringLocked
@@ -8452,11 +8456,13 @@ entities:
   - uid: 59
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 12.5,1.5
       parent: 2
   - uid: 60
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 18.5,2.5
       parent: 2
   - uid: 61
@@ -8469,6 +8475,7 @@ entities:
   - uid: 62
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 31.5,2.5
       parent: 2
 - proto: AirlockExternalGlassShuttleArrivals
@@ -8520,6 +8527,7 @@ entities:
   - uid: 70
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -21.5,22.5
       parent: 2
   - uid: 71
@@ -8558,6 +8566,7 @@ entities:
   - uid: 76
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 2.5,-3.5
       parent: 2
 - proto: AirlockHeadOfPersonnelLocked
@@ -8565,6 +8574,7 @@ entities:
   - uid: 77
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 6.5,-2.5
       parent: 2
 - proto: AirlockHeadOfSecurityGlassLocked
@@ -8572,7 +8582,6 @@ entities:
   - uid: 78
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -12.5,12.5
       parent: 2
 - proto: AirlockJanitorLocked
@@ -8580,6 +8589,7 @@ entities:
   - uid: 79
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -18.5,2.5
       parent: 2
 - proto: AirlockKitchenGlassLocked
@@ -8587,7 +8597,6 @@ entities:
   - uid: 80
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 8.5,-8.5
       parent: 2
 - proto: AirlockMaintJanitorLocked
@@ -8595,6 +8604,7 @@ entities:
   - uid: 81
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -21.5,2.5
       parent: 2
 - proto: AirlockMaintLocked
@@ -8614,7 +8624,6 @@ entities:
   - uid: 84
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 7.5,6.5
       parent: 2
   - uid: 85
@@ -8656,11 +8665,13 @@ entities:
   - uid: 90
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,-1.5
       parent: 2
   - uid: 91
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 9.5,16.5
       parent: 2
 - proto: AirlockMining
@@ -8683,6 +8694,7 @@ entities:
   - uid: 6357
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 8.5,9.5
       parent: 6350
     - type: AccessReader
@@ -8691,6 +8703,7 @@ entities:
   - uid: 6358
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 11.5,9.5
       parent: 6350
     - type: AccessReader
@@ -8714,6 +8727,7 @@ entities:
   - uid: 6360
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -9.5,-0.5
       parent: 6350
     - type: AccessReader
@@ -8762,6 +8776,7 @@ entities:
   - uid: 6364
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 3.5,-9.5
       parent: 6350
     - type: AccessReader
@@ -8777,6 +8792,7 @@ entities:
   - uid: 6365
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 5.5,-9.5
       parent: 6350
     - type: AccessReader
@@ -8832,12 +8848,13 @@ entities:
   - uid: 97
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 25.5,-13.5
       parent: 2
   - uid: 98
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 25.5,-10.5
       parent: 2
 - proto: AirlockScienceLocked
@@ -8845,11 +8862,13 @@ entities:
   - uid: 99
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 12.5,-5.5
       parent: 2
   - uid: 100
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: 17.5,-5.5
       parent: 2
   - uid: 101
@@ -8862,6 +8881,7 @@ entities:
   - uid: 102
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -6.5,7.5
       parent: 2
 - proto: AirlockServiceGlassLocked
@@ -8887,6 +8907,7 @@ entities:
   - uid: 106
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -7.5,0.5
       parent: 2
 - proto: AirlockShuttleSyndicate
@@ -8902,6 +8923,7 @@ entities:
   - uid: 107
     components:
     - type: Transform
+      rot: -1.5707963267948966 rad
       pos: -20.5,-7.5
       parent: 2
   - uid: 108
@@ -24454,7 +24476,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 19.5,8.5
       parent: 2
-- proto: ComputerCargoOrders
+- proto: UneonSillyBudgetConsole
   entities:
   - uid: 2297
     components:
@@ -24532,7 +24554,7 @@ entities:
     - type: Transform
       pos: -30.5,-8.5
       parent: 2
-- proto: ComputerFundingAllocation
+- proto: UneonSillyCommandBudgetConsole
   entities:
   - uid: 2308
     components:
@@ -38840,13 +38862,13 @@ entities:
 
         Провожайте людей с почестью.
 
-        Следить за растущем маком.
+        Следите за растущим маком.
 
-        Не хроните людей которых ещё можно спасти.
+        Не хороните людей, которых ещё можно спасти.
 
         Проявляйте уважение к мёртвым.
 
-        Для избежания неприятного запаха хороните в мешках.
+        Чтобы избежать неприятного запаха, хороните умерших в мешках.
   - uid: 3982
     components:
     - type: Transform
@@ -60473,5 +60495,31 @@ entities:
     components:
     - type: Transform
       pos: -31.26285,-8.5805435
+      parent: 2
+- proto: UneonSillySaleConsole
+  entities:
+  - uid: 9001
+    components:
+    - type: Transform
+      pos: 25.5,8.5
+      parent: 2
+- proto: CargoPalletSell
+  entities:
+  - uid: 9002
+    components:
+    - type: Transform
+      pos: 24.5,8.5
+      parent: 2
+  - uid: 9003
+    components:
+    - type: Transform
+      pos: 25.5,9.5
+      parent: 2
+- proto: UneonSillyCargoTelepad
+  entities:
+  - uid: 9004
+    components:
+    - type: Transform
+      pos: 23.5,9.5
       parent: 2
 ...
