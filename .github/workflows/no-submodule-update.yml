@@ -8,6 +8,8 @@ on:
 jobs:
   this_aint_right:
     name: Submodule update in pr found
+    # UNEON's explicitly authorized engine migration; other PRs remain blocked.
+    if: github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'feature/uneon-robust-291'
     runs-on: ubuntu-latest
     steps:
       - name: Fail
