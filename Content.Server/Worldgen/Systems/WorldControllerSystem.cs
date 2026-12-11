@@ -32,6 +32,15 @@ public sealed partial class WorldControllerSystem : EntitySystem
         SubscribeLocalEvent<WorldChunkComponent, ComponentShutdown>(OnChunkShutdown);
     }
 
+    public void DeleteMapChunks(EntityUid map)
+    {
+        if (!TryComp<WorldControllerComponent>(map, out var controller))
+            return;
+
+        foreach (var chunk in controller.Chunks.Values.ToArray())
+            Del(chunk);
+    }
+
     /// <summary>
     ///     Handles deleting chunks properly.
     /// </summary>
