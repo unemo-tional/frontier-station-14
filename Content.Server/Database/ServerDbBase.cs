@@ -587,7 +587,7 @@ namespace Content.Server.Database
 
             var players = updates.Select(u => u.User.UserId).Distinct().ToArray();
             var dbTimes = (await db.DbContext.PlayTime
-                    .Where(p => players.Contains(p.PlayerId))
+                    .Where(p => Enumerable.Contains(players, p.PlayerId))
                     .ToArrayAsync())
                 .GroupBy(p => p.PlayerId)
                 .ToDictionary(g => g.Key, g => g.ToDictionary(p => p.Tracker, p => p));
@@ -820,7 +820,7 @@ namespace Content.Server.Database
             await using var db = await GetDb();
 
             var players = await db.DbContext.Player
-                .Where(player => playerIds.Contains(player.UserId))
+                .Where(player => Enumerable.Contains(playerIds, player.UserId))
                 .ToListAsync();
 
             var round = new Round
@@ -854,7 +854,7 @@ namespace Content.Server.Database
 
             // ReSharper disable once SuggestVarOrType_Elsewhere
             Dictionary<Guid, int> players = await db.DbContext.Player
-                .Where(player => playerIds.Contains(player.UserId))
+                .Where(player => Enumerable.Contains(playerIds, player.UserId))
                 .ToDictionaryAsync(player => player.UserId, player => player.Id);
 
             foreach (var player in playerIds)
@@ -985,12 +985,12 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             if (filter.Types != null)
             {
-                query = query.Where(log => filter.Types.Contains(log.Type));
+                query = query.Where(log => Enumerable.Contains(filter.Types, log.Type));
             }
 
             if (filter.Impacts != null)
             {
-                query = query.Where(log => filter.Impacts.Contains(log.Impact));
+                query = query.Where(log => Enumerable.Contains(filter.Impacts, log.Impact));
             }
 
             if (filter.Before != null)
@@ -1008,14 +1008,14 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 if (filter.AnyPlayers != null)
                 {
                     query = query.Where(log =>
-                        log.Players.Any(p => filter.AnyPlayers.Contains(p.PlayerUserId)) ||
+                        log.Players.Any(p => Enumerable.Contains(filter.AnyPlayers, p.PlayerUserId)) ||
                         log.Players.Count == 0 && filter.IncludeNonPlayers);
                 }
 
                 if (filter.AllPlayers != null)
                 {
                     query = query.Where(log =>
-                        log.Players.All(p => filter.AllPlayers.Contains(p.PlayerUserId)) ||
+                        log.Players.All(p => Enumerable.Contains(filter.AllPlayers, p.PlayerUserId)) ||
                         log.Players.Count == 0 && filter.IncludeNonPlayers);
                 }
             }

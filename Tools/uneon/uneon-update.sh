@@ -11,8 +11,8 @@ root=/opt/uneon
 repo=unemo-tional/frontier-station-14
 [[ -f "$root/config/server.toml" ]] || { echo "Run the installer first."; exit 1; }
 command -v dotnet >/dev/null
-dotnet --list-runtimes | grep -q 'Microsoft.NETCore.App 9\.' || {
-  echo ".NET 9 runtime is required."; exit 1;
+dotnet --list-runtimes | grep -q 'Microsoft.NETCore.App 10\.' || {
+  echo ".NET 10 runtime is required."; exit 1;
 }
 work=$(mktemp -d "$root/releases/.download-XXXXXX")
 trap 'rm -rf -- "$work"' EXIT

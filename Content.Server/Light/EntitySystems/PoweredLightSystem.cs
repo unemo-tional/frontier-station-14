@@ -1,3 +1,4 @@
+using Robust.Shared.Timing;
 using Content.Server.Emp;
 using Content.Server.Ghost;
 using Content.Shared.Light.Components;
@@ -39,8 +40,10 @@ public sealed partial class PoweredLightSystem : SharedPoweredLightSystem
         light.LastGhostBlink = time;
 
         ToggleBlinkingLight(uid, light, true);
-        uid.SpawnTimer(light.GhostBlinkingTime, () =>
+        Timer.Spawn(light.GhostBlinkingTime, () =>
         {
+            if (Deleted(uid))
+                return;
             ToggleBlinkingLight(uid, light, false);
         });
 

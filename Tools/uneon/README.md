@@ -25,7 +25,7 @@ curl -fL --retry 3 https://raw.githubusercontent.com/unemo-tional/frontier-stati
 bash /root/uneon-install.sh
 ```
 
-This installs .NET 9 runtime, a dedicated uneon system account, the systemd
+This installs .NET 10 runtime, a dedicated uneon system account, the systemd
 service, and the updater. Existing /opt/uneon/config/server.toml is preserved.
 It does not start the game or enable a firewall.
 
@@ -78,7 +78,7 @@ This bootstrap targets a public GitHub repository and the default port 1212.
 If you change the port, update the updater health URL and firewall rules too.
 No personal GitHub token or VPS password is needed in Actions.
 Re-run the installer explicitly when you want to update the installed updater.
-The runtime follows the current project's net9.0 target.
+The runtime follows the current project's net10.0 target.
 
 ## Local checkout after setup changes on GitHub
 

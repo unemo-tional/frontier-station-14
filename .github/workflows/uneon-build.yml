@@ -31,7 +31,7 @@ jobs:
       - name: Install .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Validate VPS scripts
         run: |
@@ -86,7 +86,7 @@ jobs:
               f"Repository: {os.environ['SOURCE_REPOSITORY']}\n"
               f"Commit: {os.environ['SOURCE_SHA']}\n"
               f"Run: {os.environ['RUN_NUMBER']}\n"
-              "Target: linux-x64\nRuntime: .NET 9\n",
+              "Target: linux-x64\nRuntime: .NET 10\n",
               encoding="utf-8",
           )
           PY

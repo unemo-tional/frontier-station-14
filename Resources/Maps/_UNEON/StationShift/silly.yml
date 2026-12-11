@@ -59995,7 +59995,11 @@ entities:
       pos: -10.5,-0.5
       parent: 2
     - type: Occluder
-      boundingBox: -0.5,-0.5,0.5,-0.3
+      polygon:
+      - -0.5,-0.3
+      - 0.5,-0.3
+      - 0.5,-0.5
+      - -0.5,-0.5
   - uid: 6248
     components:
     - type: Transform
@@ -60003,7 +60007,11 @@ entities:
       pos: -8.5,-0.5
       parent: 2
     - type: Occluder
-      boundingBox: -0.5,-0.5,0.5,-0.3
+      polygon:
+      - -0.5,-0.3
+      - 0.5,-0.3
+      - 0.5,-0.5
+      - -0.5,-0.5
   - uid: 6249
     components:
     - type: Transform
@@ -60011,7 +60019,11 @@ entities:
       pos: -9.5,-0.5
       parent: 2
     - type: Occluder
-      boundingBox: -0.5,-0.5,0.5,-0.3
+      polygon:
+      - -0.5,-0.3
+      - 0.5,-0.3
+      - 0.5,-0.5
+      - -0.5,-0.5
   - uid: 6250
     components:
     - type: Transform
