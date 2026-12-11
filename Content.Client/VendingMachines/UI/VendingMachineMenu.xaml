@@ -7,7 +7,7 @@
     MinSize="300 320"> <!-- Frontier: added SetSize, MinSize, remove MinHeight="210" -->
     <BoxContainer Name="MainContainer" Orientation="Vertical">
         <!-- Frontier: balance -->
-        <GridContainer Margin ="0 2 0 4" Columns="2" HorizontalExpand="True">
+        <GridContainer Name="BalanceControls" Margin ="0 2 0 4" Columns="2" HorizontalExpand="True">
             <BoxContainer Margin="4 0 2 0" Orientation="Horizontal" HorizontalExpand="True" HorizontalAlignment="Left">
                 <Label Text="{Loc 'bank-atm-menu-balance-label'}"
                     StyleClasses="LabelKeyText" />

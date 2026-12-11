@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server.Access.Systems;
+using Content.Server.DeviceLinking.Systems;
+using Content.Shared._NF.Cargo.Components;
 using Content.Server.Fax;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
@@ -25,6 +27,7 @@ namespace Content.Server._UNEON.StationShift;
 public sealed partial class UneonStationShiftSystem
 {
     [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private DeviceLinkSystem _cargoLinker = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private FaxSystem _fax = default!;
     [Dependency] private StationJobsSystem _jobs = default!;
@@ -35,6 +38,7 @@ public sealed partial class UneonStationShiftSystem
 
     private static readonly ResPath SalvageShuttlePath = new("/Maps/Shuttles/mining.yml");
     private static readonly ProtoId<WorldgenConfigPrototype> DebrisConfig = "NFDefault";
+    private static readonly EntProtoId CargoTelepad = "UneonSillyCargoTelepad";
     private static readonly EntProtoId CaptainFax = "UneonSillyCaptainFax";
     private static readonly EntProtoId RouteBeacon = "FTLPoint";
     private static readonly LocId[] ShiftGoals =
@@ -71,6 +75,28 @@ public sealed partial class UneonStationShiftSystem
             }
             else
                 QueueDel(shuttle);
+        }
+
+        // The station's request consoles all order from the same budget and deliver to its telepad.
+        EntityUid? telepad = null;
+        var pads = AllEntityQuery<MetaDataComponent, TransformComponent>();
+        while (pads.MoveNext(out var padUid, out var padMeta, out var padTransform))
+        {
+            if (padTransform.MapID == map && padMeta.EntityPrototype?.ID == CargoTelepad.Id)
+            {
+                telepad = padUid;
+                break;
+            }
+        }
+
+        if (telepad is { } sink)
+        {
+            var orderConsoles = AllEntityQuery<NFCargoOrderConsoleComponent, TransformComponent>();
+            while (orderConsoles.MoveNext(out var orderUid, out _, out var orderTransform))
+            {
+                if (orderTransform.MapID == map)
+                    _cargoLinker.LinkDefaults(null, orderUid, sink);
+            }
         }
 
         var goal = Loc.GetString(_random.Pick(ShiftGoals));

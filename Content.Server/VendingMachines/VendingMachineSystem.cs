@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server._NF.Bank;
+using Content.Server._UNEON.StationShift;
 using System.Numerics;
 using Content.Server.Cargo.Systems;
 //using Content.Server.Emp; // Frontier: Upstream - #28984
@@ -19,6 +20,7 @@ using Content.Shared.Power;
 using Content.Shared.Throwing;
 using Content.Shared.UserInterface;
 using Content.Shared.VendingMachines;
+using Content.Shared._UNEON.StationShift;
 using Content.Shared.Wall;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
@@ -288,6 +290,10 @@ namespace Content.Server.VendingMachines
 
             _contraband.ClearContrabandValue(ent); // Frontier
 
+            // Free station supplies must not become a source of unlimited export credits.
+            if (HasComp<UneonSillyEconomyComponent>(xform.MapUid))
+                EnsureComp<UneonFreeSupplyComponent>(ent);
+
             if (vendComponent.ThrowNextItem)
             {
                 var range = vendComponent.NonLimitedEjectRange;
@@ -389,6 +395,13 @@ namespace Content.Server.VendingMachines
         {
             if (!PrototypeManager.TryIndex<EntityPrototype>(itemId, out var proto))
                 return;
+
+            if (HasComp<UneonSillyEconomyComponent>(Transform(uid).MapUid))
+            {
+                if (IsAuthorized(uid, sender, component))
+                    TryEjectVendorItem(uid, type, itemId, component.CanShoot, vendComponent: component);
+                return;
+            }
 
             var price = _pricing.GetEstimatedPrice(proto);
             // Somewhere deep in the code of pricing, a hardcoded 20 dollar value exists for anything without

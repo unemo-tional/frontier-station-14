@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server._NF.Cargo.Components;
+using Content.Server._UNEON.StationShift;
+using Content.Shared.Cargo.Components;
 using Content.Shared._NF.Bank.BUI;
 using Content.Shared._NF.Bank.Components;
 using Content.Shared._NF.Cargo;
@@ -10,6 +12,9 @@ using Content.Shared.Cargo.Events;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.Labels.Components;
+using Content.Shared.Interaction;
+using Content.Server.Power.EntitySystems;
+using Content.Shared.Stacks;
 using Content.Shared.Paper;
 using Robust.Shared.Map;
 
@@ -33,6 +38,7 @@ public sealed partial class NFCargoSystem
         SubscribeLocalEvent<NFCargoOrderConsoleComponent, CargoConsoleAddOrderMessage>(OnAddOrderMessage);
         SubscribeLocalEvent<NFCargoOrderConsoleComponent, BoundUIOpenedEvent>(OnOrderUIOpened);
         SubscribeLocalEvent<NFCargoOrderConsoleComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<NFCargoOrderConsoleComponent, InteractUsingEvent>(OnSillyBudgetDeposit);
         ResetOrders();
     }
 
@@ -84,7 +90,9 @@ public sealed partial class NFCargoSystem
             return;
         }
 
-        if (!HasComp<BankAccountComponent>(player))
+        var shiftStation = _station.GetOwningStation(ent);
+        var isSilly = HasComp<UneonStationShiftAccessComponent>(shiftStation);
+        if (!isSilly && !HasComp<BankAccountComponent>(player))
         {
             ConsolePopup(args.Actor, Loc.GetString("cargo-console-nf-no-bank-account"));
             PlayDenySound(ent);
@@ -126,7 +134,19 @@ public sealed partial class NFCargoSystem
         var cost = data.Price * data.OrderQuantity;
 
         // Not enough balance
-        if (!_bank.TryBankWithdraw(player, cost))
+        var paid = false;
+        if (cost > 0 && isSilly && TryComp<StationBankAccountComponent>(shiftStation, out var stationBank))
+        {
+            if (_sillyCargo.GetBalanceFromAccount((shiftStation!.Value, stationBank), stationBank.PrimaryAccount) >= cost)
+            {
+                _sillyCargo.UpdateBankAccount((shiftStation.Value, stationBank), -cost, stationBank.PrimaryAccount);
+                paid = true;
+            }
+        }
+        else if (!isSilly && cost > 0)
+            paid = _bank.TryBankWithdraw(player, cost);
+
+        if (!paid)
         {
             ConsolePopup(args.Actor, Loc.GetString("cargo-console-insufficient-funds", ("cost", cost)));
             PlayDenySound(ent);
@@ -134,7 +154,7 @@ public sealed partial class NFCargoSystem
         }
 
         // Give a stipend to station accounts for vendor purchases
-        foreach (var (account, taxCoeff) in ent.Comp.TaxAccounts)
+        foreach (var (account, taxCoeff) in ent.Comp.TaxAccounts.Where(_ => !isSilly))
         {
             if (!float.IsFinite(taxCoeff) || taxCoeff <= 0.0f)
                 continue;
@@ -148,6 +168,32 @@ public sealed partial class NFCargoSystem
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(player):user} placed an order [orderId:{data.OrderId}, quantity:{data.OrderQuantity}, product:{data.ProductId}, purchaser:{data.Purchaser}, notes:{data.Notes}]");
 
+        _audio.PlayPvs(ent.Comp.ConfirmSound, ent);
+    }
+
+    // Cash earned by the Silly salvage crew in Frontier can be returned to the station.
+    private void OnSillyBudgetDeposit(Entity<NFCargoOrderConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || _station.GetOwningStation(ent) is not { } station ||
+            !HasComp<UneonStationShiftAccessComponent>(station) ||
+            !TryComp<StationBankAccountComponent>(station, out var bank) ||
+            !TryComp<StackComponent>(args.Used, out var stack) ||
+            stack.StackTypeId != ent.Comp.CashType || stack.Count <= 0 ||
+            HasComp<UneonFreeSupplyComponent>(args.Used))
+            return;
+
+        if (!this.IsPowered(ent.Owner, EntityManager) || !_accessReader.IsAllowed(args.User, ent))
+            return;
+
+        var amount = stack.Count;
+        if ((long)_sillyCargo.GetBalanceFromAccount((station, bank), bank.PrimaryAccount) + amount > int.MaxValue)
+            return;
+
+        // Set the count to zero before crediting so the same stack cannot be credited twice.
+        _stack.SetCount(args.Used, 0, stack);
+        _sillyCargo.UpdateBankAccount((station, bank), amount, bank.PrimaryAccount);
+        args.Handled = true;
+        UpdateOrders(station);
         _audio.PlayPvs(ent.Comp.ConfirmSound, ent);
     }
 
@@ -171,7 +217,9 @@ public sealed partial class NFCargoSystem
                 continue;
 
             var balance = 0;
-            if (TryComp<BankAccountComponent>(user, out var playerBank))
+            if (HasComp<UneonStationShiftAccessComponent>(station) && TryComp<StationBankAccountComponent>(station, out var stationBank))
+                balance = _sillyCargo.GetBalanceFromAccount((station!.Value, stationBank), stationBank.PrimaryAccount);
+            else if (TryComp<BankAccountComponent>(user, out var playerBank))
                 balance = playerBank.Balance;
 
             if (station == null || !TryGetOrderDatabase(station.Value, out var _, out var orderDatabase))
@@ -182,7 +230,7 @@ public sealed partial class NFCargoSystem
                 .Where(order => order.Computer == EntityManager.GetNetEntity(ent)).ToList();
 
             var state = new NFCargoConsoleInterfaceState(
-                meta.EntityName,
+                HasComp<UneonStationShiftAccessComponent>(station) ? MetaData(station.Value).EntityName : meta.EntityName,
                 GetOutstandingOrderCount(orderDatabase),
                 orderDatabase.Capacity,
                 balance,

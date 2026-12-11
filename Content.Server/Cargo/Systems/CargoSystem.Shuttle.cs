@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Cargo.Components;
+using Content.Server._UNEON.StationShift;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -230,14 +231,18 @@ public sealed partial class CargoSystem
             return;
         }
 
+        if (HasComp<UneonStationShiftAccessComponent>(station) && !_accessReaderSystem.IsAllowed(args.Actor, uid))
+            return;
+
         if (!SellPallets(gridUid, station, out var goods))
             return;
 
+        var silly = HasComp<UneonStationShiftAccessComponent>(station);
         var baseDistribution = CreateAccountDistribution((station, bankAccount));
         foreach (var (_, sellComponent, value) in goods)
         {
             Dictionary<ProtoId<CargoAccountPrototype>, double> distribution;
-            if (sellComponent != null)
+            if (!silly && sellComponent != null)
             {
                 var cut = _lockboxCutEnabled ? bankAccount.LockboxCut : bankAccount.PrimaryCut;
                 distribution = new Dictionary<ProtoId<CargoAccountPrototype>, double>

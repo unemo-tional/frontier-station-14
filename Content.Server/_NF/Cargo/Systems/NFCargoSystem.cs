@@ -32,6 +32,7 @@ public sealed partial class NFCargoSystem : SharedNFCargoSystem
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private BankSystem _bank = default!;
+    [Dependency] private CargoSystem _sillyCargo = default!;
     [Dependency] private ContainerSystem _container = default!;
     [Dependency] private DeviceLinkSystem _linker = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;

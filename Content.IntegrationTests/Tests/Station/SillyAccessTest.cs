@@ -3,6 +3,7 @@ using Content.Server._UNEON.StationShift;
 using Content.Server.Maps;
 using Content.Server.Station.Systems;
 using Content.Shared.Access.Systems;
+using Content.Shared._NF.Bank.Components;
 using Content.Shared.Inventory;
 using Content.Shared.PDA;
 using Content.Shared.Preferences;
@@ -37,6 +38,7 @@ public sealed class SillyAccessTest
             var extras = entities.GetComponent<UneonStationShiftAccessComponent>(station).JobAccess[jobId];
             var job = prototypes.Index<JobPrototype>(jobId);
             var mob = spawning.SpawnPlayerMob(map.GridCoords, jobId, new HumanoidCharacterProfile(), station);
+            Assert.That(entities.HasComponent<BankAccountComponent>(mob), Is.False);
             Assert.That(inventory.TryGetSlotEntity(mob, "id", out var id), Is.True);
             var card = entities.GetComponent<PdaComponent>(id!.Value).ContainedId!.Value;
             var sillyAccess = access.TryGetTags(card)!.ToHashSet();

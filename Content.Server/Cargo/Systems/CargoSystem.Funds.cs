@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._UNEON.StationShift;
 using Content.Shared.Cargo.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
@@ -28,6 +29,9 @@ public sealed partial class CargoSystem
     {
         if (_station.GetOwningStation(ent) is not { } station ||
             !TryComp<StationBankAccountComponent>(station, out var bank))
+            return;
+
+        if (HasComp<UneonStationShiftAccessComponent>(station))
             return;
 
         if (args.Account == ent.Comp.Account ||
@@ -107,6 +111,9 @@ public sealed partial class CargoSystem
     {
         if (_station.GetOwningStation(ent) is not { } station ||
             !TryComp<StationBankAccountComponent>(station, out var bank))
+            return;
+
+        if (HasComp<UneonStationShiftAccessComponent>(station))
             return;
 
         var expectedCount = _allowPrimaryAccountAllocation ? bank.RevenueDistribution.Count : bank.RevenueDistribution.Count - 1;

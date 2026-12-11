@@ -1,6 +1,7 @@
 using Content.Client.UserInterface.Controls;
 using Content.Client.VendingMachines.UI;
 using Content.Shared.VendingMachines;
+using Content.Shared._UNEON.StationShift;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using System.Linq;
@@ -53,6 +54,9 @@ namespace Content.Client.VendingMachines
                 _menu.Title = meta.EntityName;
             else
                 _menu.Title = Loc.GetString("vending-machine-nf-fallback-title");
+            if (EntMan.TryGetComponent<TransformComponent>(Owner, out var transform) &&
+                EntMan.HasComponent<UneonSillyEconomyComponent>(transform.MapUid))
+                _menu.FreeVend = true;
             // End Frontier: no exceptions
             _menu.OnItemSelected += OnItemSelected;
             Refresh();

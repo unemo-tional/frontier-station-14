@@ -92,6 +92,8 @@ namespace Content.Client.VendingMachines.UI
         /// Populates the list of available items on the vending machine interface
         /// and sets icons based on their prototypes
         /// </summary>
+        public bool FreeVend { get; set; }
+
         public void Populate(List<VendingMachineInventoryEntry> inventory, bool enabled, float priceModifier, int balance, int? cashSlotBalance) // Frontier: add priceModifier, balance, cashSlotBalance
         {
             _enabled = enabled;
@@ -171,6 +173,7 @@ namespace Content.Client.VendingMachines.UI
         // Frontier
         public void UpdateBalance(int balance)
         {
+            BalanceControls.Visible = !FreeVend;
             BalanceLabel.Text = BankSystemExtensions.ToSpesoString(balance);
         }
 
@@ -209,7 +212,7 @@ namespace Content.Client.VendingMachines.UI
         private string GetItemText(EntityUid dummy, uint amount, float priceModifier) // Frontier: add priceModifier
         {
             // Frontier: lookup price from entity, finite output
-            var cost = (int)(20 * priceModifier);
+            var cost = FreeVend ? 0 : (int)(20 * priceModifier);
             if (_entityManager.TryGetComponent(dummy, out MetaDataComponent? component) && component.EntityPrototype != null)
             {
                 cost = GetPrototypePrice(component.EntityPrototype, priceModifier);
@@ -232,6 +235,9 @@ namespace Content.Client.VendingMachines.UI
         // Frontier: get item price
         private int GetPrototypePrice(EntityPrototype prototype, float priceModifier)
         {
+            if (FreeVend)
+                return 0;
+
             // Check for vending price - if anything sets it explicitly, use that number as-is.
             double vendPrice = 0;
             if (prototype.TryGetComponent<StaticPriceComponent>(out var staticComp, _componentFactory) && staticComp.VendPrice > 0.0)

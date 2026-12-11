@@ -1,4 +1,5 @@
 using Content.Server.Administration;
+using Content.Server._UNEON.StationShift;
 using Content.Server.Body.Systems;
 using Content.Server.Cargo.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -249,6 +250,9 @@ public sealed partial class PricingSystem : EntitySystem
     /// </remarks>
     public double GetPrice(EntityUid uid, bool includeContents = true, Func<EntityUid, bool>? predicate = null) // Frontier - Add optional predicate
     {
+        if (HasComp<UneonFreeSupplyComponent>(uid))
+            return 0.0;
+
         if (predicate is not null && !predicate(uid)) // Frontier
             return 0.0;                               // Frontier
 
