@@ -213,7 +213,7 @@ public abstract partial class SharedSingularitySystem : EntitySystem
     /// <param name="singulo">A singularity.</param>
     /// <returns>The event horizon radius the singularity should have given its state.</returns>
     public float EventHorizonRadius(SingularityComponent singulo)
-        => singulo.Level - 0.5f;
+        => Math.Max(0f, singulo.Level - 0.5f);
 
     /// <summary>
     /// Derives whether a singularity should be able to breach containment from its state.
