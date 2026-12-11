@@ -1,4 +1,5 @@
 using Content.Server.Access.Systems;
+using Content.Server._UNEON.StationShift;
 using Content.Server.Humanoid;
 using Content.Server.IdentityManagement;
 using Content.Server.Mind;
@@ -335,6 +336,14 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         }
 
         _accessSystem.SetAccessToJob(cardId, jobPrototype, extendedAccess);
+
+        // UNEON: Silly has station-specific access in addition to the standard job access.
+        if (TryComp<UneonStationShiftAccessComponent>(station, out var shiftAccess) &&
+            shiftAccess.JobAccess.TryGetValue(jobPrototype.ID, out var extraAccess) &&
+            _accessSystem.TryGetTags(cardId) is { } currentAccess)
+        {
+            _accessSystem.TrySetTags(cardId, currentAccess.Concat(extraAccess).ToHashSet());
+        }
 
         if (pdaComponent != null)
             _pdaSystem.SetOwner(idUid.Value, pdaComponent, entity, characterName);
