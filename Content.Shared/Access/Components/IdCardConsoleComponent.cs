@@ -20,6 +20,9 @@ public sealed partial class IdCardConsoleComponent : Component
     [DataField]
     public ItemSlot TargetIdSlot = new();
 
+    [AutoNetworkedField]
+    public Dictionary<ProtoId<JobPrototype>, List<ProtoId<AccessLevelPrototype>>>? StationPresets;
+
     [Serializable, NetSerializable]
     public sealed class WriteToTargetIdMessage : BoundUserInterfaceMessage
     {

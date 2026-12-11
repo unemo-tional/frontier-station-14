@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
 using Content.Shared._NF.Shuttles.Components;
+using Content.Shared._UNEON.StationShift;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -107,10 +108,12 @@ public sealed partial class MapScreen : BoxContainer
 
     public void UpdateState(ShuttleMapInterfaceState state)
     {
-        // Only network the accumulator due to ping making the thing fonky.
-        // This should work better with predicting network states as they come in.
-        _beacons = state.Destinations;
+        var hideBeacons = _entManager.HasComponent<UneonShiftSalvageShuttleComponent>(_shuttleEntity);
+        MapBeaconsButton.Visible = !hideBeacons;
+        MapRadar.ShowBeacons = !hideBeacons && MapBeaconsButton.Pressed;
+        _beacons = hideBeacons ? [] : state.Destinations;
         _exclusions = state.Exclusions;
+        // Use the networked FTL timing to account for latency.
         _state = state.FTLState;
         _ftlTime = state.FTLTime;
         MapRadar.InFtl = true;

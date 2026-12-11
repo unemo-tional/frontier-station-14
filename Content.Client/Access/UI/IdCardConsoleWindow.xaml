@@ -26,7 +26,7 @@
             <Button Name="JobTitleSaveButton" Text="{Loc 'id-card-console-window-save-button'}" Disabled="True" />
 
             <Label Name="ShipNameLabel" Text="{Loc 'id-card-console-window-ship-name-label'}" />
-            <GridContainer Columns="2" HSeparationOverride="4" HorizontalExpand="True">
+            <GridContainer Name="ShipNameFields" Columns="2" HSeparationOverride="4" HorizontalExpand="True">
                 <LineEdit Name="ShipNameLineEdit" HorizontalExpand="True" />
                 <LineEdit Name="ShipSuffixLineEdit" HorizontalExpand="True" />
             </GridContainer>
