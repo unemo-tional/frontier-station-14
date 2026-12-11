@@ -1,4 +1,3 @@
-using System.Numerics;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
@@ -19,6 +18,7 @@ namespace Content.Server._UNEON.StationShift;
 public sealed partial class UneonStationShiftSystem : EntitySystem
 {
     [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private IGameMapManager _gameMaps = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private StationSystem _stations = default!;
@@ -36,8 +36,10 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
     private MapId? _shiftMap;
     private EntityUid? _shiftStation;
     private EntityUid? _evacuationShuttle;
+    private MapId? _evacuationStagingMap;
     private EntityUid? _centcomm;
     private TimeSpan? _departure;
+    private bool _evacuationCalled;
     private bool _evacuationArrived;
     private bool _returningToCentcomm;
 
@@ -46,7 +48,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
         return _shiftMap is { } map && TryComp<TransformComponent>(entity, out var xform) && xform.MapID == map;
     }
 
-    public bool EvacuationActive => _evacuationShuttle is { } shuttle && !Deleted(shuttle);
+    public bool EvacuationActive => _evacuationCalled && _evacuationShuttle is { } shuttle && !Deleted(shuttle);
 
     public override void Initialize()
     {
@@ -57,11 +59,23 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
 
     private void OnRunLevelChanged(GameRunLevelChangedEvent args)
     {
+        if (args.New == GameRunLevel.InRound)
+        {
+            if (_gameMaps.GetSelectedMap()?.ID == "Frontier" && _shiftMap == null)
+                Log.Info(Loc.GetString(StartShift()));
+            return;
+        }
+
+        if (args.New != GameRunLevel.PreRoundLobby)
+            return;
+
         _shiftMap = null;
         _shiftStation = null;
         _evacuationShuttle = null;
+        _evacuationStagingMap = null;
         _centcomm = null;
         _departure = null;
+        _evacuationCalled = false;
         _evacuationArrived = false;
         _returningToCentcomm = false;
         _salvageShuttle = null;
@@ -88,6 +102,11 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
             _shiftMap = mapId;
             if (!_map.IsInitialized(mapId))
                 _map.InitializeMap(mapId);
+            if (!PrepareEvacuation())
+            {
+                EndShift();
+                return "uneon-station-shift-evacuation-failed";
+            }
             EquipShift(member.Station, mapId);
             return "uneon-station-shift-started";
         }
@@ -101,7 +120,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
         if (_shiftMap is not { } mapId)
             return "uneon-station-shift-inactive";
 
-        if (_evacuationShuttle != null && !Deleted(_evacuationShuttle) && !_evacuationArrived)
+        if (EvacuationActive && !_evacuationArrived)
             return "uneon-station-shift-evacuation-active";
 
         CloseSalvageRoute(mapId);
@@ -115,13 +134,55 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
         if (_shiftStation is { } station && !Deleted(station))
             _stations.DeleteStation(station);
 
+        if (_evacuationStagingMap is { } staging && _map.MapExists(staging))
+            _map.DeleteMap(staging);
+
         _shiftMap = null;
         _shiftStation = null;
         _evacuationShuttle = null;
+        _evacuationStagingMap = null;
         _departure = null;
+        _evacuationCalled = false;
         _evacuationArrived = false;
         _returningToCentcomm = false;
         return "uneon-station-shift-ended";
+    }
+
+    private bool PrepareEvacuation()
+    {
+        if (_centcomm == null || Deleted(_centcomm))
+        {
+            _map.CreateMap(out var centcommMap);
+            if (!_loader.TryLoadGrid(centcommMap, CentcommPath, out var centcomm))
+            {
+                _map.DeleteMap(centcommMap);
+                return false;
+            }
+
+            _centcomm = centcomm.Value.Owner;
+            _map.SetPaused(centcommMap, true);
+        }
+
+        // Keep the next shuttle separate from Central Command, where earlier crews may still be playing.
+        _map.CreateMap(out var staging);
+        if (!_loader.TryLoadGrid(staging, ShuttlePath, out var grid))
+        {
+            _map.DeleteMap(staging);
+            return false;
+        }
+
+        var shuttle = grid.Value.Owner;
+        if (!HasComp<ShuttleComponent>(shuttle))
+        {
+            _map.DeleteMap(staging);
+            return false;
+        }
+
+        _evacuationStagingMap = staging;
+        _evacuationShuttle = shuttle;
+        AddComp<UneonShiftEvacuationComponent>(shuttle);
+        _map.SetPaused(staging, true);
+        return true;
     }
 
     public LocId CallEvacuation()
@@ -132,34 +193,17 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
         if (EvacuationActive)
             return "uneon-station-shift-evacuation-active";
 
-        if (_centcomm == null || Deleted(_centcomm))
-        {
-            _map.CreateMap(out var centcommMap);
-            if (!_loader.TryLoadGrid(centcommMap, CentcommPath, out var centcomm))
-            {
-                _map.DeleteMap(centcommMap);
-                return "uneon-station-shift-evacuation-failed";
-            }
-
-            _centcomm = centcomm.Value.Owner;
-        }
-
-        var staging = Transform(_centcomm.Value).MapID;
-        if (!_loader.TryLoadGrid(staging, ShuttlePath, out var grid, offset: new Vector2(512, 0)))
+        if (_evacuationShuttle is not { } shuttle || !TryComp<ShuttleComponent>(shuttle, out var shuttleComponent) ||
+            HasComp<FTLComponent>(shuttle) || _centcomm is not { } centcomm || Deleted(centcomm))
             return "uneon-station-shift-evacuation-failed";
 
-        var shuttle = grid.Value.Owner;
-        if (!TryComp<ShuttleComponent>(shuttle, out var shuttleComponent))
-        {
-            QueueDel(shuttle);
-            return "uneon-station-shift-evacuation-failed";
-        }
+        if (_evacuationStagingMap is { } staging && _map.MapExists(staging))
+            _map.SetPaused(staging, false);
 
-        _evacuationShuttle = shuttle;
         _departure = null;
         _returningToCentcomm = false;
-        AddComp<UneonShiftEvacuationComponent>(shuttle);
         _shuttles.FTLToDock(shuttle, shuttleComponent, stationGrid, priorityTag: "DockArrivals");
+        _evacuationCalled = true;
         _chat.DispatchStationAnnouncement(stationGrid, Loc.GetString(EvacuationCalled));
         return EvacuationCalled;
     }
@@ -171,27 +215,27 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
 
         if (Transform(ent.Owner).MapID == _shiftMap)
         {
+            _returningToCentcomm = false;
             _departure = _timing.CurTime + BoardingTime;
             Log.Info("Silly Island evacuation shuttle arrived at the station.");
             if (_shiftStation is { } station && _stations.GetLargestGrid(station) is { } grid)
                 _chat.DispatchStationAnnouncement(grid, Loc.GetString("uneon-station-shift-evacuation-board"));
         }
-        else if (_centcomm is { } centcomm && !Deleted(centcomm) &&
+        else if (_returningToCentcomm && _centcomm is { } centcomm && !Deleted(centcomm) &&
                  Transform(centcomm).MapUid == args.MapUid)
         {
-            if (_returningToCentcomm)
-                _evacuationArrived = true;
-            else
-            {
-                _evacuationShuttle = null;
-                QueueDel(ent.Owner);
-            }
+            _evacuationArrived = true;
         }
+        else
+            _evacuationCalled = false;
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        if (_ticker.RunLevel != GameRunLevel.InRound)
+            return;
 
         if (_evacuationArrived)
         {
@@ -210,6 +254,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
 
         _departure = null;
         _returningToCentcomm = true;
+        _map.SetPaused(Transform(centcomm).MapID, false);
         _shuttles.FTLToDock(shuttle, shuttleComponent, centcomm);
     }
 }
