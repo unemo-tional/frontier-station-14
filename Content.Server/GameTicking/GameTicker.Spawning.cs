@@ -29,6 +29,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Server._Corvax.Respawn; // Frontier
 using Content.Shared._NF.Roles.Components; // Frontier
+using Content.Shared._UNEON.StationShift;
 
 namespace Content.Server.GameTicking
 {
@@ -256,6 +257,15 @@ namespace Content.Server.GameTicking
                 return;
             }
 
+            var jobPrototype = _prototypeManager.Index<JobPrototype>(jobId);
+            var reserveSillySlot = HasComp<UneonStationShiftAccessComponent>(station);
+            if (reserveSillySlot && !_stationJobs.TryAssignJob(station, jobPrototype, player.UserId))
+            {
+                _chatManager.DispatchServerMessage(player,
+                    Loc.GetString("game-ticker-player-no-jobs-available-when-joining"));
+                return;
+            }
+
             PlayerJoinGame(player, silent);
 
             var data = player.ContentData();
@@ -264,8 +274,6 @@ namespace Content.Server.GameTicking
 
             var newMind = _mind.CreateMind(data!.UserId, character.Name);
             _mind.SetUserId(newMind, data.UserId);
-
-            var jobPrototype = _prototypeManager.Index<JobPrototype>(jobId);
 
             _playTimeTrackings.PlayerRolesChanged(player);
 
@@ -333,7 +341,8 @@ namespace Content.Server.GameTicking
                 AddComp<OwOAccentComponent>(mob);
             }
 
-            _stationJobs.TryAssignJob(station, jobPrototype, player.UserId);
+            if (!reserveSillySlot)
+                _stationJobs.TryAssignJob(station, jobPrototype, player.UserId);
 
             if (lateJoin)
             {

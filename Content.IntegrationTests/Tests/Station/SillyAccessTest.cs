@@ -1,14 +1,18 @@
 using System.Linq;
+using Content.Server._NF.CryoSleep;
 using Content.Server._UNEON.StationShift;
 using Content.Server.Maps;
 using Content.Server.Station.Systems;
 using Content.Shared.Access.Systems;
 using Content.Shared._NF.Bank.Components;
+using Content.Shared._NF.Roles.Components;
 using Content.Shared.Inventory;
+using Content.Shared.Mind.Components;
 using Content.Shared.PDA;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Station;
@@ -16,6 +20,45 @@ namespace Content.IntegrationTests.Tests.Station;
 [TestFixture]
 public sealed class SillyAccessTest
 {
+    [Test]
+    public async Task CaptainSlotOnlyReopensAfterCryoOnSilly()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var stations = server.System<StationSystem>();
+        var jobs = server.System<StationJobsSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var config = prototypes.Index<GameMapPrototype>("UneonStationShiftSilly").Stations["Silly"];
+            var station = stations.InitializeNewStation(config, [map.Grid.Owner], "Silly slots test");
+            var captain = new NetUserId(Guid.NewGuid());
+            var replacement = new NetUserId(Guid.NewGuid());
+            Assert.That(jobs.TryAssignJob(station, "Captain", captain), Is.True);
+            Assert.That(jobs.TryAssignJob(station, "Captain", replacement), Is.False);
+
+            var body = entities.SpawnEntity(null, map.GridCoords);
+            var tracking = entities.AddComponent<JobTrackingComponent>(body);
+            tracking.Job = "Captain";
+            tracking.SpawnStation = station;
+            tracking.Active = true;
+
+            entities.EventBus.RaiseLocalEvent(body, new MindRemovedMessage(default, default));
+            entities.EventBus.RaiseLocalEvent(body, new CryosleepBeforeMindRemovedEvent(map.MapUid, captain));
+            Assert.That(jobs.TryAssignJob(station, "Captain", replacement), Is.False);
+
+            var pod = entities.SpawnEntity(null, map.GridCoords);
+            entities.EventBus.RaiseLocalEvent(body, new CryosleepBeforeMindRemovedEvent(pod, captain));
+            entities.EventBus.RaiseLocalEvent(body, new CryosleepBeforeMindRemovedEvent(pod, captain));
+            Assert.That(jobs.TryAssignJob(station, "Captain", replacement), Is.True);
+            Assert.That(jobs.TryAssignJob(station, "Captain", captain), Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [TestCase("Captain")]
     [TestCase("ChiefEngineer")]
     [TestCase("MedicalDoctor")]

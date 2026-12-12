@@ -1,4 +1,5 @@
 using System.Globalization;
+using Content.Server._NF.Roles.Systems;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
@@ -10,6 +11,8 @@ using Content.Server.Station.Systems;
 using Content.Server.StationRecords;
 using Content.Server.StationRecords.Systems;
 using Content.Shared.Access.Systems;
+using Content.Shared._NF.Roles.Components;
+using Content.Shared._UNEON.StationShift;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.Chat;
 using Content.Shared.Climbing.Systems;
@@ -46,6 +49,7 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private JobTrackingSystem _jobTracking = default!;
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
@@ -175,11 +179,17 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
         if (!TryComp<CryostorageComponent>(cryostorageEnt, out var cryostorageComponent))
             return;
 
+        if (cryostorageEnt is { } pod && TryComp<JobTrackingComponent>(ent, out var trackedJob))
+            _jobTracking.TryOpenSillyJobFromCryo((ent.Owner, trackedJob), pod);
+
         // if we have a session, we use that to add back in all the job slots the player had.
         if (userId != null)
         {
             foreach (var uniqueStation in _station.GetStationsSet())
             {
+                if (HasComp<UneonStationShiftAccessComponent>(uniqueStation))
+                    continue;
+
                 if (!TryComp<StationJobsComponent>(uniqueStation, out var stationJobs))
                     continue;
 
