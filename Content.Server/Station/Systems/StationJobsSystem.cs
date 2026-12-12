@@ -8,6 +8,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Content.Server._UNEON.StationShift;
 using JetBrains.Annotations;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
@@ -121,6 +122,8 @@ public sealed partial class StationJobsSystem : EntitySystem
 
         stationJobs.PlayerJobs.TryAdd(netUserId, new());
         stationJobs.PlayerJobs[netUserId].Add(jobPrototypeId);
+        if (HasComp<UneonStationShiftAccessComponent>(station))
+            _nextJobsBroadcast = TimeSpan.Zero;
         return true;
     }
 
@@ -193,6 +196,8 @@ public sealed partial class StationJobsSystem : EntitySystem
 
                 jobList[jobPrototypeId] = Math.Max(avail + amount, 0);
                 stationJobs.TotalJobs = jobList.Values.Select(x => x ?? 0).Sum();
+                if (HasComp<UneonStationShiftAccessComponent>(station))
+                    _nextJobsBroadcast = TimeSpan.Zero;
                 UpdateJobsAvailable();
                 return true;
         }
@@ -561,7 +566,8 @@ public sealed partial class StationJobsSystem : EntitySystem
 
     private void OnPlayerJoinedLobby(PlayerJoinedLobbyEvent ev)
     {
-        RaiseNetworkEvent(_cachedAvailableJobs, ev.PlayerSession.Channel);
+        RaiseNetworkEvent(_availableJobsDirty ? GenerateJobsAvailableEvent() : _cachedAvailableJobs,
+            ev.PlayerSession.Channel);
     }
 
     private void OnStationRenamed(EntityUid uid, StationJobsComponent component, StationRenamedEvent args)

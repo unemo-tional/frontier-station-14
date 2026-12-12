@@ -5,6 +5,7 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._NF.Roles.Components;
 using Content.Shared._NF.Roles.Systems;
+using Content.Server._UNEON.StationShift;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
 using Robust.Server.Player;
@@ -22,6 +23,7 @@ public sealed partial class JobTrackingSystem : SharedJobTrackingSystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private StationSystem _stations = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -64,6 +66,9 @@ public sealed partial class JobTrackingSystem : SharedJobTrackingSystem
 
     private void OnJobMindRemoved(Entity<JobTrackingComponent> ent, ref MindRemovedMessage ev)
     {
+        if (HasComp<UneonStationShiftAccessComponent>(ent.Comp.SpawnStation))
+            return;
+
         if (ent.Comp.Job == null || !ent.Comp.Active || !JobShouldBeReopened(ent.Comp.Job.Value))
             return;
 
@@ -72,11 +77,34 @@ public sealed partial class JobTrackingSystem : SharedJobTrackingSystem
 
     private void OnJobBeforeCryoEntered(Entity<JobTrackingComponent> ent, ref CryosleepBeforeMindRemovedEvent ev)
     {
+        if (HasComp<UneonStationShiftAccessComponent>(ent.Comp.SpawnStation))
+        {
+            if (!TryOpenSillyJobFromCryo(ent, ev.Cryopod))
+                return;
+
+            ev.DeleteEntity = true;
+            return;
+        }
+
         if (ent.Comp.Job == null || !ent.Comp.Active || !JobShouldBeReopened(ent.Comp.Job.Value))
             return;
 
         OpenJob(ent);
         ev.DeleteEntity = true;
+    }
+
+    public bool TryOpenSillyJobFromCryo(Entity<JobTrackingComponent> ent, EntityUid cryopod)
+    {
+        var station = ent.Comp.SpawnStation;
+        if (!ent.Comp.Active || ent.Comp.Job is not { } job ||
+            !HasComp<UneonStationShiftAccessComponent>(station) || _stations.GetOwningStation(cryopod) != station)
+            return false;
+
+        if (!_stationJobs.TryAdjustJobSlot(station, job, 1))
+            return false;
+
+        ent.Comp.Active = false;
+        return true;
     }
 
     public void OpenJob(Entity<JobTrackingComponent> ent)
