@@ -15,6 +15,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Station.Systems;
 
@@ -28,6 +29,11 @@ public sealed partial class StationJobsSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private IGameTiming _timing = default!;
+
+    // Monolith-DS batches job list updates to avoid rebuilding and broadcasting on each change.
+    private static readonly TimeSpan JobsBroadcastInterval = TimeSpan.FromSeconds(2);
+    private TimeSpan _nextJobsBroadcast;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -54,12 +60,15 @@ public sealed partial class StationJobsSystem : EntitySystem
 
     public override void Update(float _)
     {
-        if (_availableJobsDirty)
-        {
-            _cachedAvailableJobs = GenerateJobsAvailableEvent();
-            RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(_player.Sessions));
-            _availableJobsDirty = false;
-        }
+        var now = _timing.RealTime;
+        if (!_availableJobsDirty || now < _nextJobsBroadcast)
+            return;
+
+        _nextJobsBroadcast = now + JobsBroadcastInterval;
+        _cachedAvailableJobs = GenerateJobsAvailableEvent();
+        var lobbyPlayers = _player.Sessions.Where(session => !_gameTicker.UserHasJoinedGame(session));
+        RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(lobbyPlayers));
+        _availableJobsDirty = false;
     }
 
     private void OnStationDeletion(EntityUid uid, StationJobsComponent component, ComponentShutdown args)
