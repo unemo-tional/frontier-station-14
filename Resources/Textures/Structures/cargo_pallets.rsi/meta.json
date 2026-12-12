@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Imported states (cargo_pallet_buy_1, cargo_pallet_buy_3, cargo_pallet_buy_4, cargo_pallet_buy_6, cargo_pallet_sell_1, cargo_pallet_sell_3, cargo_pallet_sell_4, cargo_pallet_sell_6): CC-BY-SA-3.0; Created by TheShuEd (github) for Space Station 14); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/cargo_pallets.rsi | Original states: CC-BY-SA-3.0; Created by TheShuEd (github) for Space Station 14)",
+  "copyright": "Imported states (cargo_pallet_buy_1, cargo_pallet_buy_3, cargo_pallet_buy_4, cargo_pallet_buy_6, cargo_pallet_sell_1, cargo_pallet_sell_3, cargo_pallet_sell_4, cargo_pallet_sell_6): CC-BY-SA-3.0; Created by TheShuEd (github) for Space Station 14); https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/cargo_pallets.rsi (corner states remapped for Frontier: 1/4 and 3/6 exchanged) | Original states: CC-BY-SA-3.0; Created by TheShuEd (github) for Space Station 14)",
   "size": {
     "x": 32,
     "y": 32
