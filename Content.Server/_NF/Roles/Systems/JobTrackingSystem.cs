@@ -5,7 +5,7 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._NF.Roles.Components;
 using Content.Shared._NF.Roles.Systems;
-using Content.Shared._UNEON.StationShift;
+using Content.Server._UNEON.StationShift;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
 using Robust.Server.Player;

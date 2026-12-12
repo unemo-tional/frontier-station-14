@@ -29,7 +29,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Server._Corvax.Respawn; // Frontier
 using Content.Shared._NF.Roles.Components; // Frontier
-using Content.Shared._UNEON.StationShift;
+using Content.Server._UNEON.StationShift;
 
 namespace Content.Server.GameTicking
 {
