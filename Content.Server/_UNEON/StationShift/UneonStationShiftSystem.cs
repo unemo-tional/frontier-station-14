@@ -1,3 +1,4 @@
+using Content.Server._Mono.Cleanup;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
@@ -94,6 +95,9 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
 
         var prototype = _prototypes.Index(ShiftMap);
         var grids = _ticker.LoadGameMap(prototype, out var mapId, stationName: prototype.MapName);
+        foreach (var grid in grids)
+            EnsureComp<CleanupImmuneComponent>(grid);
+
         foreach (var grid in grids)
         {
             if (!TryComp<StationMemberComponent>(grid, out var member))
