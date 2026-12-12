@@ -457,6 +457,21 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         cartridge.Spent = spent;
         Appearance.SetData(uid, AmmoVisuals.Spent, spent);
+        OnCartridgeSpentChanged(uid, cartridge);
+    }
+
+    protected virtual void OnCartridgeSpentChanged(EntityUid uid, CartridgeAmmoComponent cartridge) { }
+
+    public bool IsInGunOrMagazine(EntityUid uid)
+    {
+        if (!Containers.TryGetContainingContainer((uid, null, null), out var container))
+            return false;
+
+        var owner = container.Owner;
+        return HasComp<GunComponent>(owner)
+            || HasComp<BallisticAmmoProviderComponent>(owner)
+            || HasComp<RevolverAmmoProviderComponent>(owner)
+            || HasComp<ContainerAmmoProviderComponent>(owner);
     }
 
     /// <summary>

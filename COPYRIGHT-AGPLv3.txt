@@ -34,7 +34,9 @@ Copyright (C) Vault-Overseers 2022-2025
 
 Monolith
 
-Copyright (C) Monolith 2025
+Copyright (C) Monolith 2025-2026
+
+Copyright (C) LuaCorp Contributors 2026
 
 White Dream
 
