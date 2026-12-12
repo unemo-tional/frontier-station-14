@@ -8,6 +8,7 @@ using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.DeviceNetwork.Systems;
 using Content.Shared.Examine;
+using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace Content.Server.DeviceNetwork.Systems
 {
@@ -18,6 +19,10 @@ namespace Content.Server.DeviceNetwork.Systems
     [UsedImplicitly]
     public sealed partial class DeviceNetworkSystem : SharedDeviceNetworkSystem
     {
+        // Adapted from Monolith-DS. Bound packet processing during bursts while preserving queue order.
+        private static readonly TimeSpan PacketProcessingBudget = TimeSpan.FromMilliseconds(8);
+        private const int MinimumPacketsPerTick = 256;
+
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private IPrototypeManager _protoMan = default!;
         [Dependency] private SharedTransformSystem _transformSystem = default!;
@@ -52,9 +57,18 @@ namespace Content.Server.DeviceNetwork.Systems
         public override void Update(float frameTime)
         {
 
+            var started = _activeQueue.Count > MinimumPacketsPerTick ? Stopwatch.GetTimestamp() : 0L;
+            var processed = 0;
             while (_activeQueue.TryDequeue(out var packet))
             {
                 SendPacket(packet);
+                processed++;
+
+                if (processed >= MinimumPacketsPerTick && _activeQueue.Count > 0 &&
+                    Stopwatch.GetElapsedTime(started) >= PacketProcessingBudget)
+                {
+                    return;
+                }
             }
 
             SwapQueues();

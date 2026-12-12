@@ -72,6 +72,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
             return;
 
         _shiftMap = null;
+        _retiredMaps.Clear();
         _shiftStation = null;
         _evacuationShuttle = null;
         _evacuationStagingMap = null;
@@ -134,7 +135,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
         if (_map.TryGetMap(mapId, out var map))
         {
             _world.DeleteMapChunks(map.Value);
-            _map.DeleteMap(mapId);
+            RetireShiftMap(map.Value);
         }
 
         if (_shiftStation is { } station && !Deleted(station))
@@ -239,6 +240,7 @@ public sealed partial class UneonStationShiftSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateRetiredMaps();
 
         if (_ticker.RunLevel != GameRunLevel.InRound)
             return;
