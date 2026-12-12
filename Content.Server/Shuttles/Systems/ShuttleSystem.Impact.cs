@@ -1,4 +1,6 @@
+using Content.Server._Mono.Cleanup;
 using Content.Server.Shuttles.Components;
+using Content.Shared._Mono.CCVar;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Audio;
 using Content.Shared.CCVar;
@@ -26,6 +28,11 @@ namespace Content.Server.Shuttles.Systems;
 // shuttle impact damage ported from Goobstation (AGPLv3) with agreement of all coders involved
 public sealed partial class ShuttleSystem
 {
+    [Dependency] private SpaceCleanupSystem _spaceCleanup = default!;
+
+    private float _sweepAggression;
+    private float _sweepDelay;
+    private float _sweepRadius;
     private bool _enabled;
     private float _minimumImpactInertia;
     private float _minimumImpactVelocity;
@@ -81,6 +88,9 @@ public sealed partial class ShuttleSystem
         Subs.CVar(_cfg, CCVars.ImpactMinThrowVelocity, value => _minThrowVelocity = value, true);
         Subs.CVar(_cfg, CCVars.ImpactMassBias, value => _massBias = value, true);
         Subs.CVar(_cfg, CCVars.ImpactInertiaScaling, value => _inertiaScaling = value, true);
+        Subs.CVar(_cfg, MonoCVars.ImpactSweepAggression, value => _sweepAggression = value, true);
+        Subs.CVar(_cfg, MonoCVars.ImpactSweepDelay, value => _sweepDelay = value, true);
+        Subs.CVar(_cfg, MonoCVars.ImpactSweepRadius, value => _sweepRadius = value, true);
 
         _platingMass = _protoManager.Index(_platingId).Mass;
     }
@@ -177,6 +187,7 @@ public sealed partial class ShuttleSystem
             // if impact isn't tiny, log it as extreme
             if (toUsEnergy + toOtherEnergy > 2f * _tileBreakEnergyMultiplier * _platingMass)
                 impact = LogImpact.Extreme;
+                _spaceCleanup.QueueSweep(ourPoint, TimeSpan.FromSeconds(_sweepDelay), _sweepRadius, _sweepAggression);
             // TODO: would be nice for it to also log who is piloting the grid(s)
             if (CheckShouldLog(args.OurEntity) && CheckShouldLog(args.OtherEntity))
                 _logger.Add(LogType.ShuttleImpact, impact, $"Shuttle impact of {ToPrettyString(args.OurEntity)} with {ToPrettyString(args.OtherEntity)} at {worldPoint}");

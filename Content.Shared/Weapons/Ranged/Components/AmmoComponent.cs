@@ -40,6 +40,10 @@ public sealed partial class CartridgeAmmoComponent : AmmoComponent
     [DataField]
     public bool DeleteOnSpawn;
 
+    /// <summary>Lifetime in seconds of a spent casing outside an ammo container. Zero disables cleanup.</summary>
+    [DataField]
+    public float AutoTimedDespawn = 30f;
+
     /// <summary>
     /// Sound the case makes when it leaves the weapon.
     /// </summary>
