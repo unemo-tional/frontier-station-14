@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "By AftrLite (GitHub). Based on the anywall format by 20nypercent and rye-rice (GitHub).; Source snapshot: https://github.com/space-syndicate/space-station-14/tree/1d37f543520140d65d054062d53cafd7c43feec3/Resources/Textures/Structures/Walls/stone.rsi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "full"
+    },
+    {
+      "name": "stone0",
+      "directions": 4
+    },
+    {
+      "name": "stone1",
+      "directions": 4
+    },
+    {
+      "name": "stone2",
+      "directions": 4
+    },
+    {
+      "name": "stone3",
+      "directions": 4
+    },
+    {
+      "name": "stone4",
+      "directions": 4
+    },
+    {
+      "name": "stone5",
+      "directions": 4
+    },
+    {
+      "name": "stone6",
+      "directions": 4
+    },
+    {
+      "name": "stone7",
+      "directions": 4
+    },
+    {
+      "directions": 4,
+      "name": "frontier0"
+    },
+    {
+      "directions": 4,
+      "name": "frontier1"
+    },
+    {
+      "directions": 4,
+      "name": "frontier2"
+    },
+    {
+      "directions": 4,
+      "name": "frontier3"
+    },
+    {
+      "directions": 4,
+      "name": "frontier4"
+    },
+    {
+      "directions": 4,
+      "name": "frontier5"
+    },
+    {
+      "directions": 4,
+      "name": "frontier6"
+    },
+    {
+      "directions": 4,
+      "name": "frontier7"
+    }
+  ]
+}
