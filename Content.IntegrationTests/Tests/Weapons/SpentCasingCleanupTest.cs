@@ -2,7 +2,6 @@ using Content.Server._LuaM.Weapons;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 
 namespace Content.IntegrationTests.Tests.Weapons;
@@ -10,8 +9,6 @@ namespace Content.IntegrationTests.Tests.Weapons;
 [TestFixture]
 public sealed class SpentCasingCleanupTest
 {
-    private static readonly EntProtoId SpentCasing = "CartridgePistolSpent";
-
     [Test]
     public async Task LifetimeStopsInAmmoContainerAndResumesWhenRemoved()
     {
@@ -24,8 +21,9 @@ public sealed class SpentCasingCleanupTest
 
         await server.WaitAssertion(() =>
         {
-            var casing = entities.SpawnEntity(SpentCasing, map.GridCoords);
-            var cartridge = entities.GetComponent<CartridgeAmmoComponent>(casing);
+            var casing = entities.SpawnEntity(null, map.GridCoords);
+            var cartridge = entities.AddComponent<CartridgeAmmoComponent>(casing);
+            cartridge.Spent = true;
             var holder = entities.SpawnEntity(null, map.GridCoords);
             entities.AddComponent<GunComponent>(holder);
             var chamber = containers.EnsureContainer<Container>(holder, "test-chamber");
