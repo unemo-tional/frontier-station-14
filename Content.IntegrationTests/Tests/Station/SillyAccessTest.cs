@@ -42,9 +42,12 @@ public sealed class SillyAccessTest
 
             var body = entities.SpawnEntity(null, map.GridCoords);
             var tracking = entities.AddComponent<JobTrackingComponent>(body);
+            // Set up the same tracked body as GameTicker does after a successful spawn.
+#pragma warning disable RA0002
             tracking.Job = "Captain";
             tracking.SpawnStation = station;
             tracking.Active = true;
+#pragma warning restore RA0002
 
             entities.EventBus.RaiseLocalEvent(body, new MindRemovedMessage(default, default));
             entities.EventBus.RaiseLocalEvent(body, new CryosleepBeforeMindRemovedEvent(map.MapUid, captain));
