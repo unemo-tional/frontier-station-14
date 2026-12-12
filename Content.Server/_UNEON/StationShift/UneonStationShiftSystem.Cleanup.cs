@@ -1,3 +1,4 @@
+using Content.Shared.DeviceNetwork.Components;
 using Robust.Shared.Map.Components;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
@@ -13,19 +14,32 @@ public sealed partial class UneonStationShiftSystem
     {
         _map.SetPaused(map, true);
         var entities = new Stack<EntityUid>();
+        var deviceLists = new List<EntityUid>();
         var children = Transform(map).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            entities.Push(child);
+            AddEntity(child);
             if (!HasComp<MapGridComponent>(child))
                 continue;
 
             var gridChildren = Transform(child).ChildEnumerator;
             while (gridChildren.MoveNext(out var gridChild))
-                entities.Push(gridChild);
+                AddEntity(gridChild);
         }
 
+        // Retire lists before their devices so clients cannot receive stale entity references.
+        foreach (var list in deviceLists)
+            entities.Push(list);
+
         _retiredMaps.Enqueue((map, entities));
+
+        void AddEntity(EntityUid entity)
+        {
+            if (HasComp<DeviceListComponent>(entity) && !HasComp<MapGridComponent>(entity))
+                deviceLists.Add(entity);
+            else
+                entities.Push(entity);
+        }
     }
 
     private void UpdateRetiredMaps()
