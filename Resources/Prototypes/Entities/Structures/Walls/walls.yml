@@ -681,16 +681,16 @@
   suffix: rusted
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid_rust.rsi
+    sprite: _UNEON/Structures/Walls/solid-reinforced-rust.rsi
   - type: Icon
-    sprite: Structures/Walls/solid_rust.rsi
-    state: rgeneric
+    sprite: _UNEON/Structures/Walls/solid-reinforced-rust.rsi
+    state: full
   - type: Construction
     graph: Girder
     node: reinforcedWallRust
   - type: IconSmooth
     key: walls
-    base: reinf_over
+    base: frontier
   - type: RCDDeconstructable #Frontier
     cost: 6 #Frontier
     delay: 8 #Frontier
@@ -1113,16 +1113,16 @@
   suffix: rusted
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid_rust.rsi
+    sprite: _UNEON/Structures/Walls/solid-rust.rsi
   - type: Icon
-    sprite: Structures/Walls/solid_rust.rsi
+    sprite: _UNEON/Structures/Walls/solid-rust.rsi
     state: full
   - type: Construction
     graph: Girder
     node: wallrust
   - type: IconSmooth
     key: walls
-    base: solid
+    base: frontier
   - type: Destructible
     thresholds:
     - trigger:
@@ -1177,12 +1177,12 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: Sprite
-    sprite: Structures/Walls/xeno.rsi
+    sprite: _UNEON/Structures/Walls/exo.rsi
   - type: Icon
-    sprite: Structures/Walls/xeno.rsi
+    sprite: _UNEON/Structures/Walls/exo.rsi
   - type: IconSmooth
     key: chitin
-    base: solid
+    base: frontier
   - type: Construction
     graph: Girder
     node: wallChitin
@@ -1197,10 +1197,10 @@
   name: reinforced chitin
   components:
   - type: Sprite
-    sprite: Structures/Walls/xeno.rsi
+    sprite: _UNEON/Structures/Walls/exo-reinforced.rsi
   - type: Icon
-    sprite: Structures/Walls/xeno.rsi
-    state: rgeneric
+    sprite: _UNEON/Structures/Walls/exo-reinforced.rsi
+    state: full
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
@@ -1244,7 +1244,7 @@
     resistance: 5
   - type: IconSmooth
     key: chitin
-    base: reinf_over
+    base: frontier
   - type: Construction
     graph: Girder
     node: reinforcedWallChitin
@@ -1255,12 +1255,12 @@
   name: xenoborg wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/xenoborg.rsi
+    sprite: _UNEON/Structures/Walls/exo-borg.rsi
   - type: Icon
-    sprite: Structures/Walls/xenoborg.rsi
+    sprite: _UNEON/Structures/Walls/exo-borg.rsi
   - type: IconSmooth
     key: walls
-    base: xenoborg
+    base: frontier
 
 - type: entity
   parent: WallPlastitaniumDiagonal
