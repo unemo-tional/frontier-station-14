@@ -131,7 +131,7 @@ public sealed class ItemGridPiece : Control, IEntityControl
                     continue;
 
                 var offset = size * 2 * new Vector2(x - boundingGrid.Left, y - boundingGrid.Bottom);
-                var topLeft = PixelPosition + offset.Floored();
+                var topLeft = offset.Floored();
 
                 if (GetTexture(adjustedShape, new Vector2i(x, y), Direction.NorthEast) is {} neTexture)
                 {
@@ -171,28 +171,20 @@ public sealed class ItemGridPiece : Control, IEntityControl
 
         if (itemComponent.StoredSprite is { } storageSprite)
         {
-            var scale = 2 * UIScale;
             var sprite = _entityManager.System<SpriteSystem>().Frame0(storageSprite);
+            var halfSize = (Vector2) sprite.Size * UIScale;
+            var transform = handle.GetTransform();
 
-            var sizeDifference = ((boundingGrid.Size + Vector2i.One) * _centerTexture.Size * 2 - sprite.Size) * UIScale;
-
-            var spriteBox = new Box2Rotated(new Box2(0f, sprite.Height * scale, sprite.Width * scale, 0f), -iconRotation, Vector2.Zero);
-            var root = spriteBox.CalcBoundingBox().BottomLeft;
-            var pos = PixelPosition * 2
-                      + (Parent?.GlobalPixelPosition ?? Vector2.Zero)
-                      + sizeDifference
-                      + iconOffset;
-
-            handle.SetTransform(pos, iconRotation);
-            var box = new UIBox2(root, root + sprite.Size * scale);
-            handle.DrawTextureRect(sprite, box);
-            handle.SetTransform(GlobalPixelPosition, Angle.Zero);
+            // The UI renderer has already positioned this control in the storage grid.
+            handle.SetTransform(Matrix3Helpers.CreateTransform(iconPosition, iconRotation) * transform);
+            handle.DrawTextureRect(sprite, new UIBox2(-halfSize, halfSize));
+            handle.SetTransform(transform);
         }
         else
         {
             _entityManager.System<SpriteSystem>().ForceUpdate(Entity);
             handle.DrawEntity(Entity,
-                PixelPosition + iconPosition,
+                iconPosition,
                 Vector2.One * 2 * UIScale,
                 Angle.Zero,
                 eyeRotation: iconRotation,
