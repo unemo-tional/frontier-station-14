@@ -426,35 +426,21 @@ namespace Content.Client.Wires.UI
                     var colorValue = _color.ColorValue();
                     var tex = _resourceCache.GetTexture(_isCut ? TextureCut[_type] : TextureNormal[_type]);
 
-                    var l = 0f;
-                    var r = tex.Width + l;
-                    var t = 0f;
-                    var b = tex.Height + t;
-
-                    if (_flip)
-                    {
-                        (t, b) = (b, t);
-                    }
-
-                    if (_mirror)
-                    {
-                        (l, r) = (r, l);
-                    }
-
-                    l *= UIScale;
-                    r *= UIScale;
-                    t *= UIScale;
-                    b *= UIScale;
-
-                    var rect = new UIBox2(l, t, r, b);
+                    var rect = UIBox2.FromDimensions(Vector2.Zero, tex.Size * UIScale);
+                    // Flip the texture coordinates so the quad keeps the same winding.
+                    var source = new UIBox2(
+                        _mirror ? tex.Width : 0,
+                        _flip ? tex.Height : 0,
+                        _mirror ? 0 : tex.Width,
+                        _flip ? 0 : tex.Height);
                     if (_isCut)
                     {
                         var copper = Color.Orange;
                         var copperTex = _resourceCache.GetTexture(TextureCopper[_type]);
-                        handle.DrawTextureRect(copperTex, rect, copper);
+                        handle.DrawTextureRectRegion(copperTex, rect, source, copper);
                     }
 
-                    handle.DrawTextureRect(tex, rect, colorValue);
+                    handle.DrawTextureRectRegion(tex, rect, source, colorValue);
                 }
             }
         }
