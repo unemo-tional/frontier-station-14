@@ -179,9 +179,59 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         return new(color.RByte, color.GByte, color.BByte);
     }
 
+    public const int MaxHairStyles = 3;
+
+    public List<Marking> GetHairMarkings(
+        string species,
+        Sex sex,
+        MarkingManager manager,
+        bool matchSpeciesColor = false,
+        bool includeLegacy = true)
+    {
+        var hair = new List<Marking>();
+        var styles = new HashSet<string>();
+        foreach (var marking in Markings)
+        {
+            if (!manager.IsValidMarking(marking, MarkingCategories.Hair, species, sex) ||
+                !manager.CanBeApplied(species, sex, marking) ||
+                !styles.Add(marking.MarkingId))
+            {
+                continue;
+            }
+
+            hair.Add(new Marking(marking.MarkingId, marking.MarkingColors.Select(ClampColor).ToList()));
+            if (hair.Count == MaxHairStyles)
+                break;
+        }
+
+        // Older profiles store a single style and color in separate fields.
+        if (includeLegacy && hair.Count == 0 &&
+            manager.MarkingsByCategory(MarkingCategories.Hair).TryGetValue(HairStyleId, out var legacyStyle) &&
+            manager.CanBeApplied(species, sex, legacyStyle))
+        {
+            var marking = legacyStyle.AsMarking();
+            marking.SetColor(ClampColor(HairColor));
+            hair.Add(marking);
+        }
+
+        if (matchSpeciesColor)
+        {
+            Color? matchingColor = manager.MustMatchSkin(species, HumanoidVisualLayers.Hair, out var alpha)
+                ? SkinColor.WithAlpha(alpha)
+                : manager.MustMatchColor(species, HumanoidVisualLayers.Hair, out var forcedAlpha)?.WithAlpha(forcedAlpha);
+            if (matchingColor is { } color)
+            {
+                foreach (var marking in hair)
+                    marking.SetColor(color);
+            }
+        }
+
+        return hair;
+    }
+
     public static HumanoidCharacterAppearance EnsureValid(HumanoidCharacterAppearance appearance, string species, Sex sex)
     {
-        var hairStyleId = appearance.HairStyleId;
+        var hairStyleId = HairStyles.DefaultHairStyle.Id;
         var facialHairStyleId = appearance.FacialHairStyleId;
 
         var hairColor = ClampColor(appearance.HairColor);
@@ -190,11 +240,6 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
 
         var proto = IoCManager.Resolve<IPrototypeManager>();
         var markingManager = IoCManager.Resolve<MarkingManager>();
-
-        if (!markingManager.MarkingsByCategory(MarkingCategories.Hair).ContainsKey(hairStyleId))
-        {
-            hairStyleId = HairStyles.DefaultHairStyle;
-        }
 
         if (!markingManager.MarkingsByCategory(MarkingCategories.FacialHair).ContainsKey(facialHairStyleId))
         {
@@ -205,7 +250,9 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         var skinColor = appearance.SkinColor;
         if (proto.TryIndex(species, out SpeciesPrototype? speciesProto))
         {
-            markingSet = new MarkingSet(appearance.Markings, speciesProto.MarkingPoints, markingManager, proto);
+            var hairPrototypes = markingManager.MarkingsByCategory(MarkingCategories.Hair);
+            var markings = appearance.Markings.Where(marking => !hairPrototypes.ContainsKey(marking.MarkingId)).ToList();
+            markingSet = new MarkingSet(markings, speciesProto.MarkingPoints, markingManager, proto);
             markingSet.EnsureValid(markingManager);
 
             if (!Humanoid.SkinColor.VerifySkinColor(speciesProto.SkinColoration, skinColor))
@@ -215,6 +262,13 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
 
             markingSet.EnsureSpecies(species, skinColor, markingManager);
             markingSet.EnsureSexes(sex, markingManager);
+
+            var hair = appearance.GetHairMarkings(species, sex, markingManager, includeLegacy: false);
+            foreach (var marking in hair)
+                markingSet.AddBack(MarkingCategories.Hair, marking);
+
+            if (hair.Count == 0 && hairPrototypes.ContainsKey(appearance.HairStyleId))
+                hairStyleId = appearance.HairStyleId;
         }
 
         return new HumanoidCharacterAppearance(

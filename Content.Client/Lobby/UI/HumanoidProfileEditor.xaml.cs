@@ -51,6 +51,7 @@ namespace Content.Client.Lobby.UI
         private readonly IPrototypeManager _prototypeManager;
         private readonly IResourceManager _resManager;
         private readonly MarkingManager _markingManager;
+        private List<Marking> _hairMarkings = new();
         private readonly JobRequirementsManager _requirements;
         private readonly LobbyUIController _controller;
         private readonly SpriteSystem _sprite;
@@ -275,24 +276,8 @@ namespace Content.Client.Lobby.UI
 
             #region Hair
 
-            HairStylePicker.OnMarkingSelect += newStyle =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairStyleName(newStyle.id));
-                ReloadPreview();
-            };
-
-            HairStylePicker.OnColorChanged += newColor =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairColor(newColor.marking.MarkingColors[0]));
-                UpdateCMarkingsHair();
-                ReloadPreview();
-            };
+            HairStylePicker.OnMarkingSelect += _ => SaveHairMarkings();
+            HairStylePicker.OnColorChanged += _ => SaveHairMarkings();
 
             FacialHairPicker.OnMarkingSelect += newStyle =>
             {
@@ -313,16 +298,11 @@ namespace Content.Client.Lobby.UI
                 ReloadPreview();
             };
 
-            HairStylePicker.OnSlotRemove += _ =>
+            HairStylePicker.OnSlotRemove += slot =>
             {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairStyleName(HairStyles.DefaultHairStyle)
-                );
+                _hairMarkings.RemoveAt(slot);
+                SaveHairMarkings();
                 UpdateHairPickers();
-                UpdateCMarkingsHair();
-                ReloadPreview();
             };
 
             FacialHairPicker.OnSlotRemove += _ =>
@@ -337,24 +317,21 @@ namespace Content.Client.Lobby.UI
                 ReloadPreview();
             };
 
-            HairStylePicker.OnSlotAdd += delegate()
+            HairStylePicker.OnSlotAdd += () =>
             {
-                if (Profile is null)
+                if (Profile is null || _hairMarkings.Count >= HumanoidCharacterAppearance.MaxHairStyles)
                     return;
 
-                var hair = _markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.Hair, Profile.Species).Keys
-                    .FirstOrDefault();
-
-                if (string.IsNullOrEmpty(hair))
+                var style = _markingManager.MarkingsByCategoryAndSpeciesAndSex(MarkingCategories.Hair, Profile.Species, Profile.Sex)
+                    .Values.FirstOrDefault(style => _hairMarkings.All(hair => hair.MarkingId != style.ID));
+                if (style is null)
                     return;
 
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairStyleName(hair)
-                );
-
-                UpdateHairPickers();
-                UpdateCMarkingsHair();
-                ReloadPreview();
+                var marking = style.AsMarking();
+                marking.SetColor(Profile.Appearance.HairColor);
+                _hairMarkings.Add(marking);
+                SaveHairMarkings();
+                UpdateHairPickers(_hairMarkings.Count - 1);
             };
 
             FacialHairPicker.OnSlotAdd += delegate()
@@ -802,7 +779,6 @@ namespace Content.Client.Lobby.UI
             UpdateSaveButton();
             UpdateMarkings();
             UpdateHairPickers();
-            UpdateCMarkingsHair();
             UpdateCMarkingsFacialHair();
 
             RefreshAntags();
@@ -1115,7 +1091,9 @@ namespace Content.Client.Lobby.UI
             if (Profile is null)
                 return;
 
-            Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithMarkings(markings.GetForwardEnumerator().ToList()));
+            var hair = Profile.Appearance.Markings.Where(IsHairMarking);
+            Profile = Profile.WithCharacterAppearance(
+                Profile.Appearance.WithMarkings(markings.GetForwardEnumerator().Concat(hair).ToList()));
             ReloadProfilePreview();
         }
 
@@ -1199,6 +1177,7 @@ namespace Content.Client.Lobby.UI
                 // End Frontier
             }
 
+            UpdateCMarkingsHair();
             ReloadProfilePreview();
         }
 
@@ -1256,6 +1235,7 @@ namespace Content.Client.Lobby.UI
             UpdateGenderControls();
             UpdateUneonVoice();
             Markings.SetSex(newSex);
+            UpdateHairPickers();
             ReloadPreview();
         }
 
@@ -1511,7 +1491,7 @@ namespace Content.Client.Lobby.UI
                 return;
             }
 
-            Markings.SetData(Profile.Appearance.Markings, Profile.Species,
+            Markings.SetData(Profile.Appearance.Markings.Where(marking => !IsHairMarking(marking)).ToList(), Profile.Species,
                 Profile.Sex, Profile.Appearance.SkinColor, Profile.Appearance.EyeColor
             );
         }
@@ -1536,69 +1516,57 @@ namespace Content.Client.Lobby.UI
             SpawnPriorityButton.SelectId((int) Profile.SpawnPriority);
         }
 
-        private void UpdateHairPickers()
+        private void UpdateHairPickers(int? hairSlot = null)
         {
             if (Profile == null)
             {
                 return;
             }
-            var hairMarking = Profile.Appearance.HairStyleId == HairStyles.DefaultHairStyle
-                ? new List<Marking>()
-                : new() { new(Profile.Appearance.HairStyleId, new List<Color>() { Profile.Appearance.HairColor }) };
+            _hairMarkings = Profile.Appearance.GetHairMarkings(Profile.Species, Profile.Sex, _markingManager);
 
             var facialHairMarking = Profile.Appearance.FacialHairStyleId == HairStyles.DefaultFacialHairStyle
                 ? new List<Marking>()
                 : new() { new(Profile.Appearance.FacialHairStyleId, new List<Color>() { Profile.Appearance.FacialHairColor }) };
 
             HairStylePicker.UpdateData(
-                hairMarking,
+                _hairMarkings,
                 Profile.Species,
-                1);
+                HumanoidCharacterAppearance.MaxHairStyles,
+                Profile.Sex,
+                hairSlot);
+            UpdateCMarkingsHair();
             FacialHairPicker.UpdateData(
                 facialHairMarking,
                 Profile.Species,
                 1);
         }
 
+        private bool IsHairMarking(Marking marking)
+        {
+            return _markingManager.MarkingsByCategory(MarkingCategories.Hair).ContainsKey(marking.MarkingId);
+        }
+
+        private void SaveHairMarkings()
+        {
+            if (Profile is null)
+                return;
+
+            var markings = Profile.Appearance.Markings.Where(marking => !IsHairMarking(marking))
+                .Concat(_hairMarkings.Select(hair => new Marking(hair)))
+                .ToList();
+            Profile = Profile.WithCharacterAppearance(
+                Profile.Appearance.WithHairStyleName(HairStyles.DefaultHairStyle).WithMarkings(markings));
+            UpdateCMarkingsHair();
+            ReloadPreview();
+        }
+
         private void UpdateCMarkingsHair()
         {
-            if (Profile == null)
-            {
+            if (Profile is null)
                 return;
-            }
 
-            // hair color
-            Color? hairColor = null;
-            if ( Profile.Appearance.HairStyleId != HairStyles.DefaultHairStyle &&
-                _markingManager.Markings.TryGetValue(Profile.Appearance.HairStyleId, out var hairProto)
-            )
-            {
-                if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, hairProto, _prototypeManager))
-                {
-                    if (_markingManager.MustMatchSkin(Profile.Species, HumanoidVisualLayers.Hair, out var _, _prototypeManager))
-                    {
-                        hairColor = Profile.Appearance.SkinColor;
-                    }
-                    // Frontier: Forced hair color
-                    else if (_markingManager.MustMatchColor(Profile.Species, HumanoidVisualLayers.Hair, out var _, _prototypeManager) is Color matchedColor)
-                    {
-                        hairColor = matchedColor;
-                    }
-                    // End Frontier
-                    else
-                    {
-                        hairColor = Profile.Appearance.HairColor;
-                    }
-                }
-            }
-            if (hairColor != null)
-            {
-                Markings.HairMarking = new (Profile.Appearance.HairStyleId, new List<Color>() { hairColor.Value });
-            }
-            else
-            {
-                Markings.HairMarking = null;
-            }
+            Markings.HairMarkings = Profile.Appearance.GetHairMarkings(
+                Profile.Species, Profile.Sex, _markingManager, matchSpeciesColor: true);
         }
 
         private void UpdateCMarkingsFacialHair()

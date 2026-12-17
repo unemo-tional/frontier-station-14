@@ -285,23 +285,19 @@ public sealed partial class MarkingSet
                 continue;
             }
 
-            var index = 0;
-            while (points.Points > 0 || index < points.DefaultMarkings.Count)
+            foreach (var id in points.DefaultMarkings)
             {
-                if (markingManager.Markings.TryGetValue(points.DefaultMarkings[index], out var prototype))
-                {
-                    var colors = MarkingColoring.GetMarkingLayerColors(
-                            prototype,
-                            skinColor,
-                            eyeColor,
-                            this
-                        );
-                    var marking = new Marking(points.DefaultMarkings[index], colors);
+                if (points.Points <= 0)
+                    break;
 
-                    AddBack(category, marking);
+                if (TryGetMarking(category, id, out _) ||
+                    !markingManager.Markings.TryGetValue(id, out var prototype))
+                {
+                    continue;
                 }
 
-                index++;
+                var colors = MarkingColoring.GetMarkingLayerColors(prototype, skinColor, eyeColor, this);
+                AddBack(category, new Marking(id, colors));
             }
         }
     }

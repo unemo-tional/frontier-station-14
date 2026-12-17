@@ -405,7 +405,8 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         var markingFColored = new Dictionary<Marking, MarkingPrototype>();
         foreach (var marking in profile.Appearance.Markings)
         {
-            if (_markingManager.TryGetMarking(marking, out var prototype))
+            if (_markingManager.TryGetMarking(marking, out var prototype) &&
+                prototype.MarkingCategory != MarkingCategories.Hair)
             {
                 if (!prototype.ForcedColoring)
                 {
@@ -418,30 +419,16 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
             }
         }
 
-        // Hair/facial hair - this may eventually be deprecated.
-        // We need to ensure hair before applying it or coloring can try depend on markings that can be invalid
-        var hairColor = _markingManager.MustMatchSkin(profile.Species, HumanoidVisualLayers.Hair, out var hairAlpha, _proto)
-            ? profile.Appearance.SkinColor.WithAlpha(hairAlpha) : profile.Appearance.HairColor;
+        foreach (var hair in profile.Appearance.GetHairMarkings(profile.Species, profile.Sex, _markingManager))
+            humanoid.MarkingSet.AddBack(MarkingCategories.Hair, hair);
+
         var facialHairColor = _markingManager.MustMatchSkin(profile.Species, HumanoidVisualLayers.FacialHair, out var facialHairAlpha, _proto)
             ? profile.Appearance.SkinColor.WithAlpha(facialHairAlpha) : profile.Appearance.FacialHairColor;
 
-        // Frontier: Match hair and facial hair colors to the forced color if it exists
-        if (_markingManager.MustMatchColor(profile.Species, HumanoidVisualLayers.Hair, out var forcedHairAlpha, _proto) is Color forcedHairColor)
-        {
-            profile.Appearance.SkinColor.WithAlpha(forcedHairAlpha);
-            hairColor = forcedHairColor;
-        }
         if (_markingManager.MustMatchColor(profile.Species, HumanoidVisualLayers.FacialHair, out var forcedFacialHairAlpha, _proto) is Color forcedFacialHairColor)
         {
             profile.Appearance.SkinColor.WithAlpha(forcedFacialHairAlpha);
             facialHairColor = forcedFacialHairColor;
-        }
-        // End Frontier
-
-        if (_markingManager.Markings.TryGetValue(profile.Appearance.HairStyleId, out var hairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, hairPrototype, _proto))
-        {
-            AddMarking(uid, profile.Appearance.HairStyleId, hairColor, false);
         }
 
         if (_markingManager.Markings.TryGetValue(profile.Appearance.FacialHairStyleId, out var facialHairPrototype) &&
