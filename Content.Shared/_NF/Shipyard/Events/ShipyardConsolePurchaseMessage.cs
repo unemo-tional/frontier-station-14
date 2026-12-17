@@ -13,9 +13,15 @@ public sealed class ShipyardConsolePurchaseMessage : BoundUserInterfaceMessage
     public readonly ProtoId<VesselPrototype> Vessel;
     public readonly ProtoId<ShuttleAtmospherePrototype>? Atmosphere;
 
-    public ShipyardConsolePurchaseMessage(ProtoId<VesselPrototype> vessel, ProtoId<ShuttleAtmospherePrototype>? atmosphere)
+    public readonly string? CustomName;
+    public readonly NetEntity? Dock;
+
+    public ShipyardConsolePurchaseMessage(ProtoId<VesselPrototype> vessel, ProtoId<ShuttleAtmospherePrototype>? atmosphere,
+        string? customName = null, NetEntity? dock = null)
     {
         Vessel = vessel;
         Atmosphere = atmosphere;
+        CustomName = customName;
+        Dock = dock;
     }
 }

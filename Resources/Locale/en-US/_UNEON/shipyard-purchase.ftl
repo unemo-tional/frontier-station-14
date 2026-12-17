@@ -1,0 +1,13 @@
+shipyard-purchase-custom-name = Shuttle name (optional)
+shipyard-purchase-invalid-name = Enter up to { $limit } characters without brackets or control characters.
+shipyard-purchase-dock-label = Dock:
+shipyard-purchase-dock-auto = Automatic
+shipyard-purchase-dock-entry = { $name } ({ $x }, { $y })
+shipyard-purchase-dock-unavailable = The shuttle cannot dock there. Choose another dock or automatic delivery.
+shipyard-purchase-failed = Shuttle delivery failed.
+uneon-parking-dock-1 = Berth 1
+uneon-parking-dock-2 = Berth 2
+uneon-parking-dock-3 = Berth 3
+uneon-parking-dock-4 = Berth 4
+uneon-parking-dock-5 = Berth 5
+uneon-parking-dock-6 = Berth 6

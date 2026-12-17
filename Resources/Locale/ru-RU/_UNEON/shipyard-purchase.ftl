@@ -1,0 +1,13 @@
+shipyard-purchase-custom-name = �������� ��⫠ (����易⥫쭮)
+shipyard-purchase-invalid-name = ������ �� { $limit } ᨬ����� ��� �������� ᪮��� � �ࠢ����� ᨬ�����.
+shipyard-purchase-dock-label = ��몮���� ����:
+shipyard-purchase-dock-auto = ��⮬���᪨
+shipyard-purchase-dock-entry = { $name } ({ $x }, { $y })
+shipyard-purchase-dock-unavailable = ���� �� ����� ����몮������ �����. �롥�� ��㣮� ���� ��� ��⮬������ ���⠢��.
+shipyard-purchase-failed = �� 㤠���� ���⠢��� ���.
+uneon-parking-dock-1 = ���� 1
+uneon-parking-dock-2 = ���� 2
+uneon-parking-dock-3 = ���� 3
+uneon-parking-dock-4 = ���� 4
+uneon-parking-dock-5 = ���� 5
+uneon-parking-dock-6 = ���� 6

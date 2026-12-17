@@ -3,7 +3,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Cargo.Systems;
+using Content.Server.Shuttles;
 using Content.Server.Shuttles.Components;
+using Content.Shared.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared._NF.Shipyard.Prototypes;
@@ -128,26 +130,46 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     ///     An atmosphere prototype to fill the shuttle with. Will use the grid-defined atmosphere if <c>null</c>.
     ///     Ignored unless <see cref="NFCCVars.ShipyardCustomAtmos"/> is <c>true</c>.
     /// </param>
-    public bool TryPurchaseShuttle(EntityUid stationUid, ResPath shuttlePath, [NotNullWhen(true)] out EntityUid? shuttleEntityUid, ShuttleAtmospherePrototype? atmos = null)
+    /// <param name="requestedDock">An optional station dock that must be used for delivery.</param>
+    public bool TryPurchaseShuttle(EntityUid stationUid, ResPath shuttlePath, [NotNullWhen(true)] out EntityUid? shuttleEntityUid,
+        ShuttleAtmospherePrototype? atmos = null, EntityUid? requestedDock = null)
     {
-        if (!TryComp<StationDataComponent>(stationUid, out var stationData)
-            || !TryAddShuttle(shuttlePath, out var shuttleGrid)
-            || !TryComp<ShuttleComponent>(shuttleGrid, out var shuttleComponent))
-        {
-            shuttleEntityUid = null;
+        shuttleEntityUid = null;
+        if (!TryComp<StationDataComponent>(stationUid, out var stationData) ||
+            _station.GetLargestGrid((stationUid, stationData)) is not { } targetGrid ||
+            !TryAddShuttle(shuttlePath, out var shuttleGrid))
             return false;
+
+        if (!TryComp<ShuttleComponent>(shuttleGrid, out var shuttleComponent))
+        {
+            QueueDel(shuttleGrid);
+            return false;
+        }
+
+        DockingConfig? config = null;
+        if (requestedDock is { } dockUid)
+        {
+            if (TryComp<DockingComponent>(dockUid, out var stationDock) && IsPurchaseDock(dockUid, stationDock, targetGrid))
+            {
+                foreach (var dock in _docking.GetDocks(shuttleGrid.Value))
+                {
+                    if ((dock.Comp.DockType & DockType.Airlock) == DockType.None)
+                        continue;
+
+                    config = _docking.GetDockingConfig(shuttleGrid.Value, targetGrid, dock.Owner, dock.Comp, dockUid, stationDock);
+                    if (config != null)
+                        break;
+                }
+            }
+
+            if (config == null)
+            {
+                QueueDel(shuttleGrid);
+                return false;
+            }
         }
 
         var price = _pricing.AppraiseGrid(shuttleGrid.Value, null);
-        var targetGrid = _station.GetLargestGrid((stationUid, stationData));
-
-
-        if (targetGrid == null) //how are we even here with no station grid
-        {
-            QueueDel(shuttleGrid);
-            shuttleEntityUid = null;
-            return false;
-        }
 
         if (_configManager.GetCVar(NFCCVars.ShipyardCustomAtmos) && atmos != null)
         {
@@ -155,8 +177,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         _sawmill.Info($"Shuttle {shuttlePath} was purchased at {ToPrettyString(stationUid)} for {price:f2}");
-        //can do TryFTLDock later instead if we need to keep the shipyard map paused
-        _shuttle.TryFTLDock(shuttleGrid.Value, shuttleComponent, targetGrid.Value);
+        if (config != null)
+            _shuttle.FTLDock((shuttleGrid.Value, Transform(shuttleGrid.Value)), config);
+        else
+            _shuttle.TryFTLDock(shuttleGrid.Value, shuttleComponent, targetGrid);
         shuttleEntityUid = shuttleGrid;
         return true;
     }

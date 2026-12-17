@@ -47,6 +47,11 @@
             </BoxContainer>
         </BoxContainer>
 
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <LineEdit Name="CustomShipName" HorizontalExpand="True"
+                      PlaceHolder="{Loc 'shipyard-purchase-custom-name'}"/>
+            <OptionButton Name="PurchaseDock" Prefix="{Loc 'shipyard-purchase-dock-label'}"/>
+        </BoxContainer>
         <GridContainer Columns="2" HorizontalExpand="True" Name="CustomAtmosContainer">
             <shipyard:AtmosOptionButton Name="Atmosphere" Prefix="{Loc 'shipyard-console-menu-atmos-label'}"/>
         </GridContainer>

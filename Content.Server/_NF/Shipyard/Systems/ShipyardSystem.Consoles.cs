@@ -17,6 +17,7 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Content.Shared.Radio;
+using Content.Shared.Shuttles.Components;
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Shared.Mobs.Components;
@@ -140,6 +141,18 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
+        var requestedName = args.CustomName;
+        if (requestedName != null &&
+            (requestedName.Any(c => char.IsControl(c) || c is '[' or ']') ||
+             requestedName.Trim().Length > ShuttleDeedComponent.MaxNameLength))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-purchase-invalid-name",
+                ("limit", ShuttleDeedComponent.MaxNameLength)));
+            PlayDenySound(player, shipyardConsoleUid, component);
+            return;
+        }
+
+        var customName = string.IsNullOrWhiteSpace(requestedName) ? null : requestedName.Trim();
         var name = vessel.Name;
         if (vessel.Price <= 0)
             return;
@@ -156,6 +169,23 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             ConsolePopup(player, Loc.GetString("shipyard-console-no-bank"));
             PlayDenySound(player, shipyardConsoleUid, component);
             return;
+        }
+
+        EntityUid? requestedDock = null;
+        if (args.Dock is { } netDock)
+        {
+            var targetGrid = _station.GetLargestGrid(station);
+            if (targetGrid is not { } grid || !TryGetEntity(netDock, out var dock) || dock is not { } dockUid ||
+                !TryComp<DockingComponent>(dockUid, out var docking) || !IsPurchaseDock(dockUid, docking, grid) ||
+                !_access.IsAllowed(player, dockUid))
+            {
+                ConsolePopup(player, Loc.GetString("shipyard-purchase-dock-unavailable"));
+                PlayDenySound(player, shipyardConsoleUid, component);
+                RefreshState(shipyardConsoleUid, bank.Balance, true, null, 0, targetId, (ShipyardConsoleUiKey)args.UiKey, voucher != null);
+                return;
+            }
+
+            requestedDock = dockUid;
         }
 
         // Keep track of whether or not a voucher was used.
@@ -192,9 +222,18 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
-        if (!TryPurchaseShuttle(station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere))
+        if (!TryPurchaseShuttle(station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere, requestedDock))
         {
+            if (voucher is not null)
+                voucher.RedemptionsLeft++;
+            else if (!_bank.TryBankDeposit(player, vessel.Price))
+                _adminLogger.Add(LogType.Action, LogImpact.High, $"Failed to refund {vessel.Price} credits to {ToPrettyString(player):player} after shuttle purchase failed.");
+
+            ConsolePopup(player, Loc.GetString(requestedDock != null
+                ? "shipyard-purchase-dock-unavailable"
+                : "shipyard-purchase-failed"));
             PlayDenySound(player, shipyardConsoleUid, component);
+            RefreshState(shipyardConsoleUid, bank.Balance, true, null, 0, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
             return;
         }
 
@@ -217,6 +256,15 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
             var vesselInfo = EnsureComp<ExtraShuttleInformationComponent>(shuttleStation.Value);
             vesselInfo.Vessel = vessel.ID;
+        }
+
+        if (customName != null)
+        {
+            name = customName;
+            if (shuttleStation is { } stationUid)
+                _station.RenameStation(stationUid, name, loud: false);
+
+            _metaData.SetEntityName(shuttleUid, name);
         }
 
         if (TryComp<AccessComponent>(targetId, out var newCap))
@@ -808,9 +856,38 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             uiKey.ToString(),
             freeListings,
             CalculateSellRate(uid),
-            GetAvailableAtmospheres());
+            GetAvailableAtmospheres(),
+            GetPurchaseDocks(uid));
 
         _ui.SetUiState(uid, uiKey, newState);
+    }
+
+    private List<(NetEntity Id, string Name)> GetPurchaseDocks(EntityUid console)
+    {
+        if (_station.GetOwningStation(console) is not { } station ||
+            _station.GetLargestGrid(station) is not { } grid)
+            return new();
+
+        return _docking.GetDocks(grid)
+            .Where(dock => IsPurchaseDock(dock.Owner, dock.Comp, grid))
+            .OrderBy(dock => Transform(dock.Owner).LocalPosition.X)
+            .ThenBy(dock => Transform(dock.Owner).LocalPosition.Y)
+            .Select(dock =>
+            {
+                var position = Transform(dock.Owner).LocalPosition;
+                var label = Loc.GetString("shipyard-purchase-dock-entry",
+                    ("name", dock.Comp.Name is { } dockName ? Loc.GetString(dockName) : Name(dock.Owner)), ("x", (int) MathF.Floor(position.X)),
+                    ("y", (int) MathF.Floor(position.Y)));
+                return (GetNetEntity(dock.Owner), label);
+            })
+            .ToList();
+    }
+
+    private bool IsPurchaseDock(EntityUid uid, DockingComponent dock, EntityUid grid)
+    {
+        var transform = Transform(uid);
+        return transform.GridUid == grid && transform.Anchored && !dock.Docked &&
+            (dock.DockType & DockType.Airlock) != DockType.None;
     }
 
     #region Deed Assignment
@@ -839,7 +916,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         _idSystem.TryChangeFullName(uid, output); // Update the card with owner name
 
         var deedID = EnsureComp<ShuttleDeedComponent>(uid);
-        AssignShuttleDeedProperties((uid, deedID), shuttleDeed.ShuttleUid, shuttleDeed.ShuttleName, shuttleDeed.ShuttleOwner, shuttleDeed.PurchasedWithVoucher);
+        AssignShuttleDeedProperties((uid, deedID), shuttleDeed.ShuttleUid, GetFullName(shuttleDeed), shuttleDeed.ShuttleOwner, shuttleDeed.PurchasedWithVoucher);
     }
     #endregion
 

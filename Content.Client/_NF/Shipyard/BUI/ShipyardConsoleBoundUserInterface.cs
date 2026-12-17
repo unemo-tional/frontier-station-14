@@ -79,7 +79,7 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
 
     private void ApproveOrder(ShipyardConsoleMenu.OrderApprovedEventArgs args)
     {
-        SendMessage(new ShipyardConsolePurchaseMessage(args.Vessel, args.Atmosphere));
+        SendMessage(new ShipyardConsolePurchaseMessage(args.Vessel, args.Atmosphere, args.CustomName, args.Dock));
     }
     private void SellShip(ButtonEventArgs args)
     {

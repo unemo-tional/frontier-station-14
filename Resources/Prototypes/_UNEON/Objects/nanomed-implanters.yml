@@ -1,0 +1,19 @@
+- type: entity
+  parent: SadTromboneImplanter
+  id: UneonNanoMedSadTromboneImplanter
+  name: sad trombone implanter
+
+- type: entity
+  parent: BikeHornImplanter
+  id: UneonNanoMedBikeHornImplanter
+  name: bike horn implanter
+
+- type: entity
+  parent: WehImplanter
+  id: UneonNanoMedWehImplanter
+  name: weh implanter
+
+- type: entity
+  parent: LightImplanter
+  id: UneonNanoMedLightImplanter
+  name: light implanter
