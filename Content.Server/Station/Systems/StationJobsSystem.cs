@@ -1,3 +1,4 @@
+using Content.Server._NF.Shipyard.Systems;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server._NF.Station.Components;
@@ -510,8 +511,12 @@ public sealed partial class StationJobsSystem : EntitySystem
         // Frontier: the dictionary inside a dictionary replaced with <NetEntity, StationJobInformation> which is much cleaner.
         var stationJobInformationList = new Dictionary<NetEntity, StationJobInformation>();
 
+        var shipyard = EntityManager.System<ShipyardSystem>();
         while (query.MoveNext(out var station, out var comp))
         {
+            if (shipyard.IsStationParked(station))
+                continue;
+
             var stationNetEntity = GetNetEntity(station);
             var list = comp.JobList.ToDictionary(x => x.Key, x => x.Value);
 

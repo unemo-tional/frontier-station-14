@@ -58,6 +58,7 @@
         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
             <Button Name="TargetIdButton" Access="Public"/>
             <controls:ConfirmButton Name="PurchaseButton" Text="{Loc 'shipyard-console-purchase-available'}" Disabled="True"/>
+            <Button Name="ParkingButton" Visible="False"/>
             <Button Name="SellShipButton" Text="{Loc 'shipyard-preview-sell'}" Disabled="True"/>
             <Label Name="SelectedPriceLabel" VerticalAlignment="Center"/>
             <Label Text="{Loc 'bank-atm-menu-balance-label'}" VerticalAlignment="Center"/>

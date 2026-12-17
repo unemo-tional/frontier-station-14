@@ -857,7 +857,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             freeListings,
             CalculateSellRate(uid),
             GetAvailableAtmospheres(),
-            GetPurchaseDocks(uid));
+            GetPurchaseDocks(uid),
+            GetParkingStatus(uid, targetId));
 
         _ui.SetUiState(uid, uiKey, newState);
     }

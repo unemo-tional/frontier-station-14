@@ -31,6 +31,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         string? CustomName, NetEntity? Dock);
 
     public event Action<ButtonEventArgs>? OnSellShip;
+    public event Action<bool>? OnParkingRequested;
+    private ShipyardParkingStatus _parkingStatus;
     public event Action<OrderApprovedEventArgs>? OnOrderApproved;
     private readonly List<VesselSize> _categoryStrings = new();
     private readonly List<VesselClass> _classStrings = new();
@@ -78,6 +80,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         };
         RefreshPreview();
         SellShipButton.OnPressed += (args) => { OnSellShip?.Invoke(args); };
+        ParkingButton.OnPressed += _ => OnParkingRequested?.Invoke(_parkingStatus == ShipyardParkingStatus.ParkedHere);
     }
 
 
@@ -472,7 +475,17 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             shipPrice = state.ShipSellValue;
 
         ShipAppraisalLabel.Text = $"{BankSystemExtensions.ToSpesoString(shipPrice)} ({state.SellRate * 100.0f:F1}%)";
-        SellShipButton.Disabled = state.ShipDeedTitle == null;
+        _parkingStatus = state.ParkingStatus;
+        ParkingButton.Visible = _parkingStatus != ShipyardParkingStatus.Unavailable;
+        ParkingButton.Disabled = _parkingStatus == ShipyardParkingStatus.ParkedElsewhere;
+        ParkingButton.Text = Loc.GetString(_parkingStatus switch
+        {
+            ShipyardParkingStatus.ParkedHere => "shipyard-parking-recall",
+            ShipyardParkingStatus.ParkedElsewhere => "shipyard-parking-elsewhere",
+            _ => "shipyard-parking-store",
+        });
+        SellShipButton.Disabled = state.ShipDeedTitle == null ||
+            _parkingStatus is ShipyardParkingStatus.ParkedHere or ShipyardParkingStatus.ParkedElsewhere;
         TargetIdButton.Text = state.IsTargetIdPresent
             ? Loc.GetString("id-card-console-window-eject-button")
             : Loc.GetString("id-card-console-window-insert-button");
