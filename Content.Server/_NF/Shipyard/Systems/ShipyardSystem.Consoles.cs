@@ -142,9 +142,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         var requestedName = args.CustomName;
-        if (requestedName != null &&
-            (requestedName.Any(c => char.IsControl(c) || c is '[' or ']') ||
-             requestedName.Trim().Length > ShuttleDeedComponent.MaxNameLength))
+        if (requestedName != null && !IsValidShuttleName(requestedName))
         {
             ConsolePopup(player, Loc.GetString("shipyard-purchase-invalid-name",
                 ("limit", ShuttleDeedComponent.MaxNameLength)));
@@ -378,6 +376,92 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         var hasSuffix = nameParts.Length > 1 && nameParts.Last().Length < ShuttleDeedComponent.MaxSuffixLength && nameParts.Last().Contains('-');
         deed.ShuttleNameSuffix = hasSuffix ? nameParts.Last() : null;
         deed.ShuttleName = String.Join(" ", nameParts.SkipLast(hasSuffix ? 1 : 0));
+    }
+
+    private static bool IsValidShuttleName(string name)
+    {
+        return name.Trim().Length <= ShuttleDeedComponent.MaxNameLength &&
+            !name.Any(c => char.IsControl(c) || c is '[' or ']');
+    }
+
+    private void OnRenameMessage(EntityUid uid, ShipyardConsoleComponent console, ShipyardConsoleRenameMessage args)
+    {
+        if (!_enabled || !console.Initialized || args.Actor is not { Valid: true } player ||
+            args.UiKey is not ShipyardConsoleUiKey key)
+            return;
+
+        if (TryComp<AccessReaderComponent>(uid, out var reader) && !_access.IsAllowed(player, uid, reader))
+        {
+            ConsolePopup(player, Loc.GetString("comms-console-permission-denied"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        if (console.TargetIdSlot.ContainerSlot?.ContainedEntity is not { } id || !HasComp<IdCardComponent>(id) ||
+            !TryComp<ShuttleDeedComponent>(id, out var deed) || deed.ShuttleUid is not { } shuttle ||
+            TerminatingOrDeleted(shuttle) || !HasComp<ShuttleComponent>(shuttle))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-deed-required"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        if (_station.GetOwningStation(uid) is not { } station ||
+            !_docking.GetDocks(shuttle).Any(dock => dock.Comp.DockedWith is { } other &&
+                Transform(other).GridUid is { } targetGrid && _station.GetOwningStation(targetGrid) == station))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-dock-required"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(args.Name) || !IsValidShuttleName(args.Name))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-purchase-invalid-name", ("limit", ShuttleDeedComponent.MaxNameLength)));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        var name = args.Name.Trim();
+        if (name == deed.ShuttleName)
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-same-name"));
+            return;
+        }
+
+        if (!TryComp<BankAccountComponent>(player, out var bank))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-console-no-bank"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        const int price = ShipyardConsoleRenameMessage.Price;
+        if (!_bank.TryBankWithdraw(player, price))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-insufficient-funds", ("cost", price)));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        var oldName = GetFullName(deed);
+        if (!TryRenameShuttle(id, deed, name, deed.ShuttleNameSuffix))
+        {
+            if (!_bank.TryBankDeposit(player, price))
+                _adminLogger.Add(LogType.ShipYardUsage, LogImpact.High,
+                    $"Failed to refund {price} credits to {ToPrettyString(player):player} after a failed shuttle rename.");
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        var fullName = GetFullName(deed);
+        ConsolePopup(player, Loc.GetString("shipyard-rename-success", ("name", fullName)));
+        PlayConfirmSound(player, uid, console);
+        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
+            $"{ToPrettyString(player):player} renamed shuttle {ToPrettyString(shuttle)} from {oldName} to {fullName} for {price} credits via {ToPrettyString(uid)}.");
+        var sellValue = deed.PurchasedWithVoucher ? 0 :
+            CalculateShipResaleValue((uid, console), (int) _pricing.AppraiseGrid(shuttle, LacksPreserveOnSaleComp));
+        RefreshState(uid, bank.Balance, true, fullName, sellValue, id, key, deed.PurchasedWithVoucher);
     }
 
     public void OnSellMessage(EntityUid uid, ShipyardConsoleComponent component, ShipyardConsoleSellMessage args)

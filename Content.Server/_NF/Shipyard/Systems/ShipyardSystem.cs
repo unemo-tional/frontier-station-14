@@ -80,6 +80,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<ShipyardConsoleComponent, BoundUIOpenedEvent>(OnConsoleUIOpened);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsoleSellMessage>(OnSellMessage);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsoleParkingMessage>(OnParkingMessage);
+        SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsoleRenameMessage>(OnRenameMessage);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsolePurchaseMessage>(OnPurchaseMessage);
         SubscribeLocalEvent<ShipyardConsoleComponent, EntInsertedIntoContainerMessage>(OnItemSlotChanged);
         SubscribeLocalEvent<ShipyardConsoleComponent, EntRemovedFromContainerMessage>(OnItemSlotChanged);
@@ -382,24 +383,25 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (!Resolve(uid, ref shuttleDeed))
             return false;
 
-        var shuttle = shuttleDeed.ShuttleUid;
-        if (shuttle != null
-             && _station.GetOwningStation(shuttle.Value) is { Valid: true } shuttleStation)
-        {
-            shuttleDeed.ShuttleName = newName;
-            shuttleDeed.ShuttleNameSuffix = newSuffix;
-            Dirty(uid, shuttleDeed);
-
-            var fullName = GetFullName(shuttleDeed);
-            _station.RenameStation(shuttleStation, fullName, loud: false);
-            _metaData.SetEntityName(shuttle.Value, fullName);
-            _metaData.SetEntityName(shuttleStation, fullName);
-        }
-        else
-        {
-            _sawmill.Error($"Could not rename shuttle {ToPrettyString(shuttle):entity} to {newName}");
+        if (shuttleDeed.ShuttleUid is not { } shuttle || TerminatingOrDeleted(shuttle) || !HasComp<ShuttleComponent>(shuttle))
             return false;
+
+        shuttleDeed.ShuttleName = newName;
+        shuttleDeed.ShuttleNameSuffix = newSuffix;
+        Dirty(uid, shuttleDeed);
+
+        if (TryComp<ShuttleDeedComponent>(shuttle, out var gridDeed) && gridDeed != shuttleDeed)
+        {
+            gridDeed.ShuttleName = newName;
+            gridDeed.ShuttleNameSuffix = newSuffix;
+            Dirty(shuttle, gridDeed);
         }
+
+        var fullName = GetFullName(shuttleDeed);
+        if (_station.GetOwningStation(shuttle) is { } shuttleStation)
+            _station.RenameStation(shuttleStation, fullName, loud: false);
+
+        _metaData.SetEntityName(shuttle, fullName);
 
         //TODO: move this to an event that others hook into.
         if (TryGetNetEntity(shuttleDeed.ShuttleUid, out var shuttleNetEntity) &&
