@@ -130,7 +130,8 @@ public sealed partial class SingleMarkingPicker : BoxContainer
 
         SlotSelector.OnItemSelected += args =>
         {
-            Slot = args.Button.SelectedId;
+            args.Button.SelectId(args.Id);
+            Slot = args.Id;
         };
 
         RemoveButton.OnPressed += _ =>

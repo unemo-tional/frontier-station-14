@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Client.DisplacementMap;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid;
@@ -235,9 +236,11 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         var applyUndergarmentTop = censorNudity;
         var applyUndergarmentBottom = censorNudity;
 
-        foreach (var markingList in humanoid.MarkingSet.Markings.Values)
+        foreach (var (category, markingList) in humanoid.MarkingSet.Markings)
         {
-            foreach (var marking in markingList)
+            // Each marking is inserted immediately above its base layer, so draw the top hairstyle first.
+            var markings = category == MarkingCategories.Hair ? markingList.AsEnumerable().Reverse() : markingList;
+            foreach (var marking in markings)
             {
                 if (_markingManager.TryGetMarking(marking, out var markingPrototype))
                 {
