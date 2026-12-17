@@ -1,10 +1,10 @@
-shipyard-purchase-custom-name = �������� ��⫠ (����易⥫쭮)
-shipyard-purchase-invalid-name = ������ �� { $limit } ᨬ����� ��� �������� ᪮��� � �ࠢ����� ᨬ�����.
-shipyard-purchase-dock-label = ��몮���� ����:
-shipyard-purchase-dock-auto = ��⮬���᪨
+shipyard-purchase-custom-name = Название шаттла (необязательно)
+shipyard-purchase-invalid-name = Введите до { $limit } символов без квадратных скобок и управляющих символов.
+shipyard-purchase-dock-label = Стыковочный порт:
+shipyard-purchase-dock-auto = Автоматически
 shipyard-purchase-dock-entry = { $name } ({ $x }, { $y })
-shipyard-purchase-dock-unavailable = ���� �� ����� ����몮������ �����. �롥�� ��㣮� ���� ��� ��⮬������ ���⠢��.
-shipyard-purchase-failed = �� 㤠���� ���⠢��� ���.
+shipyard-purchase-dock-unavailable = Шаттл не может пристыковаться здесь. Выберите другой порт или автоматическую доставку.
+shipyard-purchase-failed = Не удалось доставить шаттл.
 shipyard-parking-store = Припарковать шаттл
 shipyard-parking-recall = Вызвать шаттл
 shipyard-parking-elsewhere = Припаркован на другой станции

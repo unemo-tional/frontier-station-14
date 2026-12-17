@@ -132,9 +132,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     ///     An atmosphere prototype to fill the shuttle with. Will use the grid-defined atmosphere if <c>null</c>.
     ///     Ignored unless <see cref="NFCCVars.ShipyardCustomAtmos"/> is <c>true</c>.
     /// </param>
-    /// <param name="requestedDock">An optional station dock that must be used for delivery.</param>
+    /// <param name="requestedDocks">The station docks that can be used for the selected berth.</param>
     public bool TryPurchaseShuttle(EntityUid stationUid, ResPath shuttlePath, [NotNullWhen(true)] out EntityUid? shuttleEntityUid,
-        ShuttleAtmospherePrototype? atmos = null, EntityUid? requestedDock = null)
+        ShuttleAtmospherePrototype? atmos = null, IReadOnlyList<EntityUid>? requestedDocks = null)
     {
         shuttleEntityUid = null;
         if (!TryComp<StationDataComponent>(stationUid, out var stationData) ||
@@ -149,11 +149,15 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         DockingConfig? config = null;
-        if (requestedDock is { } dockUid)
+        if (requestedDocks != null)
         {
-            if (TryComp<DockingComponent>(dockUid, out var stationDock) && IsPurchaseDock(dockUid, stationDock, targetGrid))
+            var shuttleDocks = _docking.GetDocks(shuttleGrid.Value);
+            foreach (var dockUid in requestedDocks)
             {
-                foreach (var dock in _docking.GetDocks(shuttleGrid.Value))
+                if (!TryComp<DockingComponent>(dockUid, out var stationDock) || !IsPurchaseDock(dockUid, stationDock, targetGrid))
+                    continue;
+
+                foreach (var dock in shuttleDocks)
                 {
                     if ((dock.Comp.DockType & DockType.Airlock) == DockType.None)
                         continue;
@@ -162,6 +166,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                     if (config != null)
                         break;
                 }
+
+                if (config != null)
+                    break;
             }
 
             if (config == null)

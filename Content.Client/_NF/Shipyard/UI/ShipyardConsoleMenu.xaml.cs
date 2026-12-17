@@ -464,10 +464,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 PurchaseDock.Select(index);
         }
 
-        CustomShipName.Editable = state.ShipDeedTitle == null;
         PurchaseDock.Disabled = state.ShipDeedTitle != null || state.Docks.Count == 0;
-        if (state.ShipDeedTitle != null)
-            CustomShipName.Text = string.Empty;
 
         BalanceLabel.Text = BankSystemExtensions.ToSpesoString(state.Balance);
         var shipPrice = 0;

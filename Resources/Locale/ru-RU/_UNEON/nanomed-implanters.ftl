@@ -1,8 +1,8 @@
-ent-UneonNanoMedSadTromboneImplanter = �������� ����⭮�� �஬����
+ent-UneonNanoMedSadTromboneImplanter = имплантер грустного тромбона
     .desc = { ent-BaseImplantOnlyImplanter.desc }
-ent-UneonNanoMedBikeHornImplanter = �������� �����㤪�
+ent-UneonNanoMedBikeHornImplanter = имплантер велогудка
     .desc = { ent-BaseImplantOnlyImplanter.desc }
-ent-UneonNanoMedWehImplanter = �������� <���>
+ent-UneonNanoMedWehImplanter = имплантер «Вех»
     .desc = { ent-BaseImplantOnlyImplanter.desc }
-ent-UneonNanoMedLightImplanter = ��������-䮭�ਪ
+ent-UneonNanoMedLightImplanter = имплантер-фонарик
     .desc = { ent-BaseImplantOnlyImplanter.desc }

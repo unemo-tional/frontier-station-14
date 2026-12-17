@@ -171,21 +171,17 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        EntityUid? requestedDock = null;
+        List<EntityUid>? requestedDocks = null;
         if (args.Dock is { } netDock)
         {
-            var targetGrid = _station.GetLargestGrid(station);
-            if (targetGrid is not { } grid || !TryGetEntity(netDock, out var dock) || dock is not { } dockUid ||
-                !TryComp<DockingComponent>(dockUid, out var docking) || !IsPurchaseDock(dockUid, docking, grid) ||
-                !_access.IsAllowed(player, dockUid))
+            requestedDocks = GetSelectedPurchaseDocks(station, player, netDock);
+            if (requestedDocks.Count == 0)
             {
                 ConsolePopup(player, Loc.GetString("shipyard-purchase-dock-unavailable"));
                 PlayDenySound(player, shipyardConsoleUid, component);
                 RefreshState(shipyardConsoleUid, bank.Balance, true, null, 0, targetId, (ShipyardConsoleUiKey)args.UiKey, voucher != null);
                 return;
             }
-
-            requestedDock = dockUid;
         }
 
         // Keep track of whether or not a voucher was used.
@@ -222,14 +218,14 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
-        if (!TryPurchaseShuttle(station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere, requestedDock))
+        if (!TryPurchaseShuttle(station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere, requestedDocks))
         {
             if (voucher is not null)
                 voucher.RedemptionsLeft++;
             else if (!_bank.TryBankDeposit(player, vessel.Price))
                 _adminLogger.Add(LogType.Action, LogImpact.High, $"Failed to refund {vessel.Price} credits to {ToPrettyString(player):player} after shuttle purchase failed.");
 
-            ConsolePopup(player, Loc.GetString(requestedDock != null
+            ConsolePopup(player, Loc.GetString(requestedDocks != null
                 ? "shipyard-purchase-dock-unavailable"
                 : "shipyard-purchase-failed"));
             PlayDenySound(player, shipyardConsoleUid, component);
@@ -870,24 +866,46 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return new();
 
         return _docking.GetDocks(grid)
-            .Where(dock => IsPurchaseDock(dock.Owner, dock.Comp, grid))
+            .Where(dock => IsPurchaseDock(dock.Owner, dock.Comp, grid, requireFree: false))
             .OrderBy(dock => Transform(dock.Owner).LocalPosition.X)
             .ThenBy(dock => Transform(dock.Owner).LocalPosition.Y)
-            .Select(dock =>
+            .GroupBy(dock => (dock.Comp.Name, Unnamed: dock.Comp.Name == null ? (EntityUid?) dock.Owner : null))
+            .Where(group => group.Any(dock => !dock.Comp.Docked))
+            .Select(group =>
             {
+                var dock = group.First();
+                if (dock.Comp.Name is { } dockName)
+                    return (GetNetEntity(dock.Owner), Loc.GetString(dockName));
+
                 var position = Transform(dock.Owner).LocalPosition;
                 var label = Loc.GetString("shipyard-purchase-dock-entry",
-                    ("name", dock.Comp.Name is { } dockName ? Loc.GetString(dockName) : Name(dock.Owner)), ("x", (int) MathF.Floor(position.X)),
+                    ("name", Name(dock.Owner)), ("x", (int) MathF.Floor(position.X)),
                     ("y", (int) MathF.Floor(position.Y)));
                 return (GetNetEntity(dock.Owner), label);
             })
             .ToList();
     }
 
-    private bool IsPurchaseDock(EntityUid uid, DockingComponent dock, EntityUid grid)
+    private List<EntityUid> GetSelectedPurchaseDocks(EntityUid station, EntityUid player, NetEntity selection)
+    {
+        if (_station.GetLargestGrid(station) is not { } grid ||
+            !TryGetEntity(selection, out var dock) || dock is not { } uid ||
+            !TryComp<DockingComponent>(uid, out var component) || Transform(uid).GridUid != grid ||
+            !Transform(uid).Anchored || (component.DockType & DockType.Airlock) == DockType.None)
+            return new();
+
+        return _docking.GetDocks(grid)
+            .Where(candidate => (candidate.Owner == uid || component.Name != null && component.Name == candidate.Comp.Name) &&
+                IsPurchaseDock(candidate.Owner, candidate.Comp, grid) && _access.IsAllowed(player, candidate.Owner))
+            .OrderBy(candidate => candidate.Owner == uid ? 0 : 1)
+            .Select(candidate => candidate.Owner)
+            .ToList();
+    }
+
+    private bool IsPurchaseDock(EntityUid uid, DockingComponent dock, EntityUid grid, bool requireFree = true)
     {
         var transform = Transform(uid);
-        return transform.GridUid == grid && transform.Anchored && !dock.Docked &&
+        return transform.GridUid == grid && transform.Anchored && (!requireFree || !dock.Docked) &&
             (dock.DockType & DockType.Airlock) != DockType.None;
     }
 
