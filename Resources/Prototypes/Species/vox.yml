@@ -40,7 +40,7 @@
   onlyWhitelisted: true
   points:
     Hair:
-      points: 1
+      points: 3
       required: false
     FacialHair:
       points: 1

@@ -42,7 +42,7 @@ public sealed partial class MarkingPicker : Control
     private Sex _currentSex = Sex.Unsexed;
     public Color CurrentSkinColor = Color.White;
     public Color CurrentEyeColor = Color.Black;
-    public Marking? HairMarking;
+    public IReadOnlyList<Marking> HairMarkings = Array.Empty<Marking>();
     public Marking? FacialHairMarking;
 
     private readonly HashSet<MarkingCategories> _ignoreCategories = new();
@@ -477,10 +477,8 @@ public sealed partial class MarkingPicker : Control
 
         // We need add hair markings in cloned set manually because _currentMarkings doesn't have it
         var markingSet = new MarkingSet(_currentMarkings);
-        if (HairMarking != null)
-        {
-            markingSet.AddBack(MarkingCategories.Hair, HairMarking);
-        }
+        foreach (var hair in HairMarkings)
+            markingSet.AddBack(MarkingCategories.Hair, hair);
         if (FacialHairMarking != null)
         {
             markingSet.AddBack(MarkingCategories.FacialHair, FacialHairMarking);
