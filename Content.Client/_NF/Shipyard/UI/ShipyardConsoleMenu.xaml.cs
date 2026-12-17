@@ -32,6 +32,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
     public event Action<ButtonEventArgs>? OnSellShip;
     public event Action<bool>? OnParkingRequested;
+    public event Action<string>? OnRenameRequested;
     private ShipyardParkingStatus _parkingStatus;
     public event Action<OrderApprovedEventArgs>? OnOrderApproved;
     private readonly List<VesselSize> _categoryStrings = new();
@@ -66,7 +67,14 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         PreviewFitButton.OnPressed += _ => PreviewView.FitWhole();
         PreviewZoomInButton.OnPressed += _ => PreviewView.ZoomIn();
         PreviewZoomOutButton.OnPressed += _ => PreviewView.ZoomOut();
-        CustomShipName.OnTextChanged += _ => PurchaseButton.ClearIsConfirming();
+        RenameShipButton.Text = Loc.GetString("shipyard-rename-button",
+            ("cost", Content.Shared._NF.Shipyard.Events.ShipyardConsoleRenameMessage.Price));
+        RenameShipButton.OnPressed += _ => OnRenameRequested?.Invoke(CustomShipName.Text);
+        CustomShipName.OnTextChanged += _ =>
+        {
+            PurchaseButton.ClearIsConfirming();
+            RenameShipButton.ClearIsConfirming();
+        };
         PurchaseDock.OnItemSelected += args =>
         {
             PurchaseDock.SelectId(args.Id);
@@ -464,10 +472,12 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 PurchaseDock.Select(index);
         }
 
-        CustomShipName.Editable = state.ShipDeedTitle == null;
+        var canRename = state.ShipDeedTitle != null &&
+            state.ParkingStatus == ShipyardParkingStatus.CanPark;
+        if (RenameShipButton.Visible != canRename)
+            RenameShipButton.ClearIsConfirming();
+        RenameShipButton.Visible = canRename;
         PurchaseDock.Disabled = state.ShipDeedTitle != null || state.Docks.Count == 0;
-        if (state.ShipDeedTitle != null)
-            CustomShipName.Text = string.Empty;
 
         BalanceLabel.Text = BankSystemExtensions.ToSpesoString(state.Balance);
         var shipPrice = 0;

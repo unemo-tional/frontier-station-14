@@ -80,6 +80,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<ShipyardConsoleComponent, BoundUIOpenedEvent>(OnConsoleUIOpened);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsoleSellMessage>(OnSellMessage);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsoleParkingMessage>(OnParkingMessage);
+        SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsoleRenameMessage>(OnRenameMessage);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsolePurchaseMessage>(OnPurchaseMessage);
         SubscribeLocalEvent<ShipyardConsoleComponent, EntInsertedIntoContainerMessage>(OnItemSlotChanged);
         SubscribeLocalEvent<ShipyardConsoleComponent, EntRemovedFromContainerMessage>(OnItemSlotChanged);
@@ -132,9 +133,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     ///     An atmosphere prototype to fill the shuttle with. Will use the grid-defined atmosphere if <c>null</c>.
     ///     Ignored unless <see cref="NFCCVars.ShipyardCustomAtmos"/> is <c>true</c>.
     /// </param>
-    /// <param name="requestedDock">An optional station dock that must be used for delivery.</param>
+    /// <param name="requestedDocks">The station docks that can be used for the selected berth.</param>
     public bool TryPurchaseShuttle(EntityUid stationUid, ResPath shuttlePath, [NotNullWhen(true)] out EntityUid? shuttleEntityUid,
-        ShuttleAtmospherePrototype? atmos = null, EntityUid? requestedDock = null)
+        ShuttleAtmospherePrototype? atmos = null, IReadOnlyList<EntityUid>? requestedDocks = null)
     {
         shuttleEntityUid = null;
         if (!TryComp<StationDataComponent>(stationUid, out var stationData) ||
@@ -149,11 +150,15 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         DockingConfig? config = null;
-        if (requestedDock is { } dockUid)
+        if (requestedDocks != null)
         {
-            if (TryComp<DockingComponent>(dockUid, out var stationDock) && IsPurchaseDock(dockUid, stationDock, targetGrid))
+            var shuttleDocks = _docking.GetDocks(shuttleGrid.Value);
+            foreach (var dockUid in requestedDocks)
             {
-                foreach (var dock in _docking.GetDocks(shuttleGrid.Value))
+                if (!TryComp<DockingComponent>(dockUid, out var stationDock) || !IsPurchaseDock(dockUid, stationDock, targetGrid))
+                    continue;
+
+                foreach (var dock in shuttleDocks)
                 {
                     if ((dock.Comp.DockType & DockType.Airlock) == DockType.None)
                         continue;
@@ -162,6 +167,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                     if (config != null)
                         break;
                 }
+
+                if (config != null)
+                    break;
             }
 
             if (config == null)
@@ -375,24 +383,25 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (!Resolve(uid, ref shuttleDeed))
             return false;
 
-        var shuttle = shuttleDeed.ShuttleUid;
-        if (shuttle != null
-             && _station.GetOwningStation(shuttle.Value) is { Valid: true } shuttleStation)
-        {
-            shuttleDeed.ShuttleName = newName;
-            shuttleDeed.ShuttleNameSuffix = newSuffix;
-            Dirty(uid, shuttleDeed);
-
-            var fullName = GetFullName(shuttleDeed);
-            _station.RenameStation(shuttleStation, fullName, loud: false);
-            _metaData.SetEntityName(shuttle.Value, fullName);
-            _metaData.SetEntityName(shuttleStation, fullName);
-        }
-        else
-        {
-            _sawmill.Error($"Could not rename shuttle {ToPrettyString(shuttle):entity} to {newName}");
+        if (shuttleDeed.ShuttleUid is not { } shuttle || TerminatingOrDeleted(shuttle) || !HasComp<ShuttleComponent>(shuttle))
             return false;
+
+        shuttleDeed.ShuttleName = newName;
+        shuttleDeed.ShuttleNameSuffix = newSuffix;
+        Dirty(uid, shuttleDeed);
+
+        if (TryComp<ShuttleDeedComponent>(shuttle, out var gridDeed) && gridDeed != shuttleDeed)
+        {
+            gridDeed.ShuttleName = newName;
+            gridDeed.ShuttleNameSuffix = newSuffix;
+            Dirty(shuttle, gridDeed);
         }
+
+        var fullName = GetFullName(shuttleDeed);
+        if (_station.GetOwningStation(shuttle) is { } shuttleStation)
+            _station.RenameStation(shuttleStation, fullName, loud: false);
+
+        _metaData.SetEntityName(shuttle, fullName);
 
         //TODO: move this to an event that others hook into.
         if (TryGetNetEntity(shuttleDeed.ShuttleUid, out var shuttleNetEntity) &&

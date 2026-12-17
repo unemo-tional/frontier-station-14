@@ -142,9 +142,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         var requestedName = args.CustomName;
-        if (requestedName != null &&
-            (requestedName.Any(c => char.IsControl(c) || c is '[' or ']') ||
-             requestedName.Trim().Length > ShuttleDeedComponent.MaxNameLength))
+        if (requestedName != null && !IsValidShuttleName(requestedName))
         {
             ConsolePopup(player, Loc.GetString("shipyard-purchase-invalid-name",
                 ("limit", ShuttleDeedComponent.MaxNameLength)));
@@ -171,21 +169,17 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        EntityUid? requestedDock = null;
+        List<EntityUid>? requestedDocks = null;
         if (args.Dock is { } netDock)
         {
-            var targetGrid = _station.GetLargestGrid(station);
-            if (targetGrid is not { } grid || !TryGetEntity(netDock, out var dock) || dock is not { } dockUid ||
-                !TryComp<DockingComponent>(dockUid, out var docking) || !IsPurchaseDock(dockUid, docking, grid) ||
-                !_access.IsAllowed(player, dockUid))
+            requestedDocks = GetSelectedPurchaseDocks(station, player, netDock);
+            if (requestedDocks.Count == 0)
             {
                 ConsolePopup(player, Loc.GetString("shipyard-purchase-dock-unavailable"));
                 PlayDenySound(player, shipyardConsoleUid, component);
                 RefreshState(shipyardConsoleUid, bank.Balance, true, null, 0, targetId, (ShipyardConsoleUiKey)args.UiKey, voucher != null);
                 return;
             }
-
-            requestedDock = dockUid;
         }
 
         // Keep track of whether or not a voucher was used.
@@ -222,14 +216,14 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
-        if (!TryPurchaseShuttle(station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere, requestedDock))
+        if (!TryPurchaseShuttle(station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere, requestedDocks))
         {
             if (voucher is not null)
                 voucher.RedemptionsLeft++;
             else if (!_bank.TryBankDeposit(player, vessel.Price))
                 _adminLogger.Add(LogType.Action, LogImpact.High, $"Failed to refund {vessel.Price} credits to {ToPrettyString(player):player} after shuttle purchase failed.");
 
-            ConsolePopup(player, Loc.GetString(requestedDock != null
+            ConsolePopup(player, Loc.GetString(requestedDocks != null
                 ? "shipyard-purchase-dock-unavailable"
                 : "shipyard-purchase-failed"));
             PlayDenySound(player, shipyardConsoleUid, component);
@@ -382,6 +376,92 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         var hasSuffix = nameParts.Length > 1 && nameParts.Last().Length < ShuttleDeedComponent.MaxSuffixLength && nameParts.Last().Contains('-');
         deed.ShuttleNameSuffix = hasSuffix ? nameParts.Last() : null;
         deed.ShuttleName = String.Join(" ", nameParts.SkipLast(hasSuffix ? 1 : 0));
+    }
+
+    private static bool IsValidShuttleName(string name)
+    {
+        return name.Trim().Length <= ShuttleDeedComponent.MaxNameLength &&
+            !name.Any(c => char.IsControl(c) || c is '[' or ']');
+    }
+
+    private void OnRenameMessage(EntityUid uid, ShipyardConsoleComponent console, ShipyardConsoleRenameMessage args)
+    {
+        if (!_enabled || !console.Initialized || args.Actor is not { Valid: true } player ||
+            args.UiKey is not ShipyardConsoleUiKey key)
+            return;
+
+        if (TryComp<AccessReaderComponent>(uid, out var reader) && !_access.IsAllowed(player, uid, reader))
+        {
+            ConsolePopup(player, Loc.GetString("comms-console-permission-denied"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        if (console.TargetIdSlot.ContainerSlot?.ContainedEntity is not { } id || !HasComp<IdCardComponent>(id) ||
+            !TryComp<ShuttleDeedComponent>(id, out var deed) || deed.ShuttleUid is not { } shuttle ||
+            TerminatingOrDeleted(shuttle) || !HasComp<ShuttleComponent>(shuttle))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-deed-required"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        if (_station.GetOwningStation(uid) is not { } station ||
+            !_docking.GetDocks(shuttle).Any(dock => dock.Comp.DockedWith is { } other &&
+                Transform(other).GridUid is { } targetGrid && _station.GetOwningStation(targetGrid) == station))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-dock-required"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(args.Name) || !IsValidShuttleName(args.Name))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-purchase-invalid-name", ("limit", ShuttleDeedComponent.MaxNameLength)));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        var name = args.Name.Trim();
+        if (name == deed.ShuttleName)
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-same-name"));
+            return;
+        }
+
+        if (!TryComp<BankAccountComponent>(player, out var bank))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-console-no-bank"));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        const int price = ShipyardConsoleRenameMessage.Price;
+        if (!_bank.TryBankWithdraw(player, price))
+        {
+            ConsolePopup(player, Loc.GetString("shipyard-rename-insufficient-funds", ("cost", price)));
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        var oldName = GetFullName(deed);
+        if (!TryRenameShuttle(id, deed, name, deed.ShuttleNameSuffix))
+        {
+            if (!_bank.TryBankDeposit(player, price))
+                _adminLogger.Add(LogType.ShipYardUsage, LogImpact.High,
+                    $"Failed to refund {price} credits to {ToPrettyString(player):player} after a failed shuttle rename.");
+            PlayDenySound(player, uid, console);
+            return;
+        }
+
+        var fullName = GetFullName(deed);
+        ConsolePopup(player, Loc.GetString("shipyard-rename-success", ("name", fullName)));
+        PlayConfirmSound(player, uid, console);
+        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
+            $"{ToPrettyString(player):player} renamed shuttle {ToPrettyString(shuttle)} from {oldName} to {fullName} for {price} credits via {ToPrettyString(uid)}.");
+        var sellValue = deed.PurchasedWithVoucher ? 0 :
+            CalculateShipResaleValue((uid, console), (int) _pricing.AppraiseGrid(shuttle, LacksPreserveOnSaleComp));
+        RefreshState(uid, bank.Balance, true, fullName, sellValue, id, key, deed.PurchasedWithVoucher);
     }
 
     public void OnSellMessage(EntityUid uid, ShipyardConsoleComponent component, ShipyardConsoleSellMessage args)
@@ -870,24 +950,46 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return new();
 
         return _docking.GetDocks(grid)
-            .Where(dock => IsPurchaseDock(dock.Owner, dock.Comp, grid))
+            .Where(dock => IsPurchaseDock(dock.Owner, dock.Comp, grid, requireFree: false))
             .OrderBy(dock => Transform(dock.Owner).LocalPosition.X)
             .ThenBy(dock => Transform(dock.Owner).LocalPosition.Y)
-            .Select(dock =>
+            .GroupBy(dock => (dock.Comp.Name, Unnamed: dock.Comp.Name == null ? (EntityUid?) dock.Owner : null))
+            .Where(group => group.Any(dock => !dock.Comp.Docked))
+            .Select(group =>
             {
+                var dock = group.First();
+                if (dock.Comp.Name is { } dockName)
+                    return (GetNetEntity(dock.Owner), Loc.GetString(dockName));
+
                 var position = Transform(dock.Owner).LocalPosition;
                 var label = Loc.GetString("shipyard-purchase-dock-entry",
-                    ("name", dock.Comp.Name is { } dockName ? Loc.GetString(dockName) : Name(dock.Owner)), ("x", (int) MathF.Floor(position.X)),
+                    ("name", Name(dock.Owner)), ("x", (int) MathF.Floor(position.X)),
                     ("y", (int) MathF.Floor(position.Y)));
                 return (GetNetEntity(dock.Owner), label);
             })
             .ToList();
     }
 
-    private bool IsPurchaseDock(EntityUid uid, DockingComponent dock, EntityUid grid)
+    private List<EntityUid> GetSelectedPurchaseDocks(EntityUid station, EntityUid player, NetEntity selection)
+    {
+        if (_station.GetLargestGrid(station) is not { } grid ||
+            !TryGetEntity(selection, out var dock) || dock is not { } uid ||
+            !TryComp<DockingComponent>(uid, out var component) || Transform(uid).GridUid != grid ||
+            !Transform(uid).Anchored || (component.DockType & DockType.Airlock) == DockType.None)
+            return new();
+
+        return _docking.GetDocks(grid)
+            .Where(candidate => (candidate.Owner == uid || component.Name != null && component.Name == candidate.Comp.Name) &&
+                IsPurchaseDock(candidate.Owner, candidate.Comp, grid) && _access.IsAllowed(player, candidate.Owner))
+            .OrderBy(candidate => candidate.Owner == uid ? 0 : 1)
+            .Select(candidate => candidate.Owner)
+            .ToList();
+    }
+
+    private bool IsPurchaseDock(EntityUid uid, DockingComponent dock, EntityUid grid, bool requireFree = true)
     {
         var transform = Transform(uid);
-        return transform.GridUid == grid && transform.Anchored && !dock.Docked &&
+        return transform.GridUid == grid && transform.Anchored && (!requireFree || !dock.Docked) &&
             (dock.DockType & DockType.Airlock) != DockType.None;
     }
 
