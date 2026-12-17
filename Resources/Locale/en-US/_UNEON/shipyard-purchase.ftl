@@ -1,0 +1,15 @@
+shipyard-purchase-custom-name = Shuttle name (optional)
+shipyard-purchase-invalid-name = Enter up to { $limit } characters without brackets or control characters.
+shipyard-purchase-dock-label = Dock:
+shipyard-purchase-dock-auto = Automatic
+shipyard-purchase-dock-entry = { $name } ({ $x }, { $y })
+shipyard-purchase-dock-unavailable = The shuttle cannot dock there. Choose another dock or automatic delivery.
+shipyard-purchase-failed = Shuttle delivery failed.
+shipyard-parking-store = Park shuttle
+shipyard-parking-recall = Recall shuttle
+shipyard-parking-elsewhere = Parked at another station
+shipyard-parking-dock-first = Dock the shuttle to this station and disconnect it from other grids.
+shipyard-parking-occupied = { $name } is still aboard the shuttle.
+shipyard-parking-no-dock = No compatible dock is free. The shuttle is still parked.
+shipyard-parking-stored = Shuttle parked.
+shipyard-parking-returned = Shuttle recalled.

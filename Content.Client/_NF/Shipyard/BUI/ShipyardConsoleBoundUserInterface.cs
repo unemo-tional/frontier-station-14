@@ -29,6 +29,7 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
             _menu = this.CreateWindow<ShipyardConsoleMenu>();
             _menu.OnOrderApproved += ApproveOrder;
             _menu.OnSellShip += SellShip;
+            _menu.OnParkingRequested += recall => SendMessage(new ShipyardConsoleParkingMessage(recall));
             _menu.TargetIdButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent("ShipyardConsole-targetId"));
 
             // Disable the NFSD popup for now.
@@ -79,7 +80,7 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
 
     private void ApproveOrder(ShipyardConsoleMenu.OrderApprovedEventArgs args)
     {
-        SendMessage(new ShipyardConsolePurchaseMessage(args.Vessel, args.Atmosphere));
+        SendMessage(new ShipyardConsolePurchaseMessage(args.Vessel, args.Atmosphere, args.CustomName, args.Dock));
     }
     private void SellShip(ButtonEventArgs args)
     {

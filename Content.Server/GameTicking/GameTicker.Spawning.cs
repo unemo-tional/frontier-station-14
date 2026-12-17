@@ -1,3 +1,4 @@
+using Content.Server._NF.Shipyard.Systems;
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
@@ -56,9 +57,11 @@ namespace Content.Server.GameTicking
         {
             var spawnableStations = new List<EntityUid>();
             var query = EntityQueryEnumerator<StationJobsComponent, StationSpawningComponent>();
+            var shipyard = EntityManager.System<ShipyardSystem>();
             while (query.MoveNext(out var uid, out _, out _))
             {
-                spawnableStations.Add(uid);
+                if (!shipyard.IsStationParked(uid))
+                    spawnableStations.Add(uid);
             }
 
             return spawnableStations;
@@ -167,7 +170,7 @@ namespace Content.Server.GameTicking
             bool silent = false)
         {
             // Can't spawn players with a dummy ticker!
-            if (DummyTicker)
+            if (DummyTicker || station.IsValid() && EntityManager.System<ShipyardSystem>().IsStationParked(station))
                 return;
 
             if (station == EntityUid.Invalid)

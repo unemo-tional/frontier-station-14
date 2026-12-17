@@ -47,12 +47,18 @@
             </BoxContainer>
         </BoxContainer>
 
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <LineEdit Name="CustomShipName" HorizontalExpand="True"
+                      PlaceHolder="{Loc 'shipyard-purchase-custom-name'}"/>
+            <OptionButton Name="PurchaseDock" Prefix="{Loc 'shipyard-purchase-dock-label'}"/>
+        </BoxContainer>
         <GridContainer Columns="2" HorizontalExpand="True" Name="CustomAtmosContainer">
             <shipyard:AtmosOptionButton Name="Atmosphere" Prefix="{Loc 'shipyard-console-menu-atmos-label'}"/>
         </GridContainer>
         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
             <Button Name="TargetIdButton" Access="Public"/>
             <controls:ConfirmButton Name="PurchaseButton" Text="{Loc 'shipyard-console-purchase-available'}" Disabled="True"/>
+            <Button Name="ParkingButton" Visible="False"/>
             <Button Name="SellShipButton" Text="{Loc 'shipyard-preview-sell'}" Disabled="True"/>
             <Label Name="SelectedPriceLabel" VerticalAlignment="Center"/>
             <Label Text="{Loc 'bank-atm-menu-balance-label'}" VerticalAlignment="Center"/>

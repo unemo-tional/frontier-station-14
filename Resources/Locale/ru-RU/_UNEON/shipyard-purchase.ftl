@@ -1,0 +1,15 @@
+shipyard-purchase-custom-name = �������� ��⫠ (����易⥫쭮)
+shipyard-purchase-invalid-name = ������ �� { $limit } ᨬ����� ��� �������� ᪮��� � �ࠢ����� ᨬ�����.
+shipyard-purchase-dock-label = ��몮���� ����:
+shipyard-purchase-dock-auto = ��⮬���᪨
+shipyard-purchase-dock-entry = { $name } ({ $x }, { $y })
+shipyard-purchase-dock-unavailable = ���� �� ����� ����몮������ �����. �롥�� ��㣮� ���� ��� ��⮬������ ���⠢��.
+shipyard-purchase-failed = �� 㤠���� ���⠢��� ���.
+shipyard-parking-store = Припарковать шаттл
+shipyard-parking-recall = Вызвать шаттл
+shipyard-parking-elsewhere = Припаркован на другой станции
+shipyard-parking-dock-first = Пристыкуйте шаттл к этой станции и отстыкуйтесь от других кораблей.
+shipyard-parking-occupied = На борту шаттла остался пассажир ({ $name }).
+shipyard-parking-no-dock = Нет свободного подходящего порта. Шаттл остаётся на стоянке.
+shipyard-parking-stored = Шаттл припаркован.
+shipyard-parking-returned = Шаттл возвращён.

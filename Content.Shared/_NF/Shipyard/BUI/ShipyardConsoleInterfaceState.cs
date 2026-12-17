@@ -19,6 +19,8 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
     public readonly string ShipyardName;
     public readonly bool FreeListings;
     public readonly float SellRate;
+    public readonly List<(NetEntity Id, string Name)> Docks;
+    public readonly ShipyardParkingStatus ParkingStatus;
 
     public ShipyardConsoleInterfaceState(
         int balance,
@@ -31,7 +33,9 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
         string shipyardName,
         bool freeListings,
         float sellRate,
-        List<ProtoId<ShuttleAtmospherePrototype>>? atmosPrototypes)
+        List<ProtoId<ShuttleAtmospherePrototype>>? atmosPrototypes,
+        List<(NetEntity Id, string Name)>? docks = null,
+        ShipyardParkingStatus parkingStatus = ShipyardParkingStatus.Unavailable)
     {
         Balance = balance;
         AccessGranted = accessGranted;
@@ -44,5 +48,16 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
         FreeListings = freeListings;
         SellRate = sellRate;
         AtmosPrototypes = atmosPrototypes;
+        Docks = docks ?? new();
+        ParkingStatus = parkingStatus;
     }
+}
+
+[Serializable, NetSerializable]
+public enum ShipyardParkingStatus : byte
+{
+    Unavailable,
+    CanPark,
+    ParkedHere,
+    ParkedElsewhere,
 }
