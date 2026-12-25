@@ -1,6 +1,6 @@
 ﻿using Content.Server.Shuttles.Systems;
 using Content.Shared.DeviceLinking; // Frontier
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype; // Frontier
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization; // Frontier
 
 namespace Content.Server.Shuttles.Components;
 

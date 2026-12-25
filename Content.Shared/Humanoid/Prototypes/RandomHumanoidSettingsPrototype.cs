@@ -1,5 +1,5 @@
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Array;
 
 namespace Content.Shared.Humanoid.Prototypes;
 

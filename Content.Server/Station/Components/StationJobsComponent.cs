@@ -4,8 +4,8 @@ using Content.Shared.Roles;
 using JetBrains.Annotations;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Dictionary;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Set;
 using Content.Shared.Access; // Frontier
 
 namespace Content.Server.Station.Components;

@@ -1,6 +1,6 @@
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Set;
 
 namespace Content.Shared.DeviceLinking;
 

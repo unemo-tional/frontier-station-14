@@ -3,7 +3,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
 using Content.Shared._NF.Radio;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Server._NF.Radio.Components;
 

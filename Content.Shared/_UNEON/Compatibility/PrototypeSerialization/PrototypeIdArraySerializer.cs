@@ -8,7 +8,7 @@ using Robust.Shared.Serialization.Markdown.Validation;
 using Robust.Shared.Serialization.Markdown.Value;
 using Robust.Shared.Serialization.TypeSerializers.Interfaces;
 
-namespace Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
+namespace Content.Shared._UNEON.Compatibility.PrototypeSerialization.Array;
 
 [Virtual]
 public class PrototypeIdArraySerializer<TPrototype> : ITypeValidator<string[], SequenceDataNode>,

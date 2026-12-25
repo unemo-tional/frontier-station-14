@@ -1,7 +1,7 @@
 using Content.Shared.Atmos;
 using Content.Shared.Guidebook;
 using Content.Shared.Construction.Prototypes; // Frontier
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype; // Frontier
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization; // Frontier
 
 namespace Content.Server.Atmos.Portable
 {

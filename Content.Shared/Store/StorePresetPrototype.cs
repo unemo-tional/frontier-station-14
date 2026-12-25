@@ -1,6 +1,6 @@
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Set;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Dictionary;
 using Content.Shared.FixedPoint;
 
 namespace Content.Shared.Store;

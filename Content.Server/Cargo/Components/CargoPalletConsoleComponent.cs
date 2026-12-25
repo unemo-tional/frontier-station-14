@@ -1,6 +1,6 @@
 using Content.Server.Cargo.Systems;
 using Content.Shared.Stacks;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Server.Cargo.Components;
 
