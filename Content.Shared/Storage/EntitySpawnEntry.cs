@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Shared._UNEON.Compatibility.PrototypeSerialization;

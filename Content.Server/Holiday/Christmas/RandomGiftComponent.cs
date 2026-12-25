@@ -1,4 +1,4 @@
-using Content.Shared.Whitelist;
+﻿using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Content.Shared._UNEON.Compatibility.PrototypeSerialization;

@@ -1,4 +1,4 @@
-using Content.Shared.Tag;
+﻿using Content.Shared.Tag;
 using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Shared.Mind.Components;

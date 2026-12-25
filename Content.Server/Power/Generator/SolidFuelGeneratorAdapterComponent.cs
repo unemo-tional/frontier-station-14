@@ -1,4 +1,4 @@
-using Content.Shared.Materials;
+﻿using Content.Shared.Materials;
 using Content.Shared.Power.Generator;
 using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 using Robust.Shared.Prototypes; // Frontier

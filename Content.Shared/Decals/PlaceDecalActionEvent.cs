@@ -1,4 +1,4 @@
-using Content.Shared.Actions;
+﻿using Content.Shared.Actions;
 using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Shared.Decals;

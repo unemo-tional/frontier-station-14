@@ -1,4 +1,4 @@
-using Content.Shared.Chat.Prototypes;
+﻿using Content.Shared.Chat.Prototypes;
 using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Server.Mobs;
