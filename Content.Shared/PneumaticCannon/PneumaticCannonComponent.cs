@@ -1,6 +1,6 @@
-﻿using Content.Shared.Tools;
+using Content.Shared.Tools;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Shared.PneumaticCannon;
 

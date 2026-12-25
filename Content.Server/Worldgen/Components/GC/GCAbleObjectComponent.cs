@@ -1,6 +1,6 @@
 using Content.Server.Worldgen.Prototypes;
 using Content.Server.Worldgen.Systems.GC;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Server.Worldgen.Components.GC;
 

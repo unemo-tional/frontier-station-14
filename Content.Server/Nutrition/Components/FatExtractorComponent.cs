@@ -1,10 +1,10 @@
-﻿using Content.Server.Nutrition.EntitySystems;
+using Content.Server.Nutrition.EntitySystems;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Nutrition.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Server.Nutrition.Components;
 

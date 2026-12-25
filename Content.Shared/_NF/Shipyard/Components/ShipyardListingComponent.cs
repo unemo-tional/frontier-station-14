@@ -1,5 +1,5 @@
 using Content.Shared._NF.Shipyard.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.List;
 
 namespace Content.Shared._NF.Shipyard.Components;
 

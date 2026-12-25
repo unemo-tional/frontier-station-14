@@ -1,7 +1,7 @@
 using Content.Server.StationEvents.Events;
 using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Set;
 
 namespace Content.Server.StationEvents.Components;
 

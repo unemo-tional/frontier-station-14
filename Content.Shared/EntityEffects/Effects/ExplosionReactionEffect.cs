@@ -1,7 +1,7 @@
 using Content.Shared.Database;
 using Content.Shared.Explosion;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 using System.Text.Json.Serialization;
 
 namespace Content.Shared.EntityEffects.Effects;

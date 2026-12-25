@@ -1,6 +1,6 @@
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Dictionary;
 
 namespace Content.Shared.Random;
 

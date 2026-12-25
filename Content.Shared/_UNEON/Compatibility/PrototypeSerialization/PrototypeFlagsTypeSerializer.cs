@@ -4,6 +4,7 @@ using System.Linq;
 using Robust.Shared.IoC;
 using Robust.Shared.Log;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.Manager.Attributes;
 using Robust.Shared.Serialization.Markdown;
@@ -13,7 +14,7 @@ using Robust.Shared.Serialization.Markdown.Value;
 using Robust.Shared.Serialization.TypeSerializers.Interfaces;
 using Robust.Shared.Utility;
 
-namespace Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype
+namespace Content.Shared._UNEON.Compatibility.PrototypeSerialization
 {
     [TypeSerializer]
     public sealed class PrototypeFlagsTypeSerializer<T> :

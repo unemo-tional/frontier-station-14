@@ -1,7 +1,7 @@
 using Content.Shared.Nyanotrasen.Kitchen.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Shared.Nyanotrasen.Kitchen.Components
 {

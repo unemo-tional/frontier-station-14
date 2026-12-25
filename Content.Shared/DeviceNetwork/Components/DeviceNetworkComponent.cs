@@ -1,5 +1,5 @@
 using Content.Shared.DeviceNetwork.Systems;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization;
 
 namespace Content.Shared.DeviceNetwork.Components
 {

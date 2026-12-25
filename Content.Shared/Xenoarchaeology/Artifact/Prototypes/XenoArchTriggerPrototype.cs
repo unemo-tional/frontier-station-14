@@ -1,7 +1,7 @@
 using Content.Shared.Random;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
+using Content.Shared._UNEON.Compatibility.PrototypeSerialization.Dictionary;
 
 namespace Content.Shared.Xenoarchaeology.Artifact.Prototypes;
 
